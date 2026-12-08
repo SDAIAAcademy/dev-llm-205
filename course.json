@@ -76,7 +76,7 @@
       "deck": "slides/day1.html",
       "sessions": [
         {
-          "title": "The cascaded pipeline and its latency budget",
+          "title": "The cascade and its latency budget",
           "summary": "Three voice architectures at a glance, the stages of a cascaded agent, spans and a per-stage trace, time to first audio, streaming at every stage, and tool calls during speech",
           "outcomes": [
             "Name the stages of a cascaded voice agent and what each waits for",

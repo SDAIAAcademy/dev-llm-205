@@ -17,7 +17,7 @@
     </div>
   </div>
   <div class="callout note mt-s small"><b>Synthetic.</b> Calls are word timings and frame energies written by the course; customers and bookings by code (<code>C-0412</code>, <code>R-58213</code>); no voice is recorded.</div>
-  <aside class="notes"><p>Callers speak Najdi, Hijazi, Egyptian or Levantine Arabic, Modern Standard Arabic or English. Keep this short: the case returns in every lab. Stress the split of roles: the participant measures and recommends; owners decide; a second engineer reviews. The same split is graded in the settings notes on Day 2 and in the capstone. Phone numbers in the data have nine digits on purpose: they are one digit short of any real format.</p></aside>
+  <aside class="notes"><p>Callers speak Najdi, Hijazi, Egyptian or Levantine Arabic, Modern Standard Arabic or English. Keep this short: the case returns in every lab. Stress the split of roles: the participant measures and recommends; owners decide; a second engineer reviews. The same split is graded in the settings notes on Day 2 and in the capstone. Phone numbers in the data start with 05 and have nine digits on purpose: one digit short of a real mobile number.</p></aside>
 </section>
 
 <section class="slide" id="setup-check" data-label="Setup" data-minutes="3">
@@ -129,7 +129,7 @@ uv run --with jupyterlab jupyter lab</code></pre>
       <div class="ev result"><b>3,545 ms</b>tool result</div>
       <div class="ev model"><b>4,345 ms</b>whole reply sent to the synthesiser</div>
       <div class="ev model"><b>5,363 ms</b>synthesiser's first chunk</div>
-      <div class="ev final"><b>5,412 ms</b>first audio at the caller</div>
+      <div class="ev final"><b>5,413 ms</b>first audio at the caller</div>
     </div>
     <ul class="bullets small">
       <li>One turn of the spare-parts line, first version, browser channel</li>
@@ -279,14 +279,14 @@ uv run --with jupyterlab jupyter lab</code></pre>
   <div class="kicker">Lab 1.1 debrief</div>
   <h2>The visit line met its median target only once the silence wait came down</h2>
   <table class="t small">
-    <tr><th>Version (twelve turns)</th><th class="num">Median</th><th class="num">90th percentile</th></tr>
-    <tr><td>First agent</td><td class="num">4,379 ms</td><td class="num">5,067 ms</td></tr>
-    <tr><td>Streaming recognition and synthesis</td><td class="num">2,314 ms</td><td class="num">2,952 ms</td></tr>
-    <tr><td>Plus clauses and fillers, 800 ms silence</td><td class="num">1,670 ms</td><td class="num">1,833 ms</td></tr>
-    <tr class="hl"><td>Same, 600 ms silence</td><td class="num">1,470 ms</td><td class="num">1,633 ms</td></tr>
+    <tr><th>Version (twelve turns)</th><th class="num">Median, ms</th><th class="num">90th pct., ms</th></tr>
+    <tr><td>First agent</td><td class="num">4,379</td><td class="num">5,067</td></tr>
+    <tr><td>Streaming recognition and synthesis</td><td class="num">2,314</td><td class="num">2,952</td></tr>
+    <tr><td>Plus clauses and fillers, 800 ms silence</td><td class="num">1,670</td><td class="num">1,833</td></tr>
+    <tr class="hl"><td>Same, 600 ms silence</td><td class="num">1,470</td><td class="num">1,633</td></tr>
   </table>
-  <div class="callout warn mt-s"><b>The tool turns.</b> With fillers the caller hears something fast, but the useful answer still came about 3.6 seconds after the turn ended.</div>
-  <aside class="notes"><p>Numbers from the solution run of Lab 1.1 (stand-ins, assumed timings): compare with what tables got. The first agent's largest stage was recognition of the whole turn; after streaming the two ends, the model and tools stage was largest, until clauses. Ask two tables to read their three lines. The 600 ms setting is a note, not a decision: Lab 2.1 tests it.</p></aside>
+  <div class="callout warn mt-s"><b>The tool turns.</b> With fillers and 800 ms of silence, the caller heard something within 1.7 seconds, but on the six tool turns the useful answer came 3.6 to 4.4 seconds after the turn ended.</div>
+  <aside class="notes"><p>Numbers from the solution run of Lab 1.1 (stand-ins, assumed timings): compare with what tables got. The tool-turn range is the solution's useful_audio_ms on turns T-01, T-04, T-05, T-06, T-08 and T-10 at 800 ms: 3,574 to 4,360 ms. The first agent's largest stage was recognition of the whole turn; after streaming the two ends, the model and tools stage was largest, until clauses. Ask two tables to read their three lines. The 600 ms setting is a note, not a decision: Lab 2.1 tests it.</p></aside>
 </section>
 
 <section class="slide" id="one-session" data-label="One session" data-lo="LO1" data-minutes="4">
@@ -384,10 +384,10 @@ uv run --with jupyterlab jupyter lab</code></pre>
   <div class="kicker">Measured on the same turns</div>
   <h2>The session answered sooner; part of that is its shorter silence wait</h2>
   <table class="t small">
-    <tr><th>The spare-parts line, six turns</th><th class="num">Median</th><th class="num">90th percentile</th></tr>
-    <tr><td>Cascade, streaming, 800 ms silence</td><td class="num">1,556 ms</td><td class="num">1,838 ms</td></tr>
-    <tr><td>Cascade, streaming, 500 ms silence</td><td class="num">1,256 ms</td><td class="num">1,538 ms</td></tr>
-    <tr class="hl"><td>Session, 500 ms silence on the server</td><td class="num">899 ms</td><td class="num">908 ms</td></tr>
+    <tr><th>The spare-parts line, six turns</th><th class="num">Median, ms</th><th class="num">90th pct., ms</th></tr>
+    <tr><td>Cascade, streaming, 800 ms silence</td><td class="num">1,556</td><td class="num">1,838</td></tr>
+    <tr><td>Cascade, streaming, 500 ms silence</td><td class="num">1,256</td><td class="num">1,538</td></tr>
+    <tr class="hl"><td>Session, 500 ms silence on the server</td><td class="num">899</td><td class="num">908</td></tr>
   </table>
   <div class="callout note mt-s"><b>Assumed timings.</b> The stand-ins' figures are the course's, written for teaching; measure your own providers before choosing.</div>
   <aside class="notes"><p>From labs/_tools/slide_examples.py, sections 1 and 2. On the same silence wait the session is still about 350 ms faster here, because no text is handed between three services. In the labs, on the visit line, the numbers differ; participants compute their own.</p></aside>
