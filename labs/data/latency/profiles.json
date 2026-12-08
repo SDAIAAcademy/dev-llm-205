@@ -1,0 +1,58 @@
+{
+  "about": "Assumed timings for the course's stand-ins, in milliseconds. Written for teaching; not measurements of any product.",
+  "channel": {
+    "telephony_sandbox": {
+      "inbound_ms": 90,
+      "outbound_ms": 110
+    },
+    "browser": {
+      "inbound_ms": 40,
+      "outbound_ms": 50
+    }
+  },
+  "vad": {
+    "frame_ms": 20,
+    "silence_ms": 800
+  },
+  "recogniser": {
+    "batch_fixed_ms": 180,
+    "batch_per_audio_s_ms": 260,
+    "partial_lag_ms": 160,
+    "final_ms": 140
+  },
+  "model": {
+    "first_token_ms": 350,
+    "first_token_after_tool_ms": 240,
+    "per_word_ms": 28
+  },
+  "tools": {
+    "check_slots": 650,
+    "book_visit": 850,
+    "find_booking": 500
+  },
+  "synthesiser": {
+    "batch_fixed_ms": 220,
+    "batch_per_word_ms": 38,
+    "stream_first_audio_ms": 160,
+    "stream_per_chunk_ms": 60,
+    "words_per_second": 2.6,
+    "chunk_ms": 800
+  },
+  "session": {
+    "server_vad_silence_ms": 500,
+    "first_audio_ms": 300,
+    "first_audio_after_tool_ms": 260,
+    "words_per_second": 2.6,
+    "chunk_ms": 800,
+    "per_chunk_ms": 120,
+    "transcript_lag_ms": 250,
+    "caller_transcript_ms": 700
+  },
+  "target": {
+    "p50_ms": 1500,
+    "p90_ms": 2000,
+    "from": "the end of the caller's last word, at the caller",
+    "to": "the first audio of the agent, at the caller",
+    "set_by": "the head of customer service"
+  }
+}

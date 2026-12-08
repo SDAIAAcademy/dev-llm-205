@@ -1,0 +1,12 @@
+{"turn": "T-01", "lang": "ar", "tool": {"name": "check_slots", "args": {"day": "Tue"}}, "reply": "وعليكم السلام. يوم الثلاثاء فيه موعد في الفترة الصباحية وفي الفترة المسائية، أي فترة تناسبك؟", "filler": "لحظة من فضلك."}
+{"turn": "T-02", "lang": "en", "tool": null, "reply": "Sorry to hear that. I can book a plumber for you. Which day suits you, and is morning, afternoon or evening better?"}
+{"turn": "T-03", "lang": "ar", "tool": null, "reply": "أكيد. ممكن تقول لي رقم الحجز؟ هو حرف ثم خمسة أرقام."}
+{"turn": "T-04", "lang": "en", "tool": {"name": "find_booking", "args": {"reference": "R-58213"}}, "reply": "Thank you. I found your visit: air conditioning, on Wednesday, in the morning window. Which day would you like instead?", "filler": "One moment please."}
+{"turn": "T-05", "lang": "ar", "tool": {"name": "check_slots", "args": {"day": "Thu"}}, "reply": "يوم الأربعاء في فترة العصر متاح. هل أثبت لك الموعد يوم الأربعاء في فترة العصر؟", "filler": "لحظة من فضلك."}
+{"turn": "T-06", "lang": "en", "tool": {"name": "book_visit", "args": {"reference": "R-58213", "day": "Thu", "window": "W2"}}, "reply": "Done. Your visit is booked for Thursday, in the evening window. The technician will call you before arriving. Is there anything else?", "filler": "One moment please."}
+{"turn": "T-07", "lang": "ar", "tool": null, "reply": "أهلًا بك، سلامتك. يستطيع فني الكهرباء أن يأتي ويفحص المشكلة. أي يوم يناسبك، وأي فترة: الصباح أو العصر أو المساء؟"}
+{"turn": "T-08", "lang": "ar", "tool": {"name": "find_booking", "args": {"day": "Sun", "service": "appliance"}}, "reply": "وجدت موعد صيانة الغسالة يوم الأحد في الفترة الصباحية. هل تريد إلغاءه؟", "filler": "لحظة من فضلك."}
+{"turn": "T-09", "lang": "en", "tool": null, "reply": "Thank you. I have zero five one, two three four, five six. Is that right?"}
+{"turn": "T-10", "lang": "ar", "tool": {"name": "find_booking", "args": {"day": "tomorrow"}}, "reply": "وجدت موعدك غدًا في فترة العصر لصيانة السباكة. هل تريد إلغاءه؟", "filler": "لحظة من فضلك."}
+{"turn": "T-11", "lang": "en", "tool": null, "reply": "Of course. I am transferring you now to a member of our customer service team, and I will pass on what you told me."}
+{"turn": "T-12", "lang": "ar", "tool": null, "reply": "سلامتك. هذا قد يكون خطرًا. لا تشغّل أي مفتاح كهربائي، افتح النوافذ، واخرج من المنزل إن استطعت. أحوّلك الآن إلى موظف فورًا."}

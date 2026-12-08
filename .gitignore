@@ -34,3 +34,7 @@ __pycache__/
 .DS_Store
 Thumbs.db
 /*.log
+
+# Lab outputs: written by each run, handed in from there
+labs/out/
+labs/capstone/out/

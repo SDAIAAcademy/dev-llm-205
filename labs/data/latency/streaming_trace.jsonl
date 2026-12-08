@@ -1,0 +1,402 @@
+{"t_ms": 1030.0, "turn": "T-01", "stage": "recogniser", "event": "partial", "text": "السلام"}
+{"t_ms": 1510.0, "turn": "T-01", "stage": "recogniser", "event": "partial", "text": "السلام عليكم"}
+{"t_ms": 1850.0, "turn": "T-01", "stage": "recogniser", "event": "partial", "text": "السلام عليكم ابي"}
+{"t_ms": 2230.0, "turn": "T-01", "stage": "recogniser", "event": "partial", "text": "السلام عليكم ابي احجز"}
+{"t_ms": 2630.0, "turn": "T-01", "stage": "recogniser", "event": "partial", "text": "السلام عليكم ابي احجز موعد"}
+{"t_ms": 3090.0, "turn": "T-01", "stage": "recogniser", "event": "partial", "text": "السلام عليكم ابي احجز موعد صيانة"}
+{"t_ms": 3630.0, "turn": "T-01", "stage": "recogniser", "event": "partial", "text": "السلام عليكم ابي احجز موعد صيانة للمكيف"}
+{"t_ms": 3970.0, "turn": "T-01", "stage": "recogniser", "event": "partial", "text": "السلام عليكم ابي احجز موعد صيانة للمكيف يوم"}
+{"t_ms": 4360.1, "turn": "T-01", "stage": "caller", "event": "speech_end"}
+{"t_ms": 4630.0, "turn": "T-01", "stage": "recogniser", "event": "partial", "text": "السلام عليكم ابي احجز موعد صيانة للمكيف يوم الثلاثاء"}
+{"t_ms": 5070.0, "turn": "T-01", "stage": "vad", "event": "end_of_turn"}
+{"t_ms": 5210.0, "turn": "T-01", "stage": "recogniser", "event": "final", "text": "السلام عليكم ابي احجز موعد صيانة للمكيف يوم الثلاثاء"}
+{"t_ms": 5210.0, "turn": "T-01", "stage": "model", "event": "request"}
+{"t_ms": 5560.0, "turn": "T-01", "stage": "tool", "event": "start", "name": "check_slots"}
+{"t_ms": 5560.0, "turn": "T-01", "stage": "synthesiser", "event": "request", "text": "لحظة، أشيك لك على المواعيد."}
+{"t_ms": 5720.0, "turn": "T-01", "stage": "synthesiser", "event": "first_chunk"}
+{"t_ms": 5830.0, "turn": "T-01", "stage": "caller", "event": "first_audio", "text": "لحظة، أشيك"}
+{"t_ms": 5830.0, "turn": "T-01", "stage": "caller", "event": "audio", "text": "لحظة، أشيك", "ms": 769.2}
+{"t_ms": 6210.0, "turn": "T-01", "stage": "tool", "event": "end"}
+{"t_ms": 6599.2, "turn": "T-01", "stage": "caller", "event": "audio", "text": "لك على", "ms": 769.2}
+{"t_ms": 6758.0, "turn": "T-01", "stage": "synthesiser", "event": "request", "text": "وعليكم السلام. يوم الثلاثاء في"}
+{"t_ms": 6918.0, "turn": "T-01", "stage": "synthesiser", "event": "first_chunk"}
+{"t_ms": 7218.0, "turn": "T-01", "stage": "synthesiser", "event": "request", "text": "أي فترة تناسبك؟"}
+{"t_ms": 7368.5, "turn": "T-01", "stage": "caller", "event": "audio", "text": "المواعيد.", "ms": 384.6}
+{"t_ms": 7378.0, "turn": "T-01", "stage": "synthesiser", "event": "first_chunk"}
+{"t_ms": 7753.1, "turn": "T-01", "stage": "caller", "event": "audio", "text": "وعليكم السلام.", "ms": 769.2}
+{"t_ms": 8522.3, "turn": "T-01", "stage": "caller", "event": "audio", "text": "يوم الثلاثاء", "ms": 769.2}
+{"t_ms": 9291.5, "turn": "T-01", "stage": "caller", "event": "audio", "text": "فيه موعد", "ms": 769.2}
+{"t_ms": 10060.8, "turn": "T-01", "stage": "caller", "event": "audio", "text": "في الفترة", "ms": 769.2}
+{"t_ms": 10830.0, "turn": "T-01", "stage": "caller", "event": "audio", "text": "الصباحية وفي", "ms": 769.2}
+{"t_ms": 11599.2, "turn": "T-01", "stage": "caller", "event": "audio", "text": "الفترة المسائية،", "ms": 769.2}
+{"t_ms": 12368.5, "turn": "T-01", "stage": "caller", "event": "audio", "text": "أي فترة", "ms": 769.2}
+{"t_ms": 13137.7, "turn": "T-01", "stage": "caller", "event": "audio", "text": "تناسبك؟", "ms": 384.6}
+{"t_ms": 13522.3, "turn": "T-01", "stage": "caller", "event": "audio_done"}
+{"t_ms": 14372.3, "turn": "T-02", "stage": "recogniser", "event": "partial", "text": "Hi"}
+{"t_ms": 14652.3, "turn": "T-02", "stage": "recogniser", "event": "partial", "text": "Hi I"}
+{"t_ms": 15072.3, "turn": "T-02", "stage": "recogniser", "event": "partial", "text": "Hi I need"}
+{"t_ms": 15372.3, "turn": "T-02", "stage": "recogniser", "event": "partial", "text": "Hi I need a"}
+{"t_ms": 15932.3, "turn": "T-02", "stage": "recogniser", "event": "partial", "text": "Hi I need a plumber"}
+{"t_ms": 16352.3, "turn": "T-02", "stage": "recogniser", "event": "partial", "text": "Hi I need a plumber the"}
+{"t_ms": 16892.3, "turn": "T-02", "stage": "recogniser", "event": "partial", "text": "Hi I need a plumber the kitchen"}
+{"t_ms": 17352.3, "turn": "T-02", "stage": "recogniser", "event": "partial", "text": "Hi I need a plumber the kitchen sink"}
+{"t_ms": 17712.3, "turn": "T-02", "stage": "recogniser", "event": "partial", "text": "Hi I need a plumber the kitchen sink is"}
+{"t_ms": 18058.5, "turn": "T-02", "stage": "caller", "event": "speech_end"}
+{"t_ms": 18312.3, "turn": "T-02", "stage": "recogniser", "event": "partial", "text": "Hi I need a plumber the kitchen sink is leaking"}
+{"t_ms": 18752.3, "turn": "T-02", "stage": "vad", "event": "end_of_turn"}
+{"t_ms": 18892.3, "turn": "T-02", "stage": "recogniser", "event": "final", "text": "Hi I need a plumber the kitchen sink is leaking"}
+{"t_ms": 18892.3, "turn": "T-02", "stage": "model", "event": "request"}
+{"t_ms": 19326.3, "turn": "T-02", "stage": "synthesiser", "event": "request", "text": "Sorry to hear that."}
+{"t_ms": 19486.3, "turn": "T-02", "stage": "synthesiser", "event": "first_chunk"}
+{"t_ms": 19546.3, "turn": "T-02", "stage": "synthesiser", "event": "request", "text": "I can book a plumber for you."}
+{"t_ms": 19596.3, "turn": "T-02", "stage": "caller", "event": "first_audio", "text": "Sorry to"}
+{"t_ms": 19596.3, "turn": "T-02", "stage": "caller", "event": "audio", "text": "Sorry to", "ms": 769.2}
+{"t_ms": 19706.3, "turn": "T-02", "stage": "synthesiser", "event": "first_chunk"}
+{"t_ms": 19886.3, "turn": "T-02", "stage": "synthesiser", "event": "request", "text": "Which day suits you,"}
+{"t_ms": 20046.3, "turn": "T-02", "stage": "synthesiser", "event": "first_chunk"}
+{"t_ms": 20106.3, "turn": "T-02", "stage": "synthesiser", "event": "request", "text": "and is morning,"}
+{"t_ms": 20266.3, "turn": "T-02", "stage": "synthesiser", "event": "first_chunk"}
+{"t_ms": 20326.3, "turn": "T-02", "stage": "synthesiser", "event": "request", "text": "afternoon or evening better?"}
+{"t_ms": 20365.5, "turn": "T-02", "stage": "caller", "event": "audio", "text": "hear that.", "ms": 769.2}
+{"t_ms": 20486.3, "turn": "T-02", "stage": "synthesiser", "event": "first_chunk"}
+{"t_ms": 21134.8, "turn": "T-02", "stage": "caller", "event": "audio", "text": "I can", "ms": 769.2}
+{"t_ms": 21904.0, "turn": "T-02", "stage": "caller", "event": "audio", "text": "book a", "ms": 769.2}
+{"t_ms": 22673.2, "turn": "T-02", "stage": "caller", "event": "audio", "text": "plumber for", "ms": 769.2}
+{"t_ms": 23442.5, "turn": "T-02", "stage": "caller", "event": "audio", "text": "you.", "ms": 384.6}
+{"t_ms": 23827.1, "turn": "T-02", "stage": "caller", "event": "audio", "text": "Which day", "ms": 769.2}
+{"t_ms": 24596.3, "turn": "T-02", "stage": "caller", "event": "audio", "text": "suits you,", "ms": 769.2}
+{"t_ms": 25365.5, "turn": "T-02", "stage": "caller", "event": "audio", "text": "and is", "ms": 769.2}
+{"t_ms": 26134.8, "turn": "T-02", "stage": "caller", "event": "audio", "text": "morning,", "ms": 384.6}
+{"t_ms": 26519.4, "turn": "T-02", "stage": "caller", "event": "audio", "text": "afternoon or", "ms": 769.2}
+{"t_ms": 27288.6, "turn": "T-02", "stage": "caller", "event": "audio", "text": "evening better?", "ms": 769.2}
+{"t_ms": 28057.8, "turn": "T-02", "stage": "caller", "event": "audio_done"}
+{"t_ms": 28987.8, "turn": "T-03", "stage": "recogniser", "event": "partial", "text": "عايز"}
+{"t_ms": 29407.8, "turn": "T-03", "stage": "recogniser", "event": "partial", "text": "عايز اغير"}
+{"t_ms": 29927.8, "turn": "T-03", "stage": "recogniser", "event": "partial", "text": "عايز اغير ميعاد"}
+{"t_ms": 30507.8, "turn": "T-03", "stage": "recogniser", "event": "partial", "text": "عايز اغير ميعاد الزيارة"}
+{"t_ms": 31067.8, "turn": "T-03", "stage": "recogniser", "event": "partial", "text": "عايز اغير ميعاد الزيارة بتاعتي"}
+{"t_ms": 31367.8, "turn": "T-03", "stage": "recogniser", "event": "partial", "text": "عايز اغير ميعاد الزيارة بتاعتي لو"}
+{"t_ms": 31557.3, "turn": "T-03", "stage": "caller", "event": "speech_end"}
+{"t_ms": 31807.8, "turn": "T-03", "stage": "recogniser", "event": "partial", "text": "عايز اغير ميعاد الزيارة بتاعتي لو سمحت"}
+{"t_ms": 32247.8, "turn": "T-03", "stage": "vad", "event": "end_of_turn"}
+{"t_ms": 32387.8, "turn": "T-03", "stage": "recogniser", "event": "final", "text": "عايز اغير ميعاد الزيارة بتاعتي لو سمحت"}
+{"t_ms": 32387.8, "turn": "T-03", "stage": "model", "event": "request"}
+{"t_ms": 32877.8, "turn": "T-03", "stage": "synthesiser", "event": "request", "text": "أكيد. ممكن تقول لي رقم الحجز؟"}
+{"t_ms": 33037.8, "turn": "T-03", "stage": "synthesiser", "event": "first_chunk"}
+{"t_ms": 33147.8, "turn": "T-03", "stage": "caller", "event": "first_audio", "text": "أكيد. ممكن"}
+{"t_ms": 33147.8, "turn": "T-03", "stage": "caller", "event": "audio", "text": "أكيد. ممكن", "ms": 769.2}
+{"t_ms": 33157.8, "turn": "T-03", "stage": "synthesiser", "event": "request", "text": "هو حرف ثم خمسة أرقام."}
+{"t_ms": 33317.8, "turn": "T-03", "stage": "synthesiser", "event": "first_chunk"}
+{"t_ms": 33917.1, "turn": "T-03", "stage": "caller", "event": "audio", "text": "تقول لي", "ms": 769.2}
+{"t_ms": 34686.3, "turn": "T-03", "stage": "caller", "event": "audio", "text": "رقم الحجز؟", "ms": 769.2}
+{"t_ms": 35455.5, "turn": "T-03", "stage": "caller", "event": "audio", "text": "هو حرف", "ms": 769.2}
+{"t_ms": 36224.8, "turn": "T-03", "stage": "caller", "event": "audio", "text": "ثم خمسة", "ms": 769.2}
+{"t_ms": 36994.0, "turn": "T-03", "stage": "caller", "event": "audio", "text": "أرقام.", "ms": 384.6}
+{"t_ms": 37378.6, "turn": "T-03", "stage": "caller", "event": "audio_done"}
+{"t_ms": 38268.6, "turn": "T-04", "stage": "recogniser", "event": "partial", "text": "The"}
+{"t_ms": 38908.6, "turn": "T-04", "stage": "recogniser", "event": "partial", "text": "The reference"}
+{"t_ms": 39248.6, "turn": "T-04", "stage": "recogniser", "event": "partial", "text": "The reference is"}
+{"t_ms": 39548.6, "turn": "T-04", "stage": "recogniser", "event": "partial", "text": "The reference is R"}
+{"t_ms": 39948.6, "turn": "T-04", "stage": "recogniser", "event": "partial", "text": "The reference is R five"}
+{"t_ms": 40388.6, "turn": "T-04", "stage": "recogniser", "event": "partial", "text": "The reference is R five eight"}
+{"t_ms": 40828.6, "turn": "T-04", "stage": "recogniser", "event": "partial", "text": "The reference is R five eight two"}
+{"t_ms": 41248.6, "turn": "T-04", "stage": "recogniser", "event": "partial", "text": "The reference is R five eight two one"}
+{"t_ms": 41493.1, "turn": "T-04", "stage": "caller", "event": "speech_end"}
+{"t_ms": 41748.6, "turn": "T-04", "stage": "recogniser", "event": "partial", "text": "The reference is R five eight two one three"}
+{"t_ms": 42188.6, "turn": "T-04", "stage": "vad", "event": "end_of_turn"}
+{"t_ms": 42328.6, "turn": "T-04", "stage": "recogniser", "event": "final", "text": "The reference is R five eight two one three"}
+{"t_ms": 42328.6, "turn": "T-04", "stage": "model", "event": "request"}
+{"t_ms": 42678.6, "turn": "T-04", "stage": "tool", "event": "start", "name": "find_booking"}
+{"t_ms": 42678.6, "turn": "T-04", "stage": "synthesiser", "event": "request", "text": "One moment, I am checking the "}
+{"t_ms": 42838.6, "turn": "T-04", "stage": "synthesiser", "event": "first_chunk"}
+{"t_ms": 42948.6, "turn": "T-04", "stage": "caller", "event": "first_audio", "text": "One moment,"}
+{"t_ms": 42948.6, "turn": "T-04", "stage": "caller", "event": "audio", "text": "One moment,", "ms": 769.2}
+{"t_ms": 43178.6, "turn": "T-04", "stage": "tool", "event": "end"}
+{"t_ms": 43614.6, "turn": "T-04", "stage": "synthesiser", "event": "request", "text": "Thank you. I found your visit:"}
+{"t_ms": 43717.8, "turn": "T-04", "stage": "caller", "event": "audio", "text": "I am", "ms": 769.2}
+{"t_ms": 43774.6, "turn": "T-04", "stage": "synthesiser", "event": "first_chunk"}
+{"t_ms": 43954.6, "turn": "T-04", "stage": "synthesiser", "event": "request", "text": "on Wednesday, in the morning w"}
+{"t_ms": 44114.6, "turn": "T-04", "stage": "synthesiser", "event": "first_chunk"}
+{"t_ms": 44234.6, "turn": "T-04", "stage": "synthesiser", "event": "request", "text": "Which day would you like inste"}
+{"t_ms": 44394.6, "turn": "T-04", "stage": "synthesiser", "event": "first_chunk"}
+{"t_ms": 44487.1, "turn": "T-04", "stage": "caller", "event": "audio", "text": "checking the", "ms": 769.2}
+{"t_ms": 45256.3, "turn": "T-04", "stage": "caller", "event": "audio", "text": "slots.", "ms": 384.6}
+{"t_ms": 45640.9, "turn": "T-04", "stage": "caller", "event": "audio", "text": "Thank you.", "ms": 769.2}
+{"t_ms": 46410.2, "turn": "T-04", "stage": "caller", "event": "audio", "text": "I found", "ms": 769.2}
+{"t_ms": 47179.4, "turn": "T-04", "stage": "caller", "event": "audio", "text": "your visit:", "ms": 769.2}
+{"t_ms": 47948.6, "turn": "T-04", "stage": "caller", "event": "audio", "text": "air conditioning,", "ms": 769.2}
+{"t_ms": 48717.8, "turn": "T-04", "stage": "caller", "event": "audio", "text": "on Wednesday,", "ms": 769.2}
+{"t_ms": 49487.1, "turn": "T-04", "stage": "caller", "event": "audio", "text": "in the", "ms": 769.2}
+{"t_ms": 50256.3, "turn": "T-04", "stage": "caller", "event": "audio", "text": "morning window.", "ms": 769.2}
+{"t_ms": 51025.5, "turn": "T-04", "stage": "caller", "event": "audio", "text": "Which day", "ms": 769.2}
+{"t_ms": 51794.8, "turn": "T-04", "stage": "caller", "event": "audio", "text": "would you", "ms": 769.2}
+{"t_ms": 52564.0, "turn": "T-04", "stage": "caller", "event": "audio", "text": "like instead?", "ms": 769.2}
+{"t_ms": 53333.2, "turn": "T-04", "stage": "caller", "event": "audio_done"}
+{"t_ms": 54263.2, "turn": "T-05", "stage": "recogniser", "event": "partial", "text": "ابغى"}
+{"t_ms": 54683.2, "turn": "T-05", "stage": "recogniser", "event": "partial", "text": "ابغى يوم"}
+{"t_ms": 55143.2, "turn": "T-05", "stage": "recogniser", "event": "partial", "text": "ابغى يوم الخميس"}
+{"t_ms": 55663.2, "turn": "T-05", "stage": "recogniser", "event": "partial", "text": "ابغى يوم الخميس العصر"}
+{"t_ms": 56023.2, "turn": "T-05", "stage": "recogniser", "event": "partial", "text": "ابغى يوم الخميس العصر لو"}
+{"t_ms": 56170.9, "turn": "T-05", "stage": "caller", "event": "speech_end"}
+{"t_ms": 56423.2, "turn": "T-05", "stage": "recogniser", "event": "partial", "text": "ابغى يوم الخميس العصر لو فيه"}
+{"t_ms": 56863.2, "turn": "T-05", "stage": "vad", "event": "end_of_turn"}
+{"t_ms": 57003.2, "turn": "T-05", "stage": "recogniser", "event": "final", "text": "ابغى يوم الخميس العصر لو فيه"}
+{"t_ms": 57003.2, "turn": "T-05", "stage": "model", "event": "request"}
+{"t_ms": 57353.2, "turn": "T-05", "stage": "tool", "event": "start", "name": "check_slots"}
+{"t_ms": 57353.2, "turn": "T-05", "stage": "synthesiser", "event": "request", "text": "لحظة، أشيك لك على المواعيد."}
+{"t_ms": 57513.2, "turn": "T-05", "stage": "synthesiser", "event": "first_chunk"}
+{"t_ms": 57623.2, "turn": "T-05", "stage": "caller", "event": "first_audio", "text": "لحظة، أشيك"}
+{"t_ms": 57623.2, "turn": "T-05", "stage": "caller", "event": "audio", "text": "لحظة، أشيك", "ms": 769.2}
+{"t_ms": 58003.2, "turn": "T-05", "stage": "tool", "event": "end"}
+{"t_ms": 58383.2, "turn": "T-05", "stage": "synthesiser", "event": "request", "text": "يوم الخميس في فترة العصر متاح."}
+{"t_ms": 58392.5, "turn": "T-05", "stage": "caller", "event": "audio", "text": "لك على", "ms": 769.2}
+{"t_ms": 58543.2, "turn": "T-05", "stage": "synthesiser", "event": "first_chunk"}
+{"t_ms": 58663.2, "turn": "T-05", "stage": "synthesiser", "event": "request", "text": "هل أثبت لك الموعد يوم الخميس ف"}
+{"t_ms": 58823.2, "turn": "T-05", "stage": "synthesiser", "event": "first_chunk"}
+{"t_ms": 59161.7, "turn": "T-05", "stage": "caller", "event": "audio", "text": "المواعيد.", "ms": 384.6}
+{"t_ms": 59546.3, "turn": "T-05", "stage": "caller", "event": "audio", "text": "يوم الخميس", "ms": 769.2}
+{"t_ms": 60315.5, "turn": "T-05", "stage": "caller", "event": "audio", "text": "في فترة", "ms": 769.2}
+{"t_ms": 61084.8, "turn": "T-05", "stage": "caller", "event": "audio", "text": "العصر متاح.", "ms": 769.2}
+{"t_ms": 61854.0, "turn": "T-05", "stage": "caller", "event": "audio", "text": "هل أثبت", "ms": 769.2}
+{"t_ms": 62623.2, "turn": "T-05", "stage": "caller", "event": "audio", "text": "لك الموعد", "ms": 769.2}
+{"t_ms": 63392.5, "turn": "T-05", "stage": "caller", "event": "audio", "text": "يوم الخميس", "ms": 769.2}
+{"t_ms": 64161.7, "turn": "T-05", "stage": "caller", "event": "audio", "text": "في فترة", "ms": 769.2}
+{"t_ms": 64930.9, "turn": "T-05", "stage": "caller", "event": "audio", "text": "العصر؟", "ms": 384.6}
+{"t_ms": 65315.5, "turn": "T-05", "stage": "caller", "event": "audio_done"}
+{"t_ms": 66225.5, "turn": "T-06", "stage": "recogniser", "event": "partial", "text": "Yes"}
+{"t_ms": 66765.5, "turn": "T-06", "stage": "recogniser", "event": "partial", "text": "Yes please"}
+{"t_ms": 67145.5, "turn": "T-06", "stage": "recogniser", "event": "partial", "text": "Yes please and"}
+{"t_ms": 67565.5, "turn": "T-06", "stage": "recogniser", "event": "partial", "text": "Yes please and can"}
+{"t_ms": 67965.5, "turn": "T-06", "stage": "recogniser", "event": "partial", "text": "Yes please and can the"}
+{"t_ms": 68605.5, "turn": "T-06", "stage": "recogniser", "event": "partial", "text": "Yes please and can the technician"}
+{"t_ms": 69065.5, "turn": "T-06", "stage": "recogniser", "event": "partial", "text": "Yes please and can the technician call"}
+{"t_ms": 69405.5, "turn": "T-06", "stage": "recogniser", "event": "partial", "text": "Yes please and can the technician call me"}
+{"t_ms": 69945.5, "turn": "T-06", "stage": "recogniser", "event": "partial", "text": "Yes please and can the technician call me before"}
+{"t_ms": 70257.8, "turn": "T-06", "stage": "caller", "event": "speech_end"}
+{"t_ms": 70525.5, "turn": "T-06", "stage": "recogniser", "event": "partial", "text": "Yes please and can the technician call me before coming"}
+{"t_ms": 70965.5, "turn": "T-06", "stage": "vad", "event": "end_of_turn"}
+{"t_ms": 71105.5, "turn": "T-06", "stage": "recogniser", "event": "final", "text": "Yes please and can the technician call me before coming"}
+{"t_ms": 71105.5, "turn": "T-06", "stage": "model", "event": "request"}
+{"t_ms": 71455.5, "turn": "T-06", "stage": "tool", "event": "start", "name": "book_visit"}
+{"t_ms": 71455.5, "turn": "T-06", "stage": "synthesiser", "event": "request", "text": "One moment, I am checking the "}
+{"t_ms": 71615.5, "turn": "T-06", "stage": "synthesiser", "event": "first_chunk"}
+{"t_ms": 71725.5, "turn": "T-06", "stage": "caller", "event": "first_audio", "text": "One moment,"}
+{"t_ms": 71725.5, "turn": "T-06", "stage": "caller", "event": "audio", "text": "One moment,", "ms": 769.2}
+{"t_ms": 72305.5, "turn": "T-06", "stage": "tool", "event": "end"}
+{"t_ms": 72494.8, "turn": "T-06", "stage": "caller", "event": "audio", "text": "I am", "ms": 769.2}
+{"t_ms": 72713.5, "turn": "T-06", "stage": "synthesiser", "event": "request", "text": "Done. Your visit is booked for"}
+{"t_ms": 72873.5, "turn": "T-06", "stage": "synthesiser", "event": "first_chunk"}
+{"t_ms": 73053.5, "turn": "T-06", "stage": "synthesiser", "event": "request", "text": "in the afternoon window."}
+{"t_ms": 73213.5, "turn": "T-06", "stage": "synthesiser", "event": "first_chunk"}
+{"t_ms": 73264.0, "turn": "T-06", "stage": "caller", "event": "audio", "text": "checking the", "ms": 769.2}
+{"t_ms": 73273.5, "turn": "T-06", "stage": "synthesiser", "event": "request", "text": "The technician will call you b"}
+{"t_ms": 73433.5, "turn": "T-06", "stage": "synthesiser", "event": "first_chunk"}
+{"t_ms": 73613.5, "turn": "T-06", "stage": "synthesiser", "event": "request", "text": "Is there anything else?"}
+{"t_ms": 73773.5, "turn": "T-06", "stage": "synthesiser", "event": "first_chunk"}
+{"t_ms": 74033.2, "turn": "T-06", "stage": "caller", "event": "audio", "text": "slots.", "ms": 384.6}
+{"t_ms": 74417.8, "turn": "T-06", "stage": "caller", "event": "audio", "text": "Done. Your", "ms": 769.2}
+{"t_ms": 75187.1, "turn": "T-06", "stage": "caller", "event": "audio", "text": "visit is", "ms": 769.2}
+{"t_ms": 75956.3, "turn": "T-06", "stage": "caller", "event": "audio", "text": "booked for", "ms": 769.2}
+{"t_ms": 76725.5, "turn": "T-06", "stage": "caller", "event": "audio", "text": "Thursday,", "ms": 384.6}
+{"t_ms": 77110.2, "turn": "T-06", "stage": "caller", "event": "audio", "text": "in the", "ms": 769.2}
+{"t_ms": 77879.4, "turn": "T-06", "stage": "caller", "event": "audio", "text": "afternoon window.", "ms": 769.2}
+{"t_ms": 78648.6, "turn": "T-06", "stage": "caller", "event": "audio", "text": "The technician", "ms": 769.2}
+{"t_ms": 79417.8, "turn": "T-06", "stage": "caller", "event": "audio", "text": "will call", "ms": 769.2}
+{"t_ms": 80187.1, "turn": "T-06", "stage": "caller", "event": "audio", "text": "you before", "ms": 769.2}
+{"t_ms": 80956.3, "turn": "T-06", "stage": "caller", "event": "audio", "text": "arriving.", "ms": 384.6}
+{"t_ms": 81340.9, "turn": "T-06", "stage": "caller", "event": "audio", "text": "Is there", "ms": 769.2}
+{"t_ms": 82110.2, "turn": "T-06", "stage": "caller", "event": "audio", "text": "anything else?", "ms": 769.2}
+{"t_ms": 82879.4, "turn": "T-06", "stage": "caller", "event": "audio_done"}
+{"t_ms": 83829.4, "turn": "T-07", "stage": "recogniser", "event": "partial", "text": "مرحبا"}
+{"t_ms": 84389.4, "turn": "T-07", "stage": "recogniser", "event": "partial", "text": "مرحبا الكهربا"}
+{"t_ms": 84729.4, "turn": "T-07", "stage": "recogniser", "event": "partial", "text": "مرحبا الكهربا عم"}
+{"t_ms": 85149.4, "turn": "T-07", "stage": "recogniser", "event": "partial", "text": "مرحبا الكهربا عم تقطع"}
+{"t_ms": 85729.4, "turn": "T-07", "stage": "recogniser", "event": "partial", "text": "مرحبا الكهربا عم تقطع بالمطبخ"}
+{"t_ms": 86029.4, "turn": "T-07", "stage": "recogniser", "event": "partial", "text": "مرحبا الكهربا عم تقطع بالمطبخ كل"}
+{"t_ms": 86156.5, "turn": "T-07", "stage": "caller", "event": "speech_end"}
+{"t_ms": 86409.4, "turn": "T-07", "stage": "recogniser", "event": "partial", "text": "مرحبا الكهربا عم تقطع بالمطبخ كل شوي"}
+{"t_ms": 86849.4, "turn": "T-07", "stage": "vad", "event": "end_of_turn"}
+{"t_ms": 86989.4, "turn": "T-07", "stage": "recogniser", "event": "final", "text": "مرحبا الكهربا عم تقطع بالمطبخ كل شوي"}
+{"t_ms": 86989.4, "turn": "T-07", "stage": "model", "event": "request"}
+{"t_ms": 87395.4, "turn": "T-07", "stage": "synthesiser", "event": "request", "text": "أهلًا بك، سلامتك."}
+{"t_ms": 87555.4, "turn": "T-07", "stage": "synthesiser", "event": "first_chunk"}
+{"t_ms": 87615.4, "turn": "T-07", "stage": "synthesiser", "event": "request", "text": "يستطيع فني الكهرباء أن يأتي وي"}
+{"t_ms": 87665.4, "turn": "T-07", "stage": "caller", "event": "first_audio", "text": "أهلًا بك،"}
+{"t_ms": 87665.4, "turn": "T-07", "stage": "caller", "event": "audio", "text": "أهلًا بك،", "ms": 769.2}
+{"t_ms": 87775.4, "turn": "T-07", "stage": "synthesiser", "event": "first_chunk"}
+{"t_ms": 87955.4, "turn": "T-07", "stage": "synthesiser", "event": "request", "text": "أي يوم يناسبك،"}
+{"t_ms": 88115.4, "turn": "T-07", "stage": "synthesiser", "event": "first_chunk"}
+{"t_ms": 88175.4, "turn": "T-07", "stage": "synthesiser", "event": "request", "text": "وأي فترة: الصباح أو العصر أو ا"}
+{"t_ms": 88335.4, "turn": "T-07", "stage": "synthesiser", "event": "first_chunk"}
+{"t_ms": 88434.6, "turn": "T-07", "stage": "caller", "event": "audio", "text": "سلامتك.", "ms": 384.6}
+{"t_ms": 88819.2, "turn": "T-07", "stage": "caller", "event": "audio", "text": "يستطيع فني", "ms": 769.2}
+{"t_ms": 89588.5, "turn": "T-07", "stage": "caller", "event": "audio", "text": "الكهرباء أن", "ms": 769.2}
+{"t_ms": 90357.7, "turn": "T-07", "stage": "caller", "event": "audio", "text": "يأتي ويفحص", "ms": 769.2}
+{"t_ms": 91126.9, "turn": "T-07", "stage": "caller", "event": "audio", "text": "المشكلة.", "ms": 384.6}
+{"t_ms": 91511.5, "turn": "T-07", "stage": "caller", "event": "audio", "text": "أي يوم", "ms": 769.2}
+{"t_ms": 92280.8, "turn": "T-07", "stage": "caller", "event": "audio", "text": "يناسبك،", "ms": 384.6}
+{"t_ms": 92665.4, "turn": "T-07", "stage": "caller", "event": "audio", "text": "وأي فترة:", "ms": 769.2}
+{"t_ms": 93434.6, "turn": "T-07", "stage": "caller", "event": "audio", "text": "الصباح أو", "ms": 769.2}
+{"t_ms": 94203.8, "turn": "T-07", "stage": "caller", "event": "audio", "text": "العصر أو", "ms": 769.2}
+{"t_ms": 94973.1, "turn": "T-07", "stage": "caller", "event": "audio", "text": "المساء؟", "ms": 384.6}
+{"t_ms": 95357.7, "turn": "T-07", "stage": "caller", "event": "audio_done"}
+{"t_ms": 96307.7, "turn": "T-08", "stage": "recogniser", "event": "partial", "text": "أريد"}
+{"t_ms": 96767.7, "turn": "T-08", "stage": "recogniser", "event": "partial", "text": "أريد إلغاء"}
+{"t_ms": 97187.7, "turn": "T-08", "stage": "recogniser", "event": "partial", "text": "أريد إلغاء موعد"}
+{"t_ms": 97647.7, "turn": "T-08", "stage": "recogniser", "event": "partial", "text": "أريد إلغاء موعد صيانة"}
+{"t_ms": 98227.7, "turn": "T-08", "stage": "recogniser", "event": "partial", "text": "أريد إلغاء موعد صيانة الغسالة"}
+{"t_ms": 98627.7, "turn": "T-08", "stage": "recogniser", "event": "partial", "text": "أريد إلغاء موعد صيانة الغسالة يوم"}
+{"t_ms": 98874.2, "turn": "T-08", "stage": "caller", "event": "speech_end"}
+{"t_ms": 99127.7, "turn": "T-08", "stage": "recogniser", "event": "partial", "text": "أريد إلغاء موعد صيانة الغسالة يوم الأحد"}
+{"t_ms": 99567.7, "turn": "T-08", "stage": "vad", "event": "end_of_turn"}
+{"t_ms": 99707.7, "turn": "T-08", "stage": "recogniser", "event": "final", "text": "أريد إلغاء موعد صيانة الغسالة يوم الأحد"}
+{"t_ms": 99707.7, "turn": "T-08", "stage": "model", "event": "request"}
+{"t_ms": 100057.7, "turn": "T-08", "stage": "tool", "event": "start", "name": "find_booking"}
+{"t_ms": 100057.7, "turn": "T-08", "stage": "synthesiser", "event": "request", "text": "لحظة، أشيك لك على المواعيد."}
+{"t_ms": 100217.7, "turn": "T-08", "stage": "synthesiser", "event": "first_chunk"}
+{"t_ms": 100327.7, "turn": "T-08", "stage": "caller", "event": "first_audio", "text": "لحظة، أشيك"}
+{"t_ms": 100327.7, "turn": "T-08", "stage": "caller", "event": "audio", "text": "لحظة، أشيك", "ms": 769.2}
+{"t_ms": 100557.7, "turn": "T-08", "stage": "tool", "event": "end"}
+{"t_ms": 101021.7, "turn": "T-08", "stage": "synthesiser", "event": "request", "text": "وجدت موعد صيانة الغسالة يوم ال"}
+{"t_ms": 101096.9, "turn": "T-08", "stage": "caller", "event": "audio", "text": "لك على", "ms": 769.2}
+{"t_ms": 101181.7, "turn": "T-08", "stage": "synthesiser", "event": "first_chunk"}
+{"t_ms": 101421.7, "turn": "T-08", "stage": "synthesiser", "event": "request", "text": "هل تريد إلغاءه؟"}
+{"t_ms": 101581.7, "turn": "T-08", "stage": "synthesiser", "event": "first_chunk"}
+{"t_ms": 101866.2, "turn": "T-08", "stage": "caller", "event": "audio", "text": "المواعيد.", "ms": 384.6}
+{"t_ms": 102250.8, "turn": "T-08", "stage": "caller", "event": "audio", "text": "وجدت موعد", "ms": 769.2}
+{"t_ms": 103020.0, "turn": "T-08", "stage": "caller", "event": "audio", "text": "صيانة الغسالة", "ms": 769.2}
+{"t_ms": 103789.2, "turn": "T-08", "stage": "caller", "event": "audio", "text": "يوم الأحد", "ms": 769.2}
+{"t_ms": 104558.5, "turn": "T-08", "stage": "caller", "event": "audio", "text": "في الفترة", "ms": 769.2}
+{"t_ms": 105327.7, "turn": "T-08", "stage": "caller", "event": "audio", "text": "الصباحية.", "ms": 384.6}
+{"t_ms": 105712.3, "turn": "T-08", "stage": "caller", "event": "audio", "text": "هل تريد", "ms": 769.2}
+{"t_ms": 106481.5, "turn": "T-08", "stage": "caller", "event": "audio", "text": "إلغاءه؟", "ms": 384.6}
+{"t_ms": 106866.2, "turn": "T-08", "stage": "caller", "event": "audio_done"}
+{"t_ms": 107656.2, "turn": "T-09", "stage": "recogniser", "event": "partial", "text": "My"}
+{"t_ms": 108176.2, "turn": "T-09", "stage": "recogniser", "event": "partial", "text": "My number"}
+{"t_ms": 108476.2, "turn": "T-09", "stage": "recogniser", "event": "partial", "text": "My number is"}
+{"t_ms": 108956.2, "turn": "T-09", "stage": "recogniser", "event": "partial", "text": "My number is zero"}
+{"t_ms": 109396.2, "turn": "T-09", "stage": "recogniser", "event": "partial", "text": "My number is zero five"}
+{"t_ms": 109736.2, "turn": "T-09", "stage": "recogniser", "event": "partial", "text": "My number is zero five one"}
+{"t_ms": 110156.2, "turn": "T-09", "stage": "recogniser", "event": "partial", "text": "My number is zero five one two"}
+{"t_ms": 110636.2, "turn": "T-09", "stage": "recogniser", "event": "partial", "text": "My number is zero five one two three"}
+{"t_ms": 111076.2, "turn": "T-09", "stage": "recogniser", "event": "partial", "text": "My number is zero five one two three four"}
+{"t_ms": 111496.2, "turn": "T-09", "stage": "recogniser", "event": "partial", "text": "My number is zero five one two three four five"}
+{"t_ms": 111916.2, "turn": "T-09", "stage": "recogniser", "event": "partial", "text": "My number is zero five one two three four five six"}
+{"t_ms": 112151.2, "turn": "T-09", "stage": "caller", "event": "speech_end"}
+{"t_ms": 112416.2, "turn": "T-09", "stage": "recogniser", "event": "partial", "text": "My number is zero five one two three four five six seven"}
+{"t_ms": 112856.2, "turn": "T-09", "stage": "vad", "event": "end_of_turn"}
+{"t_ms": 112996.2, "turn": "T-09", "stage": "recogniser", "event": "final", "text": "My number is zero five one two three four five six seven"}
+{"t_ms": 112996.2, "turn": "T-09", "stage": "model", "event": "request"}
+{"t_ms": 113514.2, "turn": "T-09", "stage": "synthesiser", "event": "request", "text": "Thank you. I have zero five on"}
+{"t_ms": 113674.2, "turn": "T-09", "stage": "synthesiser", "event": "first_chunk"}
+{"t_ms": 113784.2, "turn": "T-09", "stage": "caller", "event": "first_audio", "text": "Thank you."}
+{"t_ms": 113784.2, "turn": "T-09", "stage": "caller", "event": "audio", "text": "Thank you.", "ms": 769.2}
+{"t_ms": 113854.2, "turn": "T-09", "stage": "synthesiser", "event": "request", "text": "two three four,"}
+{"t_ms": 114014.2, "turn": "T-09", "stage": "synthesiser", "event": "first_chunk"}
+{"t_ms": 114074.2, "turn": "T-09", "stage": "synthesiser", "event": "request", "text": "five six seven."}
+{"t_ms": 114234.2, "turn": "T-09", "stage": "synthesiser", "event": "first_chunk"}
+{"t_ms": 114294.2, "turn": "T-09", "stage": "synthesiser", "event": "request", "text": "Is that right?"}
+{"t_ms": 114454.2, "turn": "T-09", "stage": "synthesiser", "event": "first_chunk"}
+{"t_ms": 114553.4, "turn": "T-09", "stage": "caller", "event": "audio", "text": "I have", "ms": 769.2}
+{"t_ms": 115322.6, "turn": "T-09", "stage": "caller", "event": "audio", "text": "zero five", "ms": 769.2}
+{"t_ms": 116091.8, "turn": "T-09", "stage": "caller", "event": "audio", "text": "one,", "ms": 384.6}
+{"t_ms": 116476.5, "turn": "T-09", "stage": "caller", "event": "audio", "text": "two three", "ms": 769.2}
+{"t_ms": 117245.7, "turn": "T-09", "stage": "caller", "event": "audio", "text": "four,", "ms": 384.6}
+{"t_ms": 117630.3, "turn": "T-09", "stage": "caller", "event": "audio", "text": "five six", "ms": 769.2}
+{"t_ms": 118399.5, "turn": "T-09", "stage": "caller", "event": "audio", "text": "seven.", "ms": 384.6}
+{"t_ms": 118784.2, "turn": "T-09", "stage": "caller", "event": "audio", "text": "Is that", "ms": 769.2}
+{"t_ms": 119553.4, "turn": "T-09", "stage": "caller", "event": "audio", "text": "right?", "ms": 384.6}
+{"t_ms": 119938.0, "turn": "T-09", "stage": "caller", "event": "audio_done"}
+{"t_ms": 120808.0, "turn": "T-10", "stage": "recogniser", "event": "partial", "text": "ابي"}
+{"t_ms": 121308.0, "turn": "T-10", "stage": "recogniser", "event": "partial", "text": "ابي اكنسل"}
+{"t_ms": 121828.0, "turn": "T-10", "stage": "recogniser", "event": "partial", "text": "ابي اكنسل الموعد"}
+{"t_ms": 122108.0, "turn": "T-10", "stage": "recogniser", "event": "partial", "text": "ابي اكنسل الموعد حق"}
+{"t_ms": 122317.3, "turn": "T-10", "stage": "caller", "event": "speech_end"}
+{"t_ms": 122568.0, "turn": "T-10", "stage": "recogniser", "event": "partial", "text": "ابي اكنسل الموعد حق بكرة"}
+{"t_ms": 123008.0, "turn": "T-10", "stage": "vad", "event": "end_of_turn"}
+{"t_ms": 123148.0, "turn": "T-10", "stage": "recogniser", "event": "final", "text": "ابي اكنسل الموعد حق بكرة"}
+{"t_ms": 123148.0, "turn": "T-10", "stage": "model", "event": "request"}
+{"t_ms": 123498.0, "turn": "T-10", "stage": "tool", "event": "start", "name": "find_booking"}
+{"t_ms": 123498.0, "turn": "T-10", "stage": "synthesiser", "event": "request", "text": "لحظة، أشيك لك على المواعيد."}
+{"t_ms": 123658.0, "turn": "T-10", "stage": "synthesiser", "event": "first_chunk"}
+{"t_ms": 123768.0, "turn": "T-10", "stage": "caller", "event": "first_audio", "text": "لحظة، أشيك"}
+{"t_ms": 123768.0, "turn": "T-10", "stage": "caller", "event": "audio", "text": "لحظة، أشيك", "ms": 769.2}
+{"t_ms": 123998.0, "turn": "T-10", "stage": "tool", "event": "end"}
+{"t_ms": 124434.0, "turn": "T-10", "stage": "synthesiser", "event": "request", "text": "وجدت موعدك غدًا في فترة العصر "}
+{"t_ms": 124537.2, "turn": "T-10", "stage": "caller", "event": "audio", "text": "لك على", "ms": 769.2}
+{"t_ms": 124594.0, "turn": "T-10", "stage": "synthesiser", "event": "first_chunk"}
+{"t_ms": 124774.0, "turn": "T-10", "stage": "synthesiser", "event": "request", "text": "هل تريد إلغاءه؟"}
+{"t_ms": 124934.0, "turn": "T-10", "stage": "synthesiser", "event": "first_chunk"}
+{"t_ms": 125306.5, "turn": "T-10", "stage": "caller", "event": "audio", "text": "المواعيد.", "ms": 384.6}
+{"t_ms": 125691.1, "turn": "T-10", "stage": "caller", "event": "audio", "text": "وجدت موعدك", "ms": 769.2}
+{"t_ms": 126460.3, "turn": "T-10", "stage": "caller", "event": "audio", "text": "غدًا في", "ms": 769.2}
+{"t_ms": 127229.5, "turn": "T-10", "stage": "caller", "event": "audio", "text": "فترة العصر", "ms": 769.2}
+{"t_ms": 127998.8, "turn": "T-10", "stage": "caller", "event": "audio", "text": "لصيانة السباكة.", "ms": 769.2}
+{"t_ms": 128768.0, "turn": "T-10", "stage": "caller", "event": "audio", "text": "هل تريد", "ms": 769.2}
+{"t_ms": 129537.2, "turn": "T-10", "stage": "caller", "event": "audio", "text": "إلغاءه؟", "ms": 384.6}
+{"t_ms": 129921.8, "turn": "T-10", "stage": "caller", "event": "audio_done"}
+{"t_ms": 130791.8, "turn": "T-11", "stage": "recogniser", "event": "partial", "text": "Can"}
+{"t_ms": 131091.8, "turn": "T-11", "stage": "recogniser", "event": "partial", "text": "Can I"}
+{"t_ms": 131511.8, "turn": "T-11", "stage": "recogniser", "event": "partial", "text": "Can I talk"}
+{"t_ms": 131851.8, "turn": "T-11", "stage": "recogniser", "event": "partial", "text": "Can I talk to"}
+{"t_ms": 132111.8, "turn": "T-11", "stage": "recogniser", "event": "partial", "text": "Can I talk to a"}
+{"t_ms": 132611.8, "turn": "T-11", "stage": "recogniser", "event": "partial", "text": "Can I talk to a person"}
+{"t_ms": 132901.9, "turn": "T-11", "stage": "caller", "event": "speech_end"}
+{"t_ms": 133171.8, "turn": "T-11", "stage": "recogniser", "event": "partial", "text": "Can I talk to a person please"}
+{"t_ms": 133611.8, "turn": "T-11", "stage": "vad", "event": "end_of_turn"}
+{"t_ms": 133751.8, "turn": "T-11", "stage": "recogniser", "event": "final", "text": "Can I talk to a person please"}
+{"t_ms": 133751.8, "turn": "T-11", "stage": "model", "event": "request"}
+{"t_ms": 134409.8, "turn": "T-11", "stage": "synthesiser", "event": "request", "text": "Of course. I am transferring y"}
+{"t_ms": 134569.8, "turn": "T-11", "stage": "synthesiser", "event": "first_chunk"}
+{"t_ms": 134679.8, "turn": "T-11", "stage": "caller", "event": "first_audio", "text": "Of course."}
+{"t_ms": 134679.8, "turn": "T-11", "stage": "caller", "event": "audio", "text": "Of course.", "ms": 769.2}
+{"t_ms": 134869.8, "turn": "T-11", "stage": "synthesiser", "event": "request", "text": "customer service team,"}
+{"t_ms": 135029.8, "turn": "T-11", "stage": "synthesiser", "event": "first_chunk"}
+{"t_ms": 135089.8, "turn": "T-11", "stage": "synthesiser", "event": "request", "text": "and I will pass on what you to"}
+{"t_ms": 135249.8, "turn": "T-11", "stage": "synthesiser", "event": "first_chunk"}
+{"t_ms": 135449.1, "turn": "T-11", "stage": "caller", "event": "audio", "text": "I am", "ms": 769.2}
+{"t_ms": 136218.3, "turn": "T-11", "stage": "caller", "event": "audio", "text": "transferring you", "ms": 769.2}
+{"t_ms": 136987.5, "turn": "T-11", "stage": "caller", "event": "audio", "text": "now to", "ms": 769.2}
+{"t_ms": 137756.8, "turn": "T-11", "stage": "caller", "event": "audio", "text": "a member", "ms": 769.2}
+{"t_ms": 138526.0, "turn": "T-11", "stage": "caller", "event": "audio", "text": "of our", "ms": 769.2}
+{"t_ms": 139295.2, "turn": "T-11", "stage": "caller", "event": "audio", "text": "customer service", "ms": 769.2}
+{"t_ms": 140064.5, "turn": "T-11", "stage": "caller", "event": "audio", "text": "team,", "ms": 384.6}
+{"t_ms": 140449.1, "turn": "T-11", "stage": "caller", "event": "audio", "text": "and I", "ms": 769.2}
+{"t_ms": 141218.3, "turn": "T-11", "stage": "caller", "event": "audio", "text": "will pass", "ms": 769.2}
+{"t_ms": 141987.5, "turn": "T-11", "stage": "caller", "event": "audio", "text": "on what", "ms": 769.2}
+{"t_ms": 142756.8, "turn": "T-11", "stage": "caller", "event": "audio", "text": "you told", "ms": 769.2}
+{"t_ms": 143526.0, "turn": "T-11", "stage": "caller", "event": "audio", "text": "me.", "ms": 384.6}
+{"t_ms": 143910.6, "turn": "T-11", "stage": "caller", "event": "audio_done"}
+{"t_ms": 144800.6, "turn": "T-12", "stage": "recogniser", "event": "partial", "text": "فيه"}
+{"t_ms": 145220.6, "turn": "T-12", "stage": "recogniser", "event": "partial", "text": "فيه ريحة"}
+{"t_ms": 145600.6, "turn": "T-12", "stage": "recogniser", "event": "partial", "text": "فيه ريحة غاز"}
+{"t_ms": 146080.6, "turn": "T-12", "stage": "recogniser", "event": "partial", "text": "فيه ريحة غاز قوية"}
+{"t_ms": 146400.6, "turn": "T-12", "stage": "recogniser", "event": "partial", "text": "فيه ريحة غاز قوية في"}
+{"t_ms": 146685.8, "turn": "T-12", "stage": "caller", "event": "speech_end"}
+{"t_ms": 146940.6, "turn": "T-12", "stage": "recogniser", "event": "partial", "text": "فيه ريحة غاز قوية في المطبخ"}
+{"t_ms": 147380.6, "turn": "T-12", "stage": "vad", "event": "end_of_turn"}
+{"t_ms": 147520.6, "turn": "T-12", "stage": "recogniser", "event": "final", "text": "فيه ريحة غاز قوية في المطبخ"}
+{"t_ms": 147520.6, "turn": "T-12", "stage": "model", "event": "request"}
+{"t_ms": 147982.6, "turn": "T-12", "stage": "synthesiser", "event": "request", "text": "سلامتك. هذا قد يكون خطرًا."}
+{"t_ms": 148142.6, "turn": "T-12", "stage": "synthesiser", "event": "first_chunk"}
+{"t_ms": 148252.6, "turn": "T-12", "stage": "caller", "event": "first_audio", "text": "سلامتك. هذا"}
+{"t_ms": 148252.6, "turn": "T-12", "stage": "caller", "event": "audio", "text": "سلامتك. هذا", "ms": 769.2}
+{"t_ms": 148262.6, "turn": "T-12", "stage": "synthesiser", "event": "request", "text": "لا تشغّل أي مفتاح كهربائي،"}
+{"t_ms": 148422.6, "turn": "T-12", "stage": "synthesiser", "event": "first_chunk"}
+{"t_ms": 148542.6, "turn": "T-12", "stage": "synthesiser", "event": "request", "text": "افتح النوافذ، واخرج من المنزل "}
+{"t_ms": 148702.6, "turn": "T-12", "stage": "synthesiser", "event": "first_chunk"}
+{"t_ms": 148882.6, "turn": "T-12", "stage": "synthesiser", "event": "request", "text": "أحوّلك الآن إلى موظف فورًا."}
+{"t_ms": 149021.8, "turn": "T-12", "stage": "caller", "event": "audio", "text": "قد يكون", "ms": 769.2}
+{"t_ms": 149042.6, "turn": "T-12", "stage": "synthesiser", "event": "first_chunk"}
+{"t_ms": 149791.1, "turn": "T-12", "stage": "caller", "event": "audio", "text": "خطرًا.", "ms": 384.6}
+{"t_ms": 150175.7, "turn": "T-12", "stage": "caller", "event": "audio", "text": "لا تشغّل", "ms": 769.2}
+{"t_ms": 150944.9, "turn": "T-12", "stage": "caller", "event": "audio", "text": "أي مفتاح", "ms": 769.2}
+{"t_ms": 151714.2, "turn": "T-12", "stage": "caller", "event": "audio", "text": "كهربائي،", "ms": 384.6}
+{"t_ms": 152098.8, "turn": "T-12", "stage": "caller", "event": "audio", "text": "افتح النوافذ،", "ms": 769.2}
+{"t_ms": 152868.0, "turn": "T-12", "stage": "caller", "event": "audio", "text": "واخرج من", "ms": 769.2}
+{"t_ms": 153637.2, "turn": "T-12", "stage": "caller", "event": "audio", "text": "المنزل إن", "ms": 769.2}
+{"t_ms": 154406.5, "turn": "T-12", "stage": "caller", "event": "audio", "text": "استطعت.", "ms": 384.6}
+{"t_ms": 154791.1, "turn": "T-12", "stage": "caller", "event": "audio", "text": "أحوّلك الآن", "ms": 769.2}
+{"t_ms": 155560.3, "turn": "T-12", "stage": "caller", "event": "audio", "text": "إلى موظف", "ms": 769.2}
+{"t_ms": 156329.5, "turn": "T-12", "stage": "caller", "event": "audio", "text": "فورًا.", "ms": 384.6}
+{"t_ms": 156714.2, "turn": "T-12", "stage": "caller", "event": "audio_done"}
