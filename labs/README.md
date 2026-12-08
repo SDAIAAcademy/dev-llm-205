@@ -53,6 +53,10 @@ Set `$env:VOICE_QUICK = "1"` before starting Jupyter for a quick run on part of 
 
 The four labs are graded (45% of the course together, 11.25% each). **They are not copy-proof:** the solutions are in `solutions/` in this public repository, and the data is committed. What is graded is your run log, your written notes (the three lines on the trace, the three architecture choices, the settings note, the fallback) and your explanation of them to the trainer.
 
+## The capstone
+
+`capstone/` holds the starter of the build project: your line (`line.py`), the harness that runs it on eight scripted practice calls or on a call you type, and the scorer. The brief, the case's rules for the line and the commands are in [`capstone/README.md`](capstone/README.md). The assessor also runs every line on calls kept off this repository.
+
 ## The data
 
 Every turn, transcript, reply, booking and timing is **synthetic**, written by the course with fixed seeds. Customers, bookings, technicians and districts appear as codes (`C-0412`, `R-58213`, `W1`, `D-07`) and staff by role only. Phone numbers start with 05 and have nine digits: one digit short of a real mobile number, on purpose.
@@ -66,4 +70,4 @@ Every turn, transcript, reply, booking and timing is **synthetic**, written by t
 
 ## For maintainers
 
-The notebooks are generated from the percent-format sources in `_src/` by `_tools/py2nb.py` (`uv run python _tools/py2nb.py` from `labs/`), which also writes the solutions to `solutions/`. Edit the sources, not the notebooks. `_tools/slide_examples.py` computes every number on the slides from a parallel example (the spare-parts order line). Delete `labs/out/` and `labs/capstone/out/` before running the course's `academy check`.
+The notebooks are generated from the percent-format sources in `_src/` by `_tools/py2nb.py` (`uv run python _tools/py2nb.py` from `labs/`), which also writes the solutions to `solutions/`. Edit the sources, not the notebooks. `_tools/slide_examples.py` computes every number on the slides from a parallel example (the spare-parts order line), and `_tools/bank_numbers.py` every number in the practice questions. Delete `labs/out/` and `labs/capstone/out/` before running the course's `academy check`.

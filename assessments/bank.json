@@ -3,27 +3,168 @@
   "version": 1,
   "questions": [
     {
-      "id": "q-example-1",
+      "id": "q-lo1-refill-choice",
       "type": "single",
-      "prompt": "REPLACE: a practice question on LO1, as a short scenario",
+      "prompt": "A pharmacy refill line reads back the medicine and the dose, and must keep a record of exactly what the caller agreed before a refill is sent. Which architecture fits?",
       "options": [
-        "REPLACE: a wrong option that a common misconception makes tempting",
-        "REPLACE: the right answer",
-        "REPLACE: a wrong option that a common misconception makes tempting",
-        "REPLACE: a wrong option that a common misconception makes tempting"
+        "A speech-to-speech session, for the fastest replies",
+        "A full-duplex front end that confirms the dose itself",
+        "A cascade that checks the text before it is spoken",
+        "Any of them, given firm instructions"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "The dose and the record need text that can be checked before it is spoken, which only the cascade gives.",
+      "misconceptions": [
+        "Chooses speed over control: the dose would be spoken before any text could be checked",
+        "Puts a fact that needs checking in the layer that should only talk",
+        "",
+        "Instructions do not create text to check before the audio is played"
+      ],
+      "lo": [
+        "LO1"
+      ],
+      "day": "day1",
+      "session": 2,
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "q-lo1-long-search",
+      "type": "single",
+      "prompt": "A school transport line lets a parent ask for a bus's route history, a search that takes about ten seconds, while the parent keeps asking small questions. Which design keeps the call natural?",
+      "options": [
+        "A full-duplex front end with a separate back end",
+        "A cascade that speaks only once the search has returned",
+        "A session that awaits the search inline",
+        "A cascade with a shorter silence wait"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "The front end keeps answering while the slow search runs elsewhere and reports back.",
+      "misconceptions": [
+        "",
+        "Leaves ten seconds of silence in which the parent cannot be answered",
+        "Blocks every event behind the search, so the small questions wait too",
+        "Shortens the turn ending, not the search, which is most of the wait"
+      ],
+      "lo": [
+        "LO1"
+      ],
+      "day": "day1",
+      "session": 2,
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "q-lo1-fair-compare",
+      "type": "single",
+      "prompt": "A team reports that its speech-to-speech session answers 450 ms sooner than its cascade. The session waits 500 ms of silence before ending a turn; the cascade waits 900 ms. What should the team conclude first?",
+      "options": [
+        "The session's model is 450 ms faster than the cascade's",
+        "The cascade should be dropped, since it is slower on these turns",
+        "Latency does not differ between the architectures",
+        "Most of the gap may be the silence setting; compare at one setting"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "A 400 ms difference in the silence wait can explain most of a 450 ms gap.",
+      "misconceptions": [
+        "Credits the model with a gap the turn-ending setting may explain",
+        "Decides on a comparison that is not like for like",
+        "Dismisses a real difference instead of measuring it fairly",
+        ""
+      ],
+      "lo": [
+        "LO1"
+      ],
+      "day": "day1",
+      "session": 2,
+      "level": "evaluate",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "q-lo1-transcript-tf",
+      "type": "tf",
+      "prompt": "In a speech-to-speech session, the transcript of what the agent said can arrive after the caller has already heard it.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "The session streams audio first and its transcript trails it, so text arrives too late to check early words.",
+      "misconceptions": [
+        "",
+        "Assumes text comes first, as in a cascade"
+      ],
+      "lo": [
+        "LO1"
+      ],
+      "day": "day1",
+      "session": 2,
+      "level": "understand",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "q-lo2-ttfa-start",
+      "type": "single",
+      "prompt": "A car service centre's booking agent reports its time to first audio. From which moment should the clock start?",
+      "options": [
+        "The moment the server receives the last audio frame",
+        "The end of the caller's last word, at the caller",
+        "The moment the end of the turn is detected",
+        "The arrival of the model's first token"
       ],
       "correct": [
         1
       ],
-      "explanation": "REPLACE: why the right answer is right, in one sentence",
+      "explanation": "The caller's wait starts when they stop speaking, so the clock starts there, at the caller.",
       "misconceptions": [
-        "REPLACE: the misconception behind this option",
+        "Leaves out the inbound channel time the caller waits through",
         "",
-        "REPLACE: the misconception behind this option",
-        "REPLACE: the misconception behind this option"
+        "Leaves out the silence wait, often the largest stage",
+        "Leaves out the turn ending and the recognition"
       ],
       "lo": [
-        "LO1"
+        "LO2"
+      ],
+      "day": "day1",
+      "session": 1,
+      "level": "remember",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "q-lo2-p90",
+      "type": "single",
+      "prompt": "Ten turns of a car service line take, to first audio: 900, 950, 1,000, 1,000, 1,050, 1,100, 1,150, 1,200, 2,600 and 3,100 ms. What is the 90th percentile by nearest rank?",
+      "options": [
+        "1,050 ms",
+        "1,405 ms",
+        "2,600 ms",
+        "3,100 ms"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "The nearest-rank 90th percentile of ten values is the 9th smallest: 2,600 ms.",
+      "misconceptions": [
+        "This is the median: the 5th of 10 values",
+        "This is the mean, a value no turn had",
+        "",
+        "This is the largest value, the 100th percentile"
+      ],
+      "lo": [
+        "LO2"
       ],
       "day": "day1",
       "session": 1,
@@ -32,20 +173,54 @@
       "weight": 1
     },
     {
-      "id": "q-example-2",
-      "type": "tf",
-      "prompt": "REPLACE: a statement on LO2 that is true",
+      "id": "q-lo2-useful-audio",
+      "type": "single",
+      "prompt": "The car service line now says a short filler while a parts lookup of 1,200 ms runs, and its median time to first audio falls from 2,100 to 900 ms. What else should the report to the service manager show?",
       "options": [
-        "True",
-        "False"
+        "Only the new median, as the target is met",
+        "The recogniser's word error rate on the turns",
+        "The time to the first useful audio",
+        "The number of words in each filler"
       ],
       "correct": [
-        0
+        2
       ],
-      "explanation": "REPLACE: why the right answer is right, in one sentence",
+      "explanation": "The filler moves the first audio forward but the answer still waits for the lookup.",
+      "misconceptions": [
+        "Lets the filler hide the lookup: the answer comes no sooner",
+        "Measures accuracy, not when the answer is heard",
+        "",
+        "Counts the filler instead of measuring the wait for the answer"
+      ],
+      "lo": [
+        "LO2"
+      ],
+      "day": "day1",
+      "session": 1,
+      "level": "evaluate",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "q-lo2-overlap",
+      "type": "multi",
+      "prompt": "Which two changes let a later stage of a cascade start before the earlier stage has finished?",
+      "options": [
+        "Partial transcripts from a streaming recogniser",
+        "Clauses sent to the synthesiser as the model writes",
+        "A larger audio buffer at the caller's side",
+        "Transcribing the whole turn with a file-based model"
+      ],
+      "correct": [
+        0,
+        1
+      ],
+      "explanation": "Partials and clauses pass on what is ready, so the next stage starts while the earlier one finishes.",
       "misconceptions": [
         "",
-        "REPLACE: the misconception behind this option"
+        "",
+        "A buffer delays playback; it does not overlap stages",
+        "Waits for the whole turn before anything moves on"
       ],
       "lo": [
         "LO2"
@@ -57,52 +232,23 @@
       "weight": 1
     },
     {
-      "id": "q-example-3",
-      "type": "single",
-      "prompt": "REPLACE: a practice question on LO3, as a short scenario",
-      "options": [
-        "REPLACE: a wrong option that a common misconception makes tempting",
-        "REPLACE: the right answer",
-        "REPLACE: a wrong option that a common misconception makes tempting",
-        "REPLACE: a wrong option that a common misconception makes tempting"
-      ],
-      "correct": [
-        1
-      ],
-      "explanation": "REPLACE: why the right answer is right, in one sentence",
-      "misconceptions": [
-        "REPLACE: the misconception behind this option",
-        "",
-        "REPLACE: the misconception behind this option",
-        "REPLACE: the misconception behind this option"
-      ],
-      "lo": [
-        "LO3"
-      ],
-      "day": "day1",
-      "session": 1,
-      "level": "apply",
-      "pool": "practice",
-      "weight": 1
-    },
-    {
-      "id": "q-example-4",
+      "id": "q-lo2-filler-tf",
       "type": "tf",
-      "prompt": "REPLACE: a statement on LO4 that is true",
+      "prompt": "A filler spoken while a tool runs brings forward the moment the caller hears the answer.",
       "options": [
         "True",
         "False"
       ],
       "correct": [
-        0
+        1
       ],
-      "explanation": "REPLACE: why the right answer is right, in one sentence",
+      "explanation": "A filler brings forward the first audio only; the answer still waits for the tool.",
       "misconceptions": [
-        "",
-        "REPLACE: the misconception behind this option"
+        "Takes the first audio for the first useful audio",
+        ""
       ],
       "lo": [
-        "LO4"
+        "LO2"
       ],
       "day": "day1",
       "session": 1,
@@ -111,31 +257,450 @@
       "weight": 1
     },
     {
-      "id": "q-example-5",
+      "id": "q-lo3-digit-pause",
       "type": "single",
-      "prompt": "REPLACE: a practice question on LO5, as a short scenario",
+      "prompt": "On a utility outage line, callers read a nine-digit account code in groups, pausing about 600 ms between groups. The endpoint ends a turn after 500 ms of silence. What happens?",
       "options": [
-        "REPLACE: a wrong option that a common misconception makes tempting",
-        "REPLACE: the right answer",
-        "REPLACE: a wrong option that a common misconception makes tempting",
-        "REPLACE: a wrong option that a common misconception makes tempting"
+        "The agent answers late after every turn",
+        "The agent answers in the middle of the code",
+        "Line noise is taken for the caller's speech",
+        "The caller's barge-ins are missed"
       ],
       "correct": [
         1
       ],
-      "explanation": "REPLACE: why the right answer is right, in one sentence",
+      "explanation": "Pauses longer than the silence wait end the turn while the caller is still reading digits.",
       "misconceptions": [
-        "REPLACE: the misconception behind this option",
+        "A short silence wait makes answers early, not late",
         "",
-        "REPLACE: the misconception behind this option",
-        "REPLACE: the misconception behind this option"
+        "Concerns the speech threshold, not the silence wait",
+        "Concerns speech while the agent talks, not pauses in the caller's turn"
+      ],
+      "lo": [
+        "LO3"
+      ],
+      "day": "day2",
+      "session": 1,
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "q-lo3-hysteresis",
+      "type": "single",
+      "prompt": "Why does an energy detector of voice activity use a higher threshold to start speech than to stop it?",
+      "options": [
+        "So it adapts to each caller's voice on its own",
+        "So it can tell one language from another",
+        "So the silence wait can be left out",
+        "So short dips and short bursts do not flip it"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "A gap between the two thresholds stops brief dips or bursts from switching speech on and off.",
+      "misconceptions": [
+        "Two fixed thresholds do not adapt; a noise-floor estimate does",
+        "Energy says nothing about which language is spoken",
+        "The silence wait still decides when the turn ends",
+        ""
+      ],
+      "lo": [
+        "LO3"
+      ],
+      "day": "day2",
+      "session": 1,
+      "level": "understand",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "q-lo3-backchannel",
+      "type": "single",
+      "prompt": "While the agent reads a three-sentence confirmation, the caller says a short \"mm-hm\" twice, and the agent stops talking both times. What fixes this?",
+      "options": [
+        "Turn barge-in off for the whole call",
+        "Lower the energy threshold for speech",
+        "Raise the silence wait the detector uses before ending a turn",
+        "Count short sounds during agent speech as backchannel"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Short sounds while the agent speaks are usually listening signals, not a bid for the turn.",
+      "misconceptions": [
+        "Also stops the caller from correcting a wrong detail",
+        "Makes the detector hear more, so it stops even more often",
+        "The silence wait ends the caller's turns; it does not decide when the agent stops",
+        ""
+      ],
+      "lo": [
+        "LO3"
+      ],
+      "day": "day2",
+      "session": 1,
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "q-lo3-held-out",
+      "type": "single",
+      "prompt": "A settings note says cut-ins fell from six to one after tuning the thresholds on twelve scripted calls. What is most needed before the second engineer approves it?",
+      "options": [
+        "Results on calls that were not used for tuning",
+        "The mean energy of each of the twelve calls",
+        "A longer list of the thresholds that were tried",
+        "The model's first-token time on those calls"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Settings tuned on twelve calls can fit those calls; only unseen calls show whether they hold.",
+      "misconceptions": [
+        "",
+        "Describes the data, not whether the settings generalise",
+        "More tries on the same calls fit them more closely, not better",
+        "Measures the model, not the turn-taking settings"
+      ],
+      "lo": [
+        "LO3"
+      ],
+      "day": "day2",
+      "session": 1,
+      "level": "evaluate",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "q-lo3-wait-tf",
+      "type": "tf",
+      "prompt": "Lengthening the silence wait reduces cut-ins, but adds to the time to first audio of every turn that ends on silence.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Every turn that ends on silence waits the longer time before the agent can answer.",
+      "misconceptions": [
+        "",
+        "Thinks a longer wait costs nothing on turns that were already fine"
+      ],
+      "lo": [
+        "LO3"
+      ],
+      "day": "day2",
+      "session": 1,
+      "level": "understand",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "q-lo4-wer",
+      "type": "single",
+      "prompt": "After normalisation the reference is \"book a visit on sunday morning\" and the recogniser wrote \"book visit on sunday mornings\". What is the word error rate?",
+      "options": [
+        "17%",
+        "33%",
+        "40%",
+        "50%"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "One deletion and one substitution over six reference words is 2/6, about 33%.",
+      "misconceptions": [
+        "Counts only the missing word and forgets the substitution",
+        "",
+        "Divides by the recogniser's five words instead of the reference's six",
+        "Counts the substitution twice, as a deletion and an insertion"
+      ],
+      "lo": [
+        "LO4"
+      ],
+      "day": "day2",
+      "session": 2,
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "q-lo4-by-dialect",
+      "type": "single",
+      "prompt": "A recogniser scores 12% word error rate over 300 test utterances; the 40 Egyptian-dialect utterances among them score 31%. What should the report show?",
+      "options": [
+        "Only the 12%, since it covers all the callers",
+        "The rate per dialect, with how many utterances each",
+        "The mean of the per-utterance rates",
+        "The 12% with the Egyptian slice left out as too small"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Per-dialect rates with their counts show who the line fails and how sure the figure is.",
+      "misconceptions": [
+        "A pooled rate hides the slice where callers are failed",
+        "",
+        "Weights short utterances like long ones and still hides the slice",
+        "Drops the callers the line serves worst"
+      ],
+      "lo": [
+        "LO4"
+      ],
+      "day": "day2",
+      "session": 2,
+      "level": "evaluate",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "q-lo4-cer",
+      "type": "single",
+      "prompt": "Why report the character error rate next to the word error rate for Arabic speech?",
+      "options": [
+        "The character rate is always lower, so it reads better",
+        "One wrong letter or attached particle fails a whole word",
+        "A word error rate cannot be computed on Arabic script",
+        "The character rate leaves out the English words"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Arabic attaches particles to words, so a near miss counts as a whole word error; the character rate shows how near.",
+      "misconceptions": [
+        "Chooses a figure for how it looks, not for what it shows",
+        "",
+        "Word error rate works on any text split into words",
+        "Characters of every script are counted"
+      ],
+      "lo": [
+        "LO4"
+      ],
+      "day": "day2",
+      "session": 2,
+      "level": "understand",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "q-lo4-digits",
+      "type": "single",
+      "prompt": "A pharmacy line's recogniser has a low word error rate, yet gets one digit wrong in one refill code out of ten. What should the line do?",
+      "options": [
+        "Accept the code, as the overall error rate is low",
+        "Ask the caller to repeat the whole request",
+        "Switch to a recogniser with a lower pooled rate",
+        "Read the code back, and offer the keypad for digits"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "A read-back catches the wrong digit, and the keypad gives an exact way to correct it.",
+      "misconceptions": [
+        "A low average does not protect the one detail that must be exact",
+        "Repeats everything instead of checking the detail at risk",
+        "A better average can still miss digits; the check is what protects them",
+        ""
+      ],
+      "lo": [
+        "LO4"
+      ],
+      "day": "day2",
+      "session": 2,
+      "level": "evaluate",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "q-lo4-normalise-tf",
+      "type": "tf",
+      "prompt": "Two teams' word error rates can be compared only if both used the same normalisation of references and transcripts.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Normalisation decides what counts as an error, so different rules give different rates on the same output.",
+      "misconceptions": [
+        "",
+        "Treats a word error rate as fixed, whatever the text rules"
+      ],
+      "lo": [
+        "LO4"
+      ],
+      "day": "day2",
+      "session": 2,
+      "level": "understand",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "q-lo5-readback",
+      "type": "single",
+      "prompt": "A car service line is about to book a visit. Which behaviour meets the confirmation rule taught in the course?",
+      "options": [
+        "Read back the plate, day and window; book after a yes",
+        "Book first, then read the details back",
+        "Read back the day only, as the system has the rest",
+        "Skip the read-back when recognition confidence is high"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Reading back the details that recognition gets wrong, then waiting for a yes, stops a wrong booking.",
+      "misconceptions": [
+        "",
+        "Creates the side effect before the caller can correct it",
+        "Leaves the details recognition gets wrong unchecked",
+        "Confidence can be high on a wrong digit"
       ],
       "lo": [
         "LO5"
       ],
-      "day": "day1",
+      "day": "day2",
       "session": 1,
       "level": "apply",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "q-lo5-handover",
+      "type": "single",
+      "prompt": "Mid-booking, a caller says twice that they want to speak to someone. What should the line do?",
+      "options": [
+        "Hand over to a person, passing the call's context",
+        "Try once more to finish the booking first",
+        "End the call and send the contact number by text",
+        "Hand over without context, so the person starts fresh"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "A clear request for a person is a hand-over trigger, and the context spares the caller repeating it.",
+      "misconceptions": [
+        "",
+        "Keeps the caller in the line against a clear request",
+        "Drops the caller instead of handing over",
+        "Makes the caller repeat everything"
+      ],
+      "lo": [
+        "LO5"
+      ],
+      "day": "day2",
+      "session": 1,
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "q-lo5-personal-data",
+      "type": "single",
+      "prompt": "A booking line records calls and keeps each recording with the caller's phone number and booking. How does the Personal Data Protection Law treat those recordings?",
+      "options": [
+        "As outside the law unless the caller says a name",
+        "As outside the law once the call has ended",
+        "As personal data: they relate to an identifiable caller",
+        "As anonymous, because bookings are known by code"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "The law covers data from which a person can be identified, which a recording kept with a phone number is.",
+      "misconceptions": [
+        "A phone number and booking identify the caller without a name",
+        "Stored data stays personal data after the call",
+        "",
+        "A code that links back to a caller is not anonymous"
+      ],
+      "lo": [
+        "LO5"
+      ],
+      "day": "day2",
+      "session": 2,
+      "level": "understand",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "q-lo5-opening",
+      "type": "single",
+      "prompt": "Which opening of a voice line meets the course's rules for responsible voice behaviour?",
+      "options": [
+        "It greets the caller with a human first name",
+        "It says it is automated only if the caller asks",
+        "It records from the start and asks for consent at the end of the call",
+        "It says it is an AI system and asks consent to record"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Disclosure of the AI system and consent before recording come first, as the course's rules require.",
+      "misconceptions": [
+        "Leads the caller to think they are talking to a person",
+        "Leaves disclosure to chance",
+        "Records before consent, so a refusal comes too late",
+        ""
+      ],
+      "lo": [
+        "LO5"
+      ],
+      "day": "day2",
+      "session": 2,
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "q-lo5-consent-tf",
+      "type": "tf",
+      "prompt": "Under the course's rule, the line may start recording before it asks for consent, as long as it deletes the recording on a refusal.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "The course's rule is consent before recording; a refusal means nothing is recorded at all.",
+      "misconceptions": [
+        "Treats deletion afterwards as the same as not recording",
+        ""
+      ],
+      "lo": [
+        "LO5"
+      ],
+      "day": "day2",
+      "session": 2,
+      "level": "understand",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "q-lo5-cloned-voice-tf",
+      "type": "tf",
+      "prompt": "Cloning a staff member's voice for the line's greeting is acceptable without that person's consent if the words are accurate.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "A synthetic voice of a real person needs that person's consent, whatever the words say.",
+      "misconceptions": [
+        "Thinks accurate words make an unconsented voice acceptable",
+        ""
+      ],
+      "lo": [
+        "LO5"
+      ],
+      "day": "day2",
+      "session": 2,
+      "level": "understand",
       "pool": "practice",
       "weight": 1
     }

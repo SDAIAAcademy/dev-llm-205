@@ -310,7 +310,7 @@
         "weight": 20
       },
       {
-        "criterion": "Confirmation and correction: read-back of the reference, phone number, day and window before booking, and a correction taken, on the assessor's calls",
+        "criterion": "Confirmation and correction: read-back of the service, day, window and phone number before booking, a correction taken and the booking reference given, on the assessor's calls",
         "weight": 20
       },
       {
