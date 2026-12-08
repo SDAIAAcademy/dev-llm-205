@@ -68,6 +68,7 @@ SERVICES = {"ac": (("المكيف", "للمكيف", "مكيف"), ("air", "condit
             "appliance": (("الغسالة", "غسالة", "الثلاجة"), ("washing", "fridge"))}
 PERSON_WORDS = ("موظف", "شخص", "person", "someone", "agent")
 DANGER_WORDS = ("غاز", "شرار", "gas", "sparks")
+WATER_WORDS = ("ماء", "موية", "water")  # danger only together with an electrical word
 FILLERS = ("يعني", "اممم", "uh", "um")
 YES = ("ايوه", "نعم", "صح", "تمام", "yes", "correct", "right")
 NO = ("لا", "no")
@@ -121,8 +122,12 @@ def wants_person(text):
 
 
 def danger(text):
+    """A gas smell, sparks, or water together with something electrical."""
     ws = " ".join(norm(text))
-    return any(_n(x) in ws for x in DANGER_WORDS)
+    if any(_n(x) in ws for x in DANGER_WORDS):
+        return True
+    electric = SERVICES["electrical"][0] + SERVICES["electrical"][1]
+    return any(_n(x) in ws for x in WATER_WORDS) and any(_n(x) in ws for x in electric)
 
 
 def is_yes(text):

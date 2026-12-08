@@ -51,7 +51,7 @@ A link to a public GitHub repository of your own, individual, holding:
 
 - your `line.py` (with `voiceline.py`, `harness.py` and `score.py` unchanged beside it);
 - `demo/`: a copy of `capstone/out/` after your last run on the practice calls (`calls/`, `trace.jsonl`, `score.md`), plus at delivery any audio you recorded in the course's sandbox, with your own voice only and your own consent;
-- `REPORT.md`, one page: the latency table by stage from your trace, time to first audio against the target, the bottleneck named with the evidence; your turn-taking settings and fallback with the lab result behind each; anything your line still gets wrong.
+- `REPORT.md`, one page: the latency table by stage from your trace, time to first audio against the target, the bottleneck named with the evidence; your turn-taking settings and fallback with the lab result behind each, written for the second engineer who reviews every setting change (the head of customer service approves it; you recommend); anything your line still gets wrong.
 
 No keys, tokens or absolute paths of your machine in the repository or in the records.
 
