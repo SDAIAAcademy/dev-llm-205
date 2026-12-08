@@ -1,0 +1,100 @@
+{"utt": "U-001", "dialect": "msa", "channel": "browser", "code_switch": false, "reference": "أرغب في تغيير موعدي رقم ثلاثة ثلاثة ثلاثة واحد تسعة إلى يوم الخميس", "details": {"day": "Thu", "ref": "33319"}}
+{"utt": "U-002", "dialect": "msa", "channel": "phone", "code_switch": false, "reference": "هل يوجد موعد متاح يوم السبت مساء", "details": {"day": "Sat", "window": "W3"}}
+{"utt": "U-003", "dialect": "msa", "channel": "browser", "code_switch": true, "reference": "أريد حجز appointment لصيانة المكيف يوم الاثنين", "details": {"day": "Mon"}}
+{"utt": "U-004", "dialect": "msa", "channel": "phone", "code_switch": false, "reference": "هل يوجد موعد متاح يوم الأحد مساء", "details": {"day": "Sun", "window": "W3"}}
+{"utt": "U-005", "dialect": "msa", "channel": "browser", "code_switch": true, "reference": "أريد حجز appointment لصيانة الكهرباء يوم الثلاثاء", "details": {"day": "Tue"}}
+{"utt": "U-006", "dialect": "msa", "channel": "phone", "code_switch": false, "reference": "أريد حجز موعد لصيانة الغسالة يوم الأربعاء مساء", "details": {"day": "Wed", "window": "W3"}}
+{"utt": "U-007", "dialect": "msa", "channel": "browser", "code_switch": true, "reference": "أريد cancel الموعد رقم ستة أربعة تسعة اثنين ثلاثة", "details": {"ref": "64923"}}
+{"utt": "U-008", "dialect": "msa", "channel": "phone", "code_switch": true, "reference": "أريد حجز appointment لصيانة المكيف يوم السبت", "details": {"day": "Sat"}}
+{"utt": "U-009", "dialect": "msa", "channel": "browser", "code_switch": false, "reference": "أرغب في تغيير موعدي رقم سبعة واحد ثلاثة واحد أربعة إلى يوم الأربعاء", "details": {"day": "Wed", "ref": "71314"}}
+{"utt": "U-010", "dialect": "msa", "channel": "phone", "code_switch": false, "reference": "رقم جوالي صفر خمسة واحد ثمانية ثلاثة صفر أربعة اثنين ثمانية", "details": {"phone": "051830428"}}
+{"utt": "U-011", "dialect": "msa", "channel": "browser", "code_switch": false, "reference": "أريد حجز موعد لصيانة المكيف يوم الأحد صباحا", "details": {"day": "Sun", "window": "W1"}}
+{"utt": "U-012", "dialect": "msa", "channel": "phone", "code_switch": false, "reference": "أريد حجز موعد لصيانة الكهرباء يوم الاثنين عصرا", "details": {"day": "Mon", "window": "W2"}}
+{"utt": "U-013", "dialect": "msa", "channel": "browser", "code_switch": false, "reference": "رقم جوالي صفر خمسة ثلاثة اثنين سبعة واحد واحد ثلاثة سبعة", "details": {"phone": "053271137"}}
+{"utt": "U-014", "dialect": "msa", "channel": "phone", "code_switch": true, "reference": "أريد cancel الموعد رقم خمسة ستة اثنين سبعة سبعة", "details": {"ref": "56277"}}
+{"utt": "U-015", "dialect": "msa", "channel": "browser", "code_switch": false, "reference": "رقم جوالي صفر خمسة اثنين تسعة تسعة واحد تسعة أربعة سبعة", "details": {"phone": "052991947"}}
+{"utt": "U-016", "dialect": "msa", "channel": "phone", "code_switch": true, "reference": "أريد cancel الموعد رقم واحد ثمانية سبعة تسعة سبعة", "details": {"ref": "18797"}}
+{"utt": "U-017", "dialect": "msa", "channel": "browser", "code_switch": false, "reference": "أرغب في تغيير موعدي رقم ثلاثة ستة خمسة تسعة ستة إلى يوم الأربعاء", "details": {"day": "Wed", "ref": "36596"}}
+{"utt": "U-018", "dialect": "msa", "channel": "phone", "code_switch": false, "reference": "رقم جوالي صفر خمسة واحد ستة صفر تسعة ستة سبعة خمسة", "details": {"phone": "051609675"}}
+{"utt": "U-019", "dialect": "msa", "channel": "browser", "code_switch": false, "reference": "هل يوجد موعد متاح يوم الثلاثاء مساء", "details": {"day": "Tue", "window": "W3"}}
+{"utt": "U-020", "dialect": "msa", "channel": "phone", "code_switch": false, "reference": "أرغب في تغيير موعدي رقم ثمانية ثلاثة صفر سبعة تسعة إلى يوم الأربعاء", "details": {"day": "Wed", "ref": "83079"}}
+{"utt": "U-021", "dialect": "najdi", "channel": "browser", "code_switch": false, "reference": "ابي اغير موعدي رقم ستة ثلاثة تسعة سبعة أربعة ليوم الثلاثاء", "details": {"day": "Tue", "ref": "63974"}}
+{"utt": "U-022", "dialect": "najdi", "channel": "phone", "code_switch": false, "reference": "فيه موعد يوم الاثنين المسا", "details": {"day": "Mon", "window": "W3"}}
+{"utt": "U-023", "dialect": "najdi", "channel": "browser", "code_switch": false, "reference": "ابي احجز موعد صيانة الكهرباء يوم الاثنين المسا", "details": {"day": "Mon", "window": "W3"}}
+{"utt": "U-024", "dialect": "najdi", "channel": "phone", "code_switch": false, "reference": "ابي اغير موعدي رقم ثلاثة واحد سبعة سبعة واحد ليوم الخميس", "details": {"day": "Thu", "ref": "31771"}}
+{"utt": "U-025", "dialect": "najdi", "channel": "browser", "code_switch": false, "reference": "فيه موعد يوم الخميس العصر", "details": {"day": "Thu", "window": "W2"}}
+{"utt": "U-026", "dialect": "najdi", "channel": "phone", "code_switch": false, "reference": "فيه موعد يوم الأربعاء العصر", "details": {"day": "Wed", "window": "W2"}}
+{"utt": "U-027", "dialect": "najdi", "channel": "browser", "code_switch": false, "reference": "ابي اغير موعدي رقم ثمانية تسعة واحد ثمانية ثلاثة ليوم السبت", "details": {"day": "Sat", "ref": "89183"}}
+{"utt": "U-028", "dialect": "najdi", "channel": "phone", "code_switch": true, "reference": "ابي appointment يوم السبت الصبح", "details": {"day": "Sat", "window": "W1"}}
+{"utt": "U-029", "dialect": "najdi", "channel": "browser", "code_switch": false, "reference": "ابي احجز موعد صيانة الغسالة يوم الأحد الصبح", "details": {"day": "Sun", "window": "W1"}}
+{"utt": "U-030", "dialect": "najdi", "channel": "phone", "code_switch": false, "reference": "ابي احجز موعد صيانة المكيف يوم الثلاثاء المسا", "details": {"day": "Tue", "window": "W3"}}
+{"utt": "U-031", "dialect": "najdi", "channel": "browser", "code_switch": false, "reference": "رقمي صفر خمسة ثمانية ثمانية خمسة أربعة ثلاثة صفر ثمانية", "details": {"phone": "058854308"}}
+{"utt": "U-032", "dialect": "najdi", "channel": "phone", "code_switch": false, "reference": "رقمي صفر خمسة واحد ثمانية سبعة ثلاثة أربعة اثنين خمسة", "details": {"phone": "051873425"}}
+{"utt": "U-033", "dialect": "najdi", "channel": "browser", "code_switch": true, "reference": "الموعد رقم اثنين اثنين واحد أربعة تسعة ابي cancel له", "details": {"ref": "22149"}}
+{"utt": "U-034", "dialect": "najdi", "channel": "phone", "code_switch": false, "reference": "رقمي صفر خمسة ستة تسعة صفر ثمانية خمسة اثنين واحد", "details": {"phone": "056908521"}}
+{"utt": "U-035", "dialect": "najdi", "channel": "browser", "code_switch": false, "reference": "رقمي صفر خمسة ثمانية اثنين تسعة صفر صفر خمسة اثنين", "details": {"phone": "058290052"}}
+{"utt": "U-036", "dialect": "najdi", "channel": "phone", "code_switch": true, "reference": "ابي appointment يوم الخميس المسا", "details": {"day": "Thu", "window": "W3"}}
+{"utt": "U-037", "dialect": "najdi", "channel": "browser", "code_switch": false, "reference": "ابي احجز موعد صيانة المكيف يوم الخميس العصر", "details": {"day": "Thu", "window": "W2"}}
+{"utt": "U-038", "dialect": "najdi", "channel": "phone", "code_switch": true, "reference": "الموعد رقم سبعة اثنين تسعة أربعة أربعة ابي cancel له", "details": {"ref": "72944"}}
+{"utt": "U-039", "dialect": "najdi", "channel": "browser", "code_switch": true, "reference": "ابي appointment يوم الثلاثاء العصر", "details": {"day": "Tue", "window": "W2"}}
+{"utt": "U-040", "dialect": "najdi", "channel": "phone", "code_switch": true, "reference": "الموعد رقم ثلاثة أربعة واحد واحد خمسة ابي cancel له", "details": {"ref": "34115"}}
+{"utt": "U-041", "dialect": "hijazi", "channel": "browser", "code_switch": false, "reference": "ابغى اغير الموعد رقم سبعة ثمانية سبعة سبعة ثمانية ليوم الاثنين", "details": {"day": "Mon", "ref": "78778"}}
+{"utt": "U-042", "dialect": "hijazi", "channel": "phone", "code_switch": false, "reference": "فيه موعد فاضي يوم الأحد بالليل", "details": {"day": "Sun", "window": "W3"}}
+{"utt": "U-043", "dialect": "hijazi", "channel": "browser", "code_switch": true, "reference": "ابغى احجز appointment يوم الأربعاء", "details": {"day": "Wed"}}
+{"utt": "U-044", "dialect": "hijazi", "channel": "phone", "code_switch": true, "reference": "ممكن cancel للموعد رقم سبعة واحد ثلاثة تسعة ثلاثة", "details": {"ref": "71393"}}
+{"utt": "U-045", "dialect": "hijazi", "channel": "browser", "code_switch": false, "reference": "ابغى احجز موعد صيانة السباكة يوم الأربعاء الصباح", "details": {"day": "Wed", "window": "W1"}}
+{"utt": "U-046", "dialect": "hijazi", "channel": "phone", "code_switch": true, "reference": "ابغى احجز appointment يوم الثلاثاء", "details": {"day": "Tue"}}
+{"utt": "U-047", "dialect": "hijazi", "channel": "browser", "code_switch": false, "reference": "ابغى اغير الموعد رقم ثمانية اثنين أربعة خمسة اثنين ليوم الثلاثاء", "details": {"day": "Tue", "ref": "82452"}}
+{"utt": "U-048", "dialect": "hijazi", "channel": "phone", "code_switch": false, "reference": "فيه موعد فاضي يوم الأربعاء الصباح", "details": {"day": "Wed", "window": "W1"}}
+{"utt": "U-049", "dialect": "hijazi", "channel": "browser", "code_switch": false, "reference": "ابغى احجز موعد صيانة السباكة يوم الثلاثاء بالليل", "details": {"day": "Tue", "window": "W3"}}
+{"utt": "U-050", "dialect": "hijazi", "channel": "phone", "code_switch": false, "reference": "فيه موعد فاضي يوم الأحد الصباح", "details": {"day": "Sun", "window": "W1"}}
+{"utt": "U-051", "dialect": "hijazi", "channel": "browser", "code_switch": true, "reference": "ابغى احجز appointment يوم الخميس", "details": {"day": "Thu"}}
+{"utt": "U-052", "dialect": "hijazi", "channel": "phone", "code_switch": false, "reference": "ابغى اغير الموعد رقم ثمانية واحد ثمانية خمسة اثنين ليوم الخميس", "details": {"day": "Thu", "ref": "81852"}}
+{"utt": "U-053", "dialect": "hijazi", "channel": "browser", "code_switch": true, "reference": "ممكن cancel للموعد رقم ستة أربعة واحد واحد واحد", "details": {"ref": "64111"}}
+{"utt": "U-054", "dialect": "hijazi", "channel": "phone", "code_switch": false, "reference": "رقم جوالي صفر خمسة أربعة واحد واحد اثنين صفر صفر ثمانية", "details": {"phone": "054112008"}}
+{"utt": "U-055", "dialect": "hijazi", "channel": "browser", "code_switch": true, "reference": "ممكن cancel للموعد رقم اثنين ثمانية سبعة خمسة تسعة", "details": {"ref": "28759"}}
+{"utt": "U-056", "dialect": "hijazi", "channel": "phone", "code_switch": false, "reference": "ابغى احجز موعد صيانة الكهرباء يوم السبت الصباح", "details": {"day": "Sat", "window": "W1"}}
+{"utt": "U-057", "dialect": "hijazi", "channel": "browser", "code_switch": false, "reference": "فيه موعد فاضي يوم الاثنين بالليل", "details": {"day": "Mon", "window": "W3"}}
+{"utt": "U-058", "dialect": "hijazi", "channel": "phone", "code_switch": false, "reference": "ابغى احجز موعد صيانة الكهرباء يوم الأربعاء الصباح", "details": {"day": "Wed", "window": "W1"}}
+{"utt": "U-059", "dialect": "hijazi", "channel": "browser", "code_switch": false, "reference": "رقم جوالي صفر خمسة ثلاثة أربعة صفر ثمانية صفر ثمانية تسعة", "details": {"phone": "053408089"}}
+{"utt": "U-060", "dialect": "hijazi", "channel": "phone", "code_switch": false, "reference": "رقم جوالي صفر خمسة واحد واحد خمسة أربعة واحد سبعة صفر", "details": {"phone": "051154170"}}
+{"utt": "U-061", "dialect": "egyptian", "channel": "browser", "code_switch": true, "reference": "لو سمحت اعمل cancel للمعاد رقم واحد تسعة ثلاثة خمسة ستة", "details": {"ref": "19356"}}
+{"utt": "U-062", "dialect": "egyptian", "channel": "phone", "code_switch": true, "reference": "عايز احجز appointment يوم الثلاثاء", "details": {"day": "Tue"}}
+{"utt": "U-063", "dialect": "egyptian", "channel": "browser", "code_switch": false, "reference": "رقم الموبايل صفر خمسة تسعة تسعة واحد ثمانية ثلاثة صفر ثلاثة", "details": {"phone": "059918303"}}
+{"utt": "U-064", "dialect": "egyptian", "channel": "phone", "code_switch": false, "reference": "فيه معاد فاضي يوم الثلاثاء بالليل", "details": {"day": "Tue", "window": "W3"}}
+{"utt": "U-065", "dialect": "egyptian", "channel": "browser", "code_switch": false, "reference": "عايز احجز معاد صيانة الغسالة يوم الثلاثاء بالليل", "details": {"day": "Tue", "window": "W3"}}
+{"utt": "U-066", "dialect": "egyptian", "channel": "phone", "code_switch": false, "reference": "رقم الموبايل صفر خمسة ثلاثة خمسة ثمانية صفر سبعة ستة صفر", "details": {"phone": "053580760"}}
+{"utt": "U-067", "dialect": "egyptian", "channel": "browser", "code_switch": true, "reference": "لو سمحت اعمل cancel للمعاد رقم ثلاثة أربعة صفر واحد تسعة", "details": {"ref": "34019"}}
+{"utt": "U-068", "dialect": "egyptian", "channel": "phone", "code_switch": true, "reference": "لو سمحت اعمل cancel للمعاد رقم أربعة ثلاثة ثمانية صفر خمسة", "details": {"ref": "43805"}}
+{"utt": "U-069", "dialect": "egyptian", "channel": "browser", "code_switch": true, "reference": "عايز احجز appointment يوم السبت", "details": {"day": "Sat"}}
+{"utt": "U-070", "dialect": "egyptian", "channel": "phone", "code_switch": false, "reference": "رقم الموبايل صفر خمسة واحد صفر صفر ثلاثة صفر ثلاثة اثنين", "details": {"phone": "051003032"}}
+{"utt": "U-071", "dialect": "egyptian", "channel": "browser", "code_switch": false, "reference": "عايز اغير المعاد رقم ثمانية خمسة ثمانية واحد تسعة ليوم الأحد", "details": {"day": "Sun", "ref": "85819"}}
+{"utt": "U-072", "dialect": "egyptian", "channel": "phone", "code_switch": false, "reference": "عايز احجز معاد صيانة الكهرباء يوم السبت العصر", "details": {"day": "Sat", "window": "W2"}}
+{"utt": "U-073", "dialect": "egyptian", "channel": "browser", "code_switch": false, "reference": "فيه معاد فاضي يوم الاثنين العصر", "details": {"day": "Mon", "window": "W2"}}
+{"utt": "U-074", "dialect": "egyptian", "channel": "phone", "code_switch": false, "reference": "عايز احجز معاد صيانة السباكة يوم الخميس العصر", "details": {"day": "Thu", "window": "W2"}}
+{"utt": "U-075", "dialect": "egyptian", "channel": "browser", "code_switch": false, "reference": "فيه معاد فاضي يوم السبت الصبح", "details": {"day": "Sat", "window": "W1"}}
+{"utt": "U-076", "dialect": "egyptian", "channel": "phone", "code_switch": true, "reference": "عايز احجز appointment يوم الأربعاء", "details": {"day": "Wed"}}
+{"utt": "U-077", "dialect": "egyptian", "channel": "browser", "code_switch": false, "reference": "رقم الموبايل صفر خمسة خمسة أربعة سبعة أربعة أربعة ثمانية خمسة", "details": {"phone": "055474485"}}
+{"utt": "U-078", "dialect": "egyptian", "channel": "phone", "code_switch": false, "reference": "عايز احجز معاد صيانة السباكة يوم السبت العصر", "details": {"day": "Sat", "window": "W2"}}
+{"utt": "U-079", "dialect": "egyptian", "channel": "browser", "code_switch": false, "reference": "عايز اغير المعاد رقم سبعة أربعة ثمانية ستة تسعة ليوم الأربعاء", "details": {"day": "Wed", "ref": "74869"}}
+{"utt": "U-080", "dialect": "egyptian", "channel": "phone", "code_switch": false, "reference": "عايز اغير المعاد رقم أربعة أربعة واحد واحد خمسة ليوم الاثنين", "details": {"day": "Mon", "ref": "44115"}}
+{"utt": "U-081", "dialect": "levantine", "channel": "browser", "code_switch": false, "reference": "في موعد فاضي يوم الاثنين العصر", "details": {"day": "Mon", "window": "W2"}}
+{"utt": "U-082", "dialect": "levantine", "channel": "phone", "code_switch": true, "reference": "بدي اعمل cancel للموعد رقم اثنين ثلاثة خمسة اثنين ستة", "details": {"ref": "23526"}}
+{"utt": "U-083", "dialect": "levantine", "channel": "browser", "code_switch": false, "reference": "بدي احجز موعد صيانة المكيف يوم السبت العصر", "details": {"day": "Sat", "window": "W2"}}
+{"utt": "U-084", "dialect": "levantine", "channel": "phone", "code_switch": true, "reference": "بدي اعمل cancel للموعد رقم اثنين أربعة صفر تسعة خمسة", "details": {"ref": "24095"}}
+{"utt": "U-085", "dialect": "levantine", "channel": "browser", "code_switch": false, "reference": "بدي احجز موعد صيانة الكهرباء يوم الأربعاء العصر", "details": {"day": "Wed", "window": "W2"}}
+{"utt": "U-086", "dialect": "levantine", "channel": "phone", "code_switch": true, "reference": "بدي احجز appointment يوم الأحد", "details": {"day": "Sun"}}
+{"utt": "U-087", "dialect": "levantine", "channel": "browser", "code_switch": true, "reference": "بدي اعمل cancel للموعد رقم سبعة ستة ثلاثة ثمانية ثلاثة", "details": {"ref": "76383"}}
+{"utt": "U-088", "dialect": "levantine", "channel": "phone", "code_switch": false, "reference": "رقم الموبايل صفر خمسة ثمانية ثلاثة تسعة واحد ثلاثة واحد تسعة", "details": {"phone": "058391319"}}
+{"utt": "U-089", "dialect": "levantine", "channel": "browser", "code_switch": false, "reference": "بدي غير الموعد رقم خمسة واحد ثلاثة سبعة تسعة ليوم السبت", "details": {"day": "Sat", "ref": "51379"}}
+{"utt": "U-090", "dialect": "levantine", "channel": "phone", "code_switch": false, "reference": "في موعد فاضي يوم الاثنين العصر", "details": {"day": "Mon", "window": "W2"}}
+{"utt": "U-091", "dialect": "levantine", "channel": "browser", "code_switch": false, "reference": "في موعد فاضي يوم الأحد الصبح", "details": {"day": "Sun", "window": "W1"}}
+{"utt": "U-092", "dialect": "levantine", "channel": "phone", "code_switch": true, "reference": "بدي احجز appointment يوم السبت", "details": {"day": "Sat"}}
+{"utt": "U-093", "dialect": "levantine", "channel": "browser", "code_switch": false, "reference": "رقم الموبايل صفر خمسة صفر صفر ثمانية واحد سبعة أربعة أربعة", "details": {"phone": "050081744"}}
+{"utt": "U-094", "dialect": "levantine", "channel": "phone", "code_switch": false, "reference": "رقم الموبايل صفر خمسة اثنين اثنين ثلاثة تسعة اثنين ثلاثة سبعة", "details": {"phone": "052239237"}}
+{"utt": "U-095", "dialect": "levantine", "channel": "browser", "code_switch": true, "reference": "بدي احجز appointment يوم السبت", "details": {"day": "Sat"}}
+{"utt": "U-096", "dialect": "levantine", "channel": "phone", "code_switch": false, "reference": "بدي غير الموعد رقم خمسة واحد ثمانية ستة ثمانية ليوم الاثنين", "details": {"day": "Mon", "ref": "51868"}}
+{"utt": "U-097", "dialect": "levantine", "channel": "browser", "code_switch": false, "reference": "رقم الموبايل صفر خمسة اثنين واحد خمسة اثنين ثمانية واحد اثنين", "details": {"phone": "052152812"}}
+{"utt": "U-098", "dialect": "levantine", "channel": "phone", "code_switch": false, "reference": "بدي غير الموعد رقم ثلاثة سبعة خمسة ستة أربعة ليوم الثلاثاء", "details": {"day": "Tue", "ref": "37564"}}
+{"utt": "U-099", "dialect": "levantine", "channel": "browser", "code_switch": false, "reference": "بدي احجز موعد صيانة المكيف يوم الثلاثاء العصر", "details": {"day": "Tue", "window": "W2"}}
+{"utt": "U-100", "dialect": "levantine", "channel": "phone", "code_switch": false, "reference": "بدي احجز موعد صيانة الغسالة يوم الخميس العصر", "details": {"day": "Thu", "window": "W2"}}

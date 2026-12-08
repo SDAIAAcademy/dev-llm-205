@@ -243,6 +243,114 @@ def section2():
     tr.show("P-04")
 
 
+# ------------------------------------------------------------------ 3 · voice activity and endpointing
+
+# Two scripted spare-parts orders: (who, words, pause after in ms). Pauses inside a turn are marked
+# with "|". Hand-written; the energies are made from the word times with a fixed seed.
+ORDERS = {
+    "O-1": ["the part code is one one | three", "uh | the one for the bedroom unit", "yes please"],
+    "O-2": ["رقم الطلب أربعة صفر | سبعة سبعة اثنين", "ابيه يوصل البيت | بكرة", "ايوه"],
+}
+PAUSES = {"O-1": [800, 900], "O-2": [700, 650]}
+
+
+def make_order(oid, rng):
+    floor, level, t = -55.0, -22.0, 500.0
+    words, turns, speech = [], [], []
+    pauses = iter(PAUSES[oid])
+    for line in ORDERS[oid]:
+        start = t
+        for part_i, part in enumerate(line.split("|")):
+            if part_i:
+                t += next(pauses)
+            for w in part.split():
+                d = 110 + 48 * len(w)
+                words.append({"w": w, "start_ms": t, "end_ms": t + d})
+                speech.append((t, t + d))
+                t += d + 70
+        turns.append((start, t - 70))
+        t += 3000  # the agent answers; its voice is not in the caller's channel
+    n = int(t // 20) + 40
+    energy = []
+    for i in range(n):
+        a = i * 20
+        on = any(s <= a < e for s, e in speech)
+        energy.append(round((level if on else floor) + rng.gauss(0, 1.0), 1))
+    return energy, words, turns
+
+
+def outcomes(eps, turns):
+    cut = sum(any(s < x < e for x in eps) for s, e in turns)
+    delays = [min(x for x in eps if x >= e) - e for s, e in turns if not any(s < x < e for x in eps)]
+    return cut, round(sorted(delays)[len(delays) // 2])
+
+
+def hold_endpoints(segs, words, silence, hold):
+    out = []
+    for k, (s, e) in enumerate(segs):
+        nxt = segs[k + 1][0] if k + 1 < len(segs) else float("inf")
+        got = [w for w in words if w["end_ms"] <= e + 20 and w["end_ms"] + U.PARTIAL_LAG_MS <= e + silence]
+        wait = max(hold, silence) if got and got[-1]["w"] in U.HOLD_WORDS | {"one", "three", "two"} else silence
+        if nxt > e + wait:
+            out.append(e + wait)
+    return out
+
+
+def section3():
+    print("== 3 · voice activity and endpointing, two spare-parts orders (six caller turns)")
+    rng = random.Random(205)
+    made = {oid: make_order(oid, rng) for oid in ORDERS}
+    for oid, (energy, words, turns) in made.items():
+        print(oid, "segments without a hangover:", len(U.fallback_vad(energy, 12, 6, 0)),
+              "· with 200 ms:", len(U.fallback_vad(energy, 12, 6, 200)), "· caller turns:", len(turns))
+    rules = {f"silence {x}": (lambda segs, words, x=x: U.fallback_endpoints(segs, x)) for x in (500, 700, 900)}
+    rules["silence 500, hold 1000"] = lambda segs, words: hold_endpoints(segs, words, 500, 1000)
+    for name, rule in rules.items():
+        cut, delays = 0, []
+        for energy, words, turns in made.values():
+            segs = U.fallback_vad(energy, 12, 6, 200)
+            eps = rule(segs, words)
+            for s, e in turns:
+                if any(s < x < e for x in eps):
+                    cut += 1
+                else:
+                    delays.append(min(x for x in eps if x >= e) - e)
+        print(f"   {name}: cut-ins {cut} of 6, delay of the others {sorted(round(d) for d in delays)}")
+
+
+# ------------------------------------------------------------------ 4 · error rates
+
+UTTS = [  # (reference, a recogniser's transcript), hand-written
+    ("ابي فلتر للمكيف السبليت", "أبي فلتر للمكيف السبليت"),
+    ("رقم الطلب أربعة صفر سبعة سبعة اثنين", "رقم الطلب 4 0 9 7 2"),
+    ("I want to cancel the order", "I want to cancel the older"),
+    ("ابغى ريموت جديد للمكيف بكرة", "ابقى ريموت جديد المكيف بكرة"),
+]
+
+
+def norm(text):
+    import re
+    t = re.sub("[أإآ]", "ا", text).replace("ة", "ه").lower()
+    digits = {**{k: str(v) for k, v in U.DIGITS_AR.items()}, **{k: str(v) for k, v in U.DIGITS_EN.items()}}
+    digits = {re.sub("[أإآ]", "ا", k).replace("ة", "ه"): v for k, v in digits.items()}
+    return " ".join(digits.get(w, w) for w in t.split())
+
+
+def section4():
+    import jiwer
+    print("== 4 · error rates on four spare-parts utterances")
+    refs, hyps = [r for r, _ in UTTS], [h for _, h in UTTS]
+    print("raw: WER", round(100 * jiwer.wer(refs, hyps), 1), "CER", round(100 * jiwer.cer(refs, hyps), 1))
+    nr, nh = [norm(r) for r in refs], [norm(h) for h in hyps]
+    print("normalised: WER", round(100 * jiwer.wer(nr, nh), 1), "CER", round(100 * jiwer.cer(nr, nh), 1),
+          "· reference words:", sum(len(r.split()) for r in nr))
+    for r, h in zip(nr, nh):
+        print("  ", round(100 * jiwer.wer(r, h), 1), "|", r, "|", h)
+    print("order number exact:", "".join(w for w in nh[1].split() if w.isdigit()) == "40772")
+
+
 if __name__ == "__main__":
     section1()
     section2()
+    section3()
+    section4()

@@ -1,158 +1,403 @@
-<section class="slide title" id="title" data-auto="title">
-  <aside class="notes">REPLACE: welcome; introduce yourself; one question to the room that calibrates the pace; the rhythm of the day</aside>
+<section class="slide title" id="title" data-auto="title" data-minutes="2">
+  <aside class="notes"><p>Welcome back. One question to the room: what did the silence wait you noted in Lab 1.1 leave out? Most will say "callers who pause". Today is about that pause, about interruptions, about confirming what the caller said, and about how recognition differs between callers. The rhythm is the same: an hour of ideas and checkpoints, then a lab.</p></aside>
 </section>
 
-<section class="slide" id="agenda" data-auto="agenda"></section>
+<section class="slide" id="review-day1" data-lo="LO2" data-minutes="4">
+  <div class="kicker">Yesterday, in one question</div>
+  <h2>Where is the time now?</h2>
+  <div class="quiz" data-type="single" data-lo="LO2">
+    <p class="lead">A cascaded agent streams every stage, cuts clauses and speaks a filler during tools. Its trace shows, per turn: endpoint 700 ms, recognition 140, model 400, synthesis 160, outbound 50. Which stage is the next to work on?</p>
+    <div class="opts">
+      <div class="opt" data-why="Optimises a stage that already streams: 140 ms is little of the 1,450">The recogniser</div>
+      <div class="opt" data-why="Saves a few tens of milliseconds at most on a stage of 160 ms">The synthesiser</div>
+      <div class="opt" data-ok>The silence wait at the end of the turn</div>
+      <div class="opt" data-why="Is fixed by the channel: the agent cannot make the network faster">The outbound channel between the agent and the caller</div>
+    </div>
+    <div class="callout tip why"><b>Why.</b> The endpoint is now nearly half of the time to first audio. Cutting it is the largest gain left, and today shows what it costs.</div>
+  </div>
+  <aside class="notes"><p>Answer: the silence wait. The sum is 1,450 ms, and 700 of it is waiting. Ask what happens to a caller who pauses for 600 ms in the middle of a phone number when the wait is 500 ms. That is the first session.</p></aside>
+</section>
+
+<section class="slide" id="agenda" data-auto="agenda" data-minutes="1"></section>
 
 <!-- Session 1 -->
 
-<section class="slide section" id="s1" data-auto="section" data-session="1"></section>
+<section class="slide section" id="s1" data-auto="section" data-session="1" data-minutes="1"></section>
 
-<section class="slide" id="s1-idea">
-  <div class="kicker">REPLACE: the question this slide answers</div>
-  <h2>REPLACE: one idea, stated as a sentence</h2>
+<section class="slide" id="turn-end-signals" data-label="Turn ends" data-lo="LO3" data-minutes="5">
+  <div class="kicker">How a turn ends</div>
+  <h2>People hear a turn end from silence, words and voice together</h2>
+  <div class="cols cols-3">
+    <div class="card c-teal"><h4>Silence</h4><p class="small mb0">The simplest signal, and the one every voice agent has. It cannot tell a finished turn from a pause.</p></div>
+    <div class="card c-cyan"><h4>Words</h4><p class="small mb0">"The number is zero five..." is plainly unfinished. A rule or a model can read the transcript so far.</p></div>
+    <div class="card c-purple"><h4>Voice</h4><p class="small mb0">Falling pitch and slowing down mark an end. Models that read the audio itself use them.</p></div>
+  </div>
+  <div class="callout note mt"><b>In the tool slots.</b> The framework's built-in turn detector, or an open turn-detection model that reads the audio, sits on top of a voice activity detector.</div>
+  <aside class="notes"><p>Two examples of what exists, both changing fast (check before teaching): LiveKit's turn detector reads the caller's audio and the agent's last message; the open Smart Turn model reads the audio, not the transcript. Do not quote accuracy figures for either. The lab builds the first two signals by hand, so the trade is visible.</p><p>Sources: LiveKit Agents documentation, turn detector; Smart Turn repository.</p></aside>
+</section>
+
+<section class="slide" id="vad-hysteresis" data-label="VAD" data-lo="LO3" data-minutes="4">
+  <div class="kicker">Voice activity detection</div>
+  <h2>Two thresholds and a hangover stop the detector from flickering</h2>
   <div class="cols cols-2">
-    <ul class="bullets">
-      <li>REPLACE: at most six bullets, each a complete thought</li>
-      <li>REPLACE: bold the key phrase; numbers come from the lab run, not from memory</li>
+    <ul class="bullets small">
+      <li>Measure the <b>noise floor</b> of the call; speech is so many dB above it</li>
+      <li><b>Start</b> speech above a higher threshold; <b>stop</b> it only below a lower one</li>
+      <li>End a segment only after a <b>hangover</b> of quiet frames, so gaps between words do not end it</li>
     </ul>
-    <div class="card c-teal"><h4>In the case study</h4><p class="small mb0">REPLACE: tie the idea to the case study and its data</p></div>
+    <div class="stack">
+      <div class="stat center"><div class="big">16 → 5</div><div class="lbl">speech segments in one spare-parts order of three caller turns, without and with a 200 ms hangover</div></div>
+    </div>
   </div>
-  <div class="callout warn mt"><b>What goes wrong.</b> REPLACE: the failure participants will hit, and how to recognise it</div>
-  <aside class="notes">REPLACE: what to say, the demo to run, the question to ask the room, the common failure and its fix</aside>
+  <aside class="notes"><p>From labs/_tools/slide_examples.py, section 3 (order O-1, synthetic energies). Without a hangover each word is its own segment; with it, segments are phrases, broken only by real pauses. A trained detector (Silero VAD is the course's example, MIT licence) replaces the thresholds with a model, but the hangover and the minimum lengths stay as settings.</p><p>Sources: Silero VAD repository.</p></aside>
 </section>
 
-<section class="slide" id="s1-steps">
-  <div class="kicker">Step by step</div>
-  <h2>REPLACE: a process, shown one step per key press</h2>
+<section class="slide" id="silence-trade" data-label="Silence wait" data-lo="LO3" data-minutes="4">
+  <div class="kicker">Silence endpointing</div>
+  <h2>A longer silence wait cuts in less, and makes every answer later</h2>
+  <table class="t small">
+    <tr><th>Two spare-parts orders, six caller turns</th><th class="num">Cut-ins</th><th class="num">Wait before the answer, ms</th></tr>
+    <tr><td>Silence 500 ms</td><td class="num">4 of 6</td><td class="num">500 to 506</td></tr>
+    <tr><td>Silence 900 ms</td><td class="num">1 of 6</td><td class="num">900 to 918</td></tr>
+  </table>
+  <div class="callout warn mt-s"><b>The pauses that cut in.</b> Callers read a part code or an order number in groups, and hesitate after "uh".</div>
+  <aside class="notes"><p>From labs/_tools/slide_examples.py, section 3. A cut-in is an endpoint inside a turn: the agent would start answering while the caller is still in a pause. Ask: which callers suffer most from a short wait? Those who read numbers, and those who think aloud.</p></aside>
+</section>
+
+<section class="slide" id="hold-rule" data-label="Hold" data-lo="LO3" data-minutes="5">
+  <div class="kicker">Wait longer only when it is plainly unfinished</div>
+  <h2>Hold the turn when the last word is a digit or a filler</h2>
+  <div class="cols cols-2">
+    <ul class="bullets small">
+      <li>The recogniser's partial words arrive a little after they are spoken</li>
+      <li>When the last word is a digit or a filler, wait the <b>hold</b> instead of the ordinary silence</li>
+      <li>Too long a hold makes the end of every number late</li>
+    </ul>
+    <div class="stat center"><div class="big">4 → 1 of 6</div><div class="lbl">cut-ins of the spare-parts orders with 500 ms of silence, without and with a 1,000 ms hold</div></div>
+  </div>
+  <div class="callout warn mt-s"><b>What it cannot see.</b> The one cut-in left is a pause after a content word, with no filler.</div>
+  <aside class="notes"><p>From labs/_tools/slide_examples.py, section 3: with the hold, most answers still come 500 ms after the turn, and the two turns that end on a digit wait the full hold. Ask what would catch the remaining pause: a longer wait everywhere, a turn-detection model, or a longer wait only after the agent asks a question that invites one.</p></aside>
+</section>
+
+<section class="slide" id="check-hold" data-lo="LO3" data-minutes="4">
+  <div class="kicker">Checkpoint</div>
+  <h2>Which change?</h2>
+  <div class="quiz" data-type="single" data-lo="LO3">
+    <p class="lead">The spare-parts line ends turns after 500 ms of silence. Its log shows cut-ins almost only while callers read seven-digit order numbers in groups. What is the first change to try?</p>
+    <div class="opts">
+      <div class="opt" data-why="Pays the longer wait on every turn to fix one kind of turn">A 1,000 ms silence wait for every turn</div>
+      <div class="opt" data-ok>A longer hold when the last word is a digit</div>
+      <div class="opt" data-why="Changes when speech starts, not how long a pause may last">A higher threshold for the start of speech</div>
+      <div class="opt" data-why="Concerns sounds while the agent speaks, not pauses in the caller's turn">A longer wait before a barge-in stops the agent</div>
+    </div>
+    <div class="callout tip why"><b>Why.</b> The failures share a sign the line can read, a digit as the last word, so the extra wait can be paid only where it is needed.</div>
+  </div>
+  <aside class="notes"><p>Answer: a hold after digits. Follow up: how long? Longer than the pauses between groups, shorter than the point where the end of the number becomes late. The lab finds that window on twenty calls.</p></aside>
+</section>
+
+<section class="slide" id="interruptions" data-label="Interruptions" data-lo="LO3" data-minutes="4">
+  <div class="kicker">Sounds while the agent speaks</div>
+  <h2>Stop for a barge-in; keep talking through a backchannel or noise</h2>
+  <div class="cols cols-3">
+    <div class="card c-coral"><h4>Barge-in</h4><p class="small mb0">"No, the Thursday one." Stop the agent, flush the audio still queued, and listen.</p></div>
+    <div class="card c-teal"><h4>Backchannel</h4><p class="small mb0">"Mm-hm", "okay". The caller is listening: stopping here sounds broken.</p></div>
+    <div class="card c-amber"><h4>Noise</h4><p class="small mb0">A door, a television. No words: carry on.</p></div>
+  </div>
+  <div class="callout note mt"><b>Echo.</b> The agent's own voice must not reach the detector: echo cancellation in the browser or the channel removes it, or the agent interrupts itself.</div>
+  <aside class="notes"><p>Remind them of the Speaker's flush from Day 1: stopping means dropping the queued audio too, or the caller hears another second of the old sentence. Ask for examples of backchannels in the dialects in the room; the lab uses a short fixed list.</p></aside>
+</section>
+
+<section class="slide" id="stop-rule" data-label="Stop rule" data-lo="LO3" data-minutes="4">
+  <div class="kicker">A barge-in rule</div>
+  <h2>Wait a few hundred milliseconds, then stop unless only listening words were heard</h2>
   <div class="flow">
-    <div class="step c-teal"><b>1 · REPLACE: name</b>REPLACE: what happens first</div>
-    <div class="arrow frag" data-frag="b">→</div><div class="step c-cyan frag" data-frag="b"><b>2 · REPLACE: name</b>REPLACE: the next piece</div>
-    <div class="arrow frag" data-frag="c">→</div><div class="step c-coral frag" data-frag="c"><b>3 · REPLACE: name</b>REPLACE: the result</div>
+    <div class="step c-teal"><b>1 · Speech starts</b>while the agent talks</div>
+    <div class="arrow">→</div>
+    <div class="step c-cyan"><b>2 · Wait</b>a minimum length: short sounds end first</div>
+    <div class="arrow">→</div>
+    <div class="step c-purple"><b>3 · Read the words</b>only backchannel words: keep talking</div>
+    <div class="arrow">→</div>
+    <div class="step c-coral"><b>4 · Otherwise stop</b>flush, listen, answer</div>
   </div>
-  <div class="callout tip mt frag"><b>Takeaway.</b> REPLACE: the one sentence to remember</div>
-  <aside class="notes">Press once per step and say what each step adds before the next one appears. REPLACE: the example to walk through</aside>
+  <div class="callout warn mt"><b>The trade.</b> A short minimum stops for doors and "mm-hm"; a long one lets a caller talk over the agent for longer.</div>
+  <aside class="notes"><p>No words yet counts as "not only listening words", so a long sound with no words stops the agent: a cautious choice the lab tests against long noises. Ask what the minimum should be compared with: the length of a backchannel, and how long a caller will talk over the agent before giving up.</p></aside>
 </section>
 
-<section class="slide lab" id="lab-2-1" data-auto="lab" data-lab="2.1">
-  <aside class="notes">REPLACE: what to watch for while participants work, the typical problems, and the fallback for anyone who did not finish an earlier lab</aside>
+<section class="slide" id="turn-log" data-label="The log" data-lo="LO3" data-minutes="4">
+  <div class="kicker">Evidence for a setting</div>
+  <h2>Log every caller turn as correct or failed, with a reason you can find</h2>
+  <table class="t small">
+    <tr><th>Turn</th><th>Check</th><th>Outcome</th><th>Reason</th></tr>
+    <tr><td>O-1, turn 1</td><td>end of turn</td><td>ok</td><td>answered 1,018 ms after the last digit (held)</td></tr>
+    <tr><td>O-2, turn 2</td><td>end of turn</td><td>cut-in</td><td>650 ms pause after a content word, no filler</td></tr>
+  </table>
+  <div class="callout tip mt-s"><b>Tune on some calls, report on others.</b> Settings chosen on a set of calls fit those calls.</div>
+  <aside class="notes"><p>Both rows are from the spare-parts orders with 500 ms of silence and a 1,000 ms hold (labs/_tools/slide_examples.py, section 3). In the lab the log also has a line for every sound during the agent's speech: a barge-in handled or missed, a backchannel or a noise passed or wrongly stopped. The log is LO3's evidence: the second engineer reads it before approving a change, so each reason must point to a moment in a call.</p></aside>
+</section>
+
+<section class="slide" id="confirming-details" data-label="Confirming" data-lo="LO5" data-minutes="6">
+  <div class="kicker">Confirming names, numbers and dates</div>
+  <h2>Read back every detail the booking depends on, and wait for a yes</h2>
+  <table class="t small">
+    <tr><th>Detail</th><th>How the line confirms it</th></tr>
+    <tr><td>Numbers</td><td>Digit by digit, in the caller's grouping; offer the keypad on the phone channel</td></tr>
+    <tr><td>Dates and windows</td><td>The weekday and the date together, and the window by name: "Thursday the 14th, the morning window"</td></tr>
+    <tr><td>Names</td><td>Spell back letter by letter, or confirm against the account; never trust a recognised name alone</td></tr>
+    <tr><td>The booking</td><td>All details in one read-back, then the tool call, never the other way round</td></tr>
+  </table>
+  <aside class="notes"><p>"Tomorrow" and "Thursday" disagree near midnight and across dialects; saying the weekday with the date catches it. Names are the hardest: a recogniser writes a plausible name it never heard. The visit line asks for a booking reference or the phone number instead of a name, and confirms those. Confirmation before side effects is DEV-LLM-201's rule, applied to speech.</p></aside>
+</section>
+
+<section class="slide" id="correction-flow" data-label="Corrections" data-lo="LO5" data-minutes="4">
+  <div class="kicker">When the caller corrects</div>
+  <h2>Change the one detail, read it back, and hand over after two failures</h2>
+  <div class="trace s">
+    <div class="ev final"><b>agent</b>"...on Wednesday, the morning window. Is that right?"</div>
+    <div class="ev user"><b>caller</b>"No, Thursday." (a barge-in: the agent stops)</div>
+    <div class="ev final"><b>agent</b>"Thursday, the morning window. Is that right?"</div>
+    <div class="ev user"><b>caller</b>"Yes."</div>
+    <div class="ev call"><b>tool</b>book the visit</div>
+  </div>
+  <div class="callout warn mt-s"><b>Two failed confirmations</b> of the same detail go to a person, with what the line has heard so far.</div>
+  <aside class="notes"><p>Re-read only the changed detail plus enough context; re-reading everything after each correction tires the caller. The hand-over passes the context so the person does not start again: the details confirmed, the one that failed, and the transcript. The two-failure trigger is the case's own rule, set by the head of customer service.</p></aside>
+</section>
+
+<section class="slide" id="hand-over" data-label="Hand-over" data-lo="LO5" data-minutes="4">
+  <div class="kicker">Handing over to a person</div>
+  <h2>Hand over on request, on repeated failure and on danger, with the context</h2>
+  <div class="cols cols-3">
+    <div class="card c-teal"><h4>On request</h4><p class="small mb0">"I want to speak to someone": hand over, do not argue.</p></div>
+    <div class="card c-amber"><h4>On failure</h4><p class="small mb0">Two failed confirmations of the same detail.</p></div>
+    <div class="card c-coral"><h4>On danger</h4><p class="small mb0">A gas smell, sparks, water near electrics: straight to the supervisor.</p></div>
+  </div>
+  <div class="callout tip mt"><b>The context.</b> Details confirmed so far, what failed, and the call's transcript, so the caller never repeats themselves.</div>
+  <aside class="notes"><p>These triggers are the case's rules, set by the head of customer service; the contact-centre supervisor takes the calls and does not change the line's settings. The capstone's hand-over test uses these three triggers.</p></aside>
+</section>
+
+<section class="slide" id="check-confirm" data-lo="LO5" data-minutes="4">
+  <div class="kicker">Checkpoint</div>
+  <h2>What should the line do?</h2>
+  <div class="quiz" data-type="single" data-lo="LO5">
+    <p class="lead">A caller of the spare-parts line has corrected the order number twice, and the read-back is still wrong. The caller sounds annoyed. What is the right next step?</p>
+    <div class="opts">
+      <div class="opt" data-why="Keeps a caller in a loop the line has already failed twice">Ask for the number a third time</div>
+      <div class="opt" data-why="Books an order on a number the caller has not confirmed">Place the order on the most likely number</div>
+      <div class="opt" data-why="Ends the call with the caller's problem unsolved">Apologise and end the call</div>
+      <div class="opt" data-ok>Hand over to a person, with what the line heard</div>
+    </div>
+    <div class="callout tip why"><b>Why.</b> Two failed confirmations of the same detail is a hand-over trigger, and passing the context spares the caller from starting again.</div>
+  </div>
+  <aside class="notes"><p>Answer: hand over with the context. A good follow-up: on the phone channel, would keypad entry have avoided the second failure? Often yes, for digits.</p></aside>
+</section>
+
+<section class="slide lab" id="lab-2-1" data-auto="lab" data-lab="2.1" data-minutes="105">
+  <aside class="notes"><p>Steps 2 to 4 are where people get stuck. In step 2 the usual bug is ending a segment at the last quiet frame instead of the first. In step 3 check that everyone sees the trade in the sweep before moving on. In step 4 the common mistake is looking at a word that has not arrived yet: the partial lag matters. In step 6 the reasons must point to a moment in the call; "bad audio" is not a reason. The settings note is graded with the log: look for evidence from the held-out calls, not the tuning calls. Fallback: each step has a safety net, so a participant who is stuck can still log and write the note. AI-tutor in this lab, as in every lab: an assistant may explain code and errors; the settings, the log and the note are the participant's own.</p></aside>
 </section>
 
 <!-- Session 2 -->
 
-<section class="slide section" id="s2" data-auto="section" data-session="2"></section>
+<section class="slide section" id="s2" data-auto="section" data-session="2" data-minutes="1"></section>
 
-<section class="slide" id="s2-idea">
-  <div class="kicker">REPLACE: the question this slide answers</div>
-  <h2>REPLACE: one idea, stated as a sentence</h2>
+<section class="slide" id="debrief-turns" data-label="Lab 2.1 debrief" data-lo="LO3" data-minutes="7">
+  <div class="kicker">Lab 2.1 debrief</div>
+  <h2>The hold rule fixed the numbers; pauses after content words still cut in</h2>
+  <table class="t small">
+    <tr><th>Settings (solution run)</th><th class="num">Tuning, 52 turns</th><th class="num">Held-out, 35 turns</th></tr>
+    <tr><td>Silence 600 ms, no hold</td><td class="num">16 cut-ins</td><td class="num">9 cut-ins</td></tr>
+    <tr class="hl"><td>Silence 400 ms, hold 1,000 ms</td><td class="num">4 cut-ins</td><td class="num">2 cut-ins</td></tr>
+    <tr><td>Barge-in after 600 ms</td><td class="num">17 sounds, none wrong</td><td class="num">10 sounds, none wrong</td></tr>
+  </table>
+  <div class="callout warn mt-s"><b>What is left.</b> Pauses after a day name with no filler, and one filler pause longer than the hold. No turn was late.</div>
+  <aside class="notes"><p>Numbers from the solution run of Lab 2.1 (scripted calls, synthetic energies). The chosen settings were picked on S-01 to S-12 by a stated rule: fewest failures, then the shortest silence, then the shortest hold. Ask two tables for their held-out numbers and their reasons. The barge-in minimum of 600 ms passed the long noises in the tuning calls; at 400 ms two noises stopped the agent. A hold of 1,200 ms or more made the end of numbers late. Whether to accept the two held-out cut-ins is the head of customer service's call, after the second engineer's review.</p></aside>
+</section>
+
+<section class="slide" id="browser-channel" data-label="Browser" data-lo="LO5" data-minutes="4">
+  <div class="kicker">Channels · the browser</div>
+  <h2>In the browser, the caller grants the microphone and the audio is wideband</h2>
   <div class="cols cols-2">
-    <ul class="bullets">
-      <li>REPLACE: at most six bullets, each a complete thought</li>
-      <li>REPLACE: bold the key phrase; numbers come from the lab run, not from memory</li>
+    <ul class="bullets small">
+      <li>The page asks for the microphone; the browser always asks the user's permission, and only on a secure page</li>
+      <li>Wideband codecs such as Opus carry speech from narrowband up to fullband, far more of the voice than the telephone</li>
+      <li>The microphone permission is not consent to record: the line still asks</li>
     </ul>
-    <div class="card c-teal"><h4>In the case study</h4><p class="small mb0">REPLACE: tie the idea to the case study and its data</p></div>
+    <div class="card c-cyan flat"><h4>In the case</h4><p class="small mb0">The visit line's web page has a "talk to us" button. The stand-in profile gives it 40 ms inbound and 50 ms outbound.</p></div>
   </div>
-  <div class="callout warn mt"><b>What goes wrong.</b> REPLACE: the failure participants will hit, and how to recognise it</div>
-  <aside class="notes">REPLACE: what to say, the demo to run, the question to ask the room, the common failure and its fix</aside>
+  <aside class="notes"><p>MDN: getUserMedia prompts for permission and is available only in secure contexts. RFC 7587: the Opus payload format for RTP, with audio bandwidths from narrowband to fullband. The channel timings are the course's assumed figures from Day 1's profiles. Ask for echo cancellation when the page opens the microphone, as the interruptions slide said.</p><p>Sources: MDN getUserMedia; RFC 7587.</p></aside>
 </section>
 
-<section class="slide" id="s2-steps">
-  <div class="kicker">Step by step</div>
-  <h2>REPLACE: a process, shown one step per key press</h2>
-  <div class="flow">
-    <div class="step c-teal"><b>1 · REPLACE: name</b>REPLACE: what happens first</div>
-    <div class="arrow frag" data-frag="b">→</div><div class="step c-cyan frag" data-frag="b"><b>2 · REPLACE: name</b>REPLACE: the next piece</div>
-    <div class="arrow frag" data-frag="c">→</div><div class="step c-coral frag" data-frag="c"><b>3 · REPLACE: name</b>REPLACE: the result</div>
-  </div>
-  <div class="callout tip mt frag"><b>Takeaway.</b> REPLACE: the one sentence to remember</div>
-  <aside class="notes">Press once per step and say what each step adds before the next one appears. REPLACE: the example to walk through</aside>
-</section>
-
-<section class="slide lab" id="lab-2-2" data-auto="lab" data-lab="2.2">
-  <aside class="notes">REPLACE: what to watch for while participants work, the typical problems, and the fallback for anyone who did not finish an earlier lab</aside>
-</section>
-
-<!-- Session 3 -->
-
-<section class="slide section" id="s3" data-auto="section" data-session="3"></section>
-
-<section class="slide" id="s3-idea">
-  <div class="kicker">REPLACE: the question this slide answers</div>
-  <h2>REPLACE: one idea, stated as a sentence</h2>
+<section class="slide" id="telephony-channel" data-label="Telephony" data-lo="LO5" data-minutes="4">
+  <div class="kicker">Channels · the telephone</div>
+  <h2>On the telephone, audio is narrowband and every hop adds delay</h2>
   <div class="cols cols-2">
-    <ul class="bullets">
-      <li>REPLACE: at most six bullets, each a complete thought</li>
-      <li>REPLACE: bold the key phrase; numbers come from the lab run, not from memory</li>
+    <ul class="bullets small">
+      <li>Classic telephone audio uses codecs such as PCMU and PCMA at 8,000 samples a second, in 20 ms packets</li>
+      <li>Narrowband audio carries less of the voice: test recognition on the channel you serve</li>
+      <li>A telephony sandbox bridges calls to your agent over a media stream; the course provides one at delivery</li>
     </ul>
-    <div class="card c-teal"><h4>In the case study</h4><p class="small mb0">REPLACE: tie the idea to the case study and its data</p></div>
+    <div class="card c-coral flat"><h4>In the case</h4><p class="small mb0">The stand-in profile gives the telephone 90 ms inbound and 110 ms outbound, against the browser's 40 and 50.</p></div>
   </div>
-  <div class="callout warn mt"><b>What goes wrong.</b> REPLACE: the failure participants will hit, and how to recognise it</div>
-  <aside class="notes">REPLACE: what to say, the demo to run, the question to ask the room, the common failure and its fix</aside>
+  <aside class="notes"><p>RFC 3551 defines PCMU and PCMA at 8,000 Hz with a 20 ms default packet. Do not claim a size for the recognition gap between channels: it depends on the recogniser and the speech. The lab's stand-ins make the telephone harder on purpose, to show the method. Telephony integrations change fast (Fast refresh): show the sandbox the course provides, not a named provider.</p><p>Sources: RFC 3551.</p></aside>
 </section>
 
-<section class="slide" id="s3-steps">
-  <div class="kicker">Step by step</div>
-  <h2>REPLACE: a process, shown one step per key press</h2>
-  <div class="flow">
-    <div class="step c-teal"><b>1 · REPLACE: name</b>REPLACE: what happens first</div>
-    <div class="arrow frag" data-frag="b">→</div><div class="step c-cyan frag" data-frag="b"><b>2 · REPLACE: name</b>REPLACE: the next piece</div>
-    <div class="arrow frag" data-frag="c">→</div><div class="step c-coral frag" data-frag="c"><b>3 · REPLACE: name</b>REPLACE: the result</div>
+<section class="slide" id="check-channel" data-lo="LO4" data-minutes="4">
+  <div class="kicker">Checkpoint</div>
+  <h2>Which test set?</h2>
+  <div class="quiz" data-type="single" data-lo="LO4">
+    <p class="lead">Most callers of the spare-parts line will phone in, but the team has tested recognition only on recordings made in the browser. What should change before the line goes live?</p>
+    <div class="opts">
+      <div class="opt" data-why="Assumes the browser results carry over to a narrower channel">Nothing, since the speech is the same</div>
+      <div class="opt" data-ok>Test on audio that went through the telephone channel</div>
+      <div class="opt" data-why="Changes the vendor without knowing whether the channel is the problem">Switch to another recogniser first</div>
+      <div class="opt" data-why="Hides the channel inside one figure instead of measuring it">Report one pooled rate over both channels</div>
+    </div>
+    <div class="callout tip why"><b>Why.</b> The channel changes the audio the recogniser hears, so the error rates that matter are the ones measured on that channel.</div>
   </div>
-  <div class="callout tip mt frag"><b>Takeaway.</b> REPLACE: the one sentence to remember</div>
-  <aside class="notes">Press once per step and say what each step adds before the next one appears. REPLACE: the example to walk through</aside>
+  <aside class="notes"><p>Answer: test on the telephone channel. In the lab the test set has both channels and every rate is reported by channel as well as by dialect.</p></aside>
 </section>
 
-<section class="slide lab" id="lab-2-3" data-auto="lab" data-lab="2.3">
-  <aside class="notes">REPLACE: what to watch for while participants work, the typical problems, and the fallback for anyone who did not finish an earlier lab</aside>
+<section class="slide" id="arabic-varieties" data-label="Arabic speech" data-lo="LO4" data-minutes="4">
+  <div class="kicker">Arabic speech</div>
+  <h2>Callers speak dialects, Modern Standard Arabic and English in one call</h2>
+  <ul class="bullets">
+    <li>A recogniser trained mostly on formal speech may write a dialect word as a formal one, or as another word</li>
+    <li>Callers switch to English for a word: "appointment", "cancel"; a recogniser may write it in Arabic letters</li>
+    <li>Report every rate <b>by dialect, by channel and by switching</b>, each with its count: a pooled rate hides who is failed</li>
+  </ul>
+  <aside class="notes"><p>The Open Universal Arabic ASR Leaderboard paper benchmarks recognisers across Arabic dialects; it is the course's pointer for current results, and no figure from it is on the slides. Ask the room which dialect slices their own products would need. The lab has five varieties, two channels and code-switching, twenty utterances per variety: enough to see the method, not enough to choose a vendor.</p><p>Sources: Open Universal Arabic ASR Leaderboard.</p></aside>
 </section>
 
-<!-- Session 4 -->
-
-<section class="slide section" id="s4" data-auto="section" data-session="4"></section>
-
-<section class="slide" id="s4-idea">
-  <div class="kicker">REPLACE: the question this slide answers</div>
-  <h2>REPLACE: one idea, stated as a sentence</h2>
+<section class="slide" id="normalisation" data-label="Normalisation" data-lo="LO4" data-minutes="4">
+  <div class="kicker">Before any error rate</div>
+  <h2>Normalise the reference and the transcript by the same stated rules</h2>
   <div class="cols cols-2">
-    <ul class="bullets">
-      <li>REPLACE: at most six bullets, each a complete thought</li>
-      <li>REPLACE: bold the key phrase; numbers come from the lab run, not from memory</li>
+    <ul class="bullets small">
+      <li>Remove diacritics; write every alef form as a bare alef; ta marbuta as ha</li>
+      <li>Lower-case Latin letters; remove punctuation</li>
+      <li>Write digit words and digits the same way, one token per digit</li>
     </ul>
-    <div class="card c-teal"><h4>In the case study</h4><p class="small mb0">REPLACE: tie the idea to the case study and its data</p></div>
+    <div class="stat center"><div class="big">40.9% → 18.2%</div><div class="lbl">word error rate of four spare-parts utterances, before and after normalising both sides</div></div>
   </div>
-  <div class="callout warn mt"><b>What goes wrong.</b> REPLACE: the failure participants will hit, and how to recognise it</div>
-  <aside class="notes">REPLACE: what to say, the demo to run, the question to ask the room, the common failure and its fix</aside>
+  <div class="callout warn mt-s"><b>What goes wrong.</b> A rule applied to one side only, or a rule that hides a real error, such as merging two different words.</div>
+  <aside class="notes"><p>From labs/_tools/slide_examples.py, section 4: most of the raw errors were a hamza on an alef and digits written as numerals, which no caller would notice. Write the rules down before scoring, and apply them to both sides. The lab states its rules in full.</p></aside>
 </section>
 
-<section class="slide" id="s4-steps">
-  <div class="kicker">Step by step</div>
-  <h2>REPLACE: a process, shown one step per key press</h2>
-  <div class="flow">
-    <div class="step c-teal"><b>1 · REPLACE: name</b>REPLACE: what happens first</div>
-    <div class="arrow frag" data-frag="b">→</div><div class="step c-cyan frag" data-frag="b"><b>2 · REPLACE: name</b>REPLACE: the next piece</div>
-    <div class="arrow frag" data-frag="c">→</div><div class="step c-coral frag" data-frag="c"><b>3 · REPLACE: name</b>REPLACE: the result</div>
+<section class="slide" id="wer-cer" data-label="WER and CER" data-lo="LO4" data-minutes="4">
+  <div class="kicker">Word and character error rates</div>
+  <h2>Count the edits that turn the reference into the transcript</h2>
+  <div class="cols cols-2">
+    <div class="card c-teal flat"><h4>Word error rate</h4><p class="small mb0">(substitutions + deletions + insertions) / words in the reference. Pool a slice by adding edits and words over its utterances.</p></div>
+    <div class="card c-cyan flat"><h4>Character error rate</h4><p class="small mb0">The same over characters. Kinder to a word with one wrong letter or an attached particle, common in Arabic.</p></div>
   </div>
-  <div class="callout tip mt frag"><b>Takeaway.</b> REPLACE: the one sentence to remember</div>
-  <aside class="notes">Press once per step and say what each step adds before the next one appears. REPLACE: the example to walk through</aside>
+  <table class="t small mt-s">
+    <tr><th>Reference</th><th>Transcript</th><th class="num">WER</th></tr>
+    <tr><td>I want to cancel the order</td><td>I want to cancel the older</td><td class="num">16.7%</td></tr>
+  </table>
+  <aside class="notes"><p>From labs/_tools/slide_examples.py, section 4: one substitution in six words. jiwer computes both rates by minimum edit distance; in the lab participants write the edit distance themselves and compare with jiwer. Pooling: four utterances of 22 words with four errors is 18.2%, not the mean of the four rates.</p><p>Sources: jiwer repository.</p></aside>
 </section>
 
-<section class="slide lab" id="lab-2-4" data-auto="lab" data-lab="2.4">
-  <aside class="notes">REPLACE: what to watch for while participants work, the typical problems, and the fallback for anyone who did not finish an earlier lab</aside>
+<section class="slide" id="details-not-words" data-label="Key details" data-lo="LO4" data-minutes="3">
+  <div class="kicker">What the line needs</div>
+  <h2>A low word error rate can still get the number wrong</h2>
+  <div class="trace s">
+    <div class="ev user"><b>reference</b>order number four zero seven seven two</div>
+    <div class="ev model"><b>transcript</b>order number 4 0 9 7 2</div>
+    <div class="ev final"><b>scores</b>one word in seven wrong; the order number wrong</div>
+  </div>
+  <div class="callout tip mt-s"><b>Score the details too:</b> phone numbers, references, days and windows, exact or wrong.</div>
+  <aside class="notes"><p>From labs/_tools/slide_examples.py, section 4 (the second utterance): 14.3% word error rate, and the only detail that mattered is wrong. In the lab, detail accuracy is reported by recogniser and channel next to the error rates.</p></aside>
 </section>
 
-<section class="slide" id="wrap-up">
+<section class="slide" id="check-wer" data-lo="LO4" data-minutes="4">
+  <div class="kicker">Checkpoint</div>
+  <h2>What do you report?</h2>
+  <div class="quiz" data-type="multi" data-lo="LO4">
+    <p class="lead">The spare-parts line compares two recognisers on 60 test utterances. Which two belong in the report to the service manager? Choose two.</p>
+    <div class="opts">
+      <div class="opt" data-ok>Error rates by dialect and channel, each with its count</div>
+      <div class="opt" data-why="One figure over all callers hides the slices where the line fails">One pooled word error rate per recogniser</div>
+      <div class="opt" data-ok>How often each gets the order number exactly right</div>
+      <div class="opt" data-why="Mixes a normalised and a raw figure, which cannot be compared">Each vendor's own published accuracy next to ours</div>
+    </div>
+    <div class="callout tip why"><b>Why.</b> Slices with their counts show who is failed and how sure the figure is; the order-number accuracy shows whether a booking can be trusted.</div>
+  </div>
+  <aside class="notes"><p>Answers: by slice with counts, and the detail accuracy. Published figures come from other test sets, other normalisation and other audio: they cannot sit in the same table.</p></aside>
+</section>
+
+<section class="slide" id="synthesis-quality" data-label="Synthesis" data-lo="LO5" data-minutes="4">
+  <div class="kicker">Synthesis quality</div>
+  <h2>Test the synthesised voice on the sentences the line must say right</h2>
+  <ul class="bullets">
+    <li><b>Numbers and dates:</b> does the voice read "05" as "zero five", and a date as the line means it?</li>
+    <li><b>Arabic text:</b> without diacritics a word can be read two ways; check the line's own sentences</li>
+    <li><b>Listeners, not a score:</b> a few staff transcribe the synthesised read-backs, and the line counts the details they got wrong</li>
+    <li><b>Speed:</b> the stream's first audio is the synthesis stage of the latency budget</li>
+  </ul>
+  <aside class="notes"><p>The test is about the details again: a read-back the caller cannot follow is a failed confirmation. Use a stock synthetic voice; never a voice cloned from a member of staff (the next slide). Do not quote quality scores for named products.</p></aside>
+</section>
+
+<section class="slide" id="responsible-voice" data-label="Responsible voice" data-lo="LO5" data-minutes="5">
+  <div class="kicker">Responsible use</div>
+  <h2>A voice line handles personal data and must say what it is</h2>
+  <table class="t small">
+    <tr><th>What</th><th>From</th></tr>
+    <tr><td>A recording kept with the caller's number is <b>personal data</b>; a voiceprint used to recognise callers is <b>sensitive data</b> (<span class="ar" lang="ar" dir="rtl">«بيانات السمات الحيوية التي تحدد الهوية»</span>)</td><td>Personal Data Protection Law, Article 1</td></tr>
+    <tr><td>People affected by an AI system are told how it works</td><td>AI Ethics Principles, Principle 6, transparency and explainability</td></tr>
+    <tr><td>A synthetic likeness needs the person's explicit consent, and synthetic content is disclosed</td><td>Deepfakes Guidelines</td></tr>
+    <tr><td><b>Course rules:</b> say it is an AI system first, ask consent before recording, record nothing on a refusal, no cloned voices</td><td>The course and the catalog entry</td></tr>
+  </table>
+  <aside class="notes"><p>Keep the sources apart: the first three rows are what the national texts say, as the course reads them (the Arabic text of the law is the authoritative one; the term in the first row is quoted from it). The last row is the course's own rule and the catalog entry's requirement for the build project, not a quotation of the law. The data protection officer decides what is recorded and how long it is kept; the engineer does not.</p><p>Sources: SDAIA Personal Data Protection Law; SDAIA AI Ethics Principles; SDAIA Deepfakes Guidelines.</p></aside>
+</section>
+
+<section class="slide" id="check-responsible" data-lo="LO5" data-minutes="4">
+  <div class="kicker">Checkpoint</div>
+  <h2>Which opening?</h2>
+  <div class="quiz" data-type="single" data-lo="LO5">
+    <p class="lead">The spare-parts line will start recording calls for quality review. Which opening meets the course's rules?</p>
+    <div class="opts">
+      <div class="opt" data-why="Records before asking, so a refusal comes after the recording exists">Record from the start and mention it at the end</div>
+      <div class="opt" data-why="Lets the caller believe they are talking to a person">Greet in a warm human voice, with no mention of AI</div>
+      <div class="opt" data-ok>Say it is an AI system, then ask before recording</div>
+      <div class="opt" data-why="Treats silence as consent; the rule asks for a yes">Say the call may be recorded and carry on</div>
+    </div>
+    <div class="callout tip why"><b>Why.</b> Disclosure comes first, and recording starts only after the caller agrees; on a refusal the call goes on without a recording.</div>
+  </div>
+  <aside class="notes"><p>Answer: disclose, then ask. The capstone checks exactly this on the assessor's calls, including a caller who refuses.</p></aside>
+</section>
+
+<section class="slide lab" id="lab-2-2" data-auto="lab" data-lab="2.2" data-minutes="105">
+  <aside class="notes"><p>Step 2 is the one to watch: participants who skip a rule get rates that are mostly spelling. In step 3, the jiwer check catches an edit distance that is off by one. In step 4 ask every table which recogniser wins overall and whether it wins for every slice. In step 6 the surprise is that the recogniser with the lower word error rate is not the one to trust with digits on the phone. The fallback is graded: look for a decision per slice backed by a number with its count, the details always read back, and the hand-over. AI-tutor in this lab, as in every lab: an assistant may explain code and errors; the numbers and the fallback are the participant's own.</p></aside>
+</section>
+
+<section class="slide" id="debrief-dialects" data-label="Lab 2.2 debrief" data-lo="LO4" data-minutes="4">
+  <div class="kicker">Lab 2.2 debrief</div>
+  <h2>The better recogniser overall was the worse one for phone numbers on the phone</h2>
+  <table class="t small">
+    <tr><th>Solution run, 100 utterances</th><th class="num">R1</th><th class="num">R2</th></tr>
+    <tr><td>Word error rate, raw</td><td class="num">49.7%</td><td class="num">7.7%</td></tr>
+    <tr><td>Word error rate, normalised</td><td class="num">10.3%</td><td class="num">6.0%</td></tr>
+    <tr><td>English words kept, 30</td><td class="num">13.3%</td><td class="num">90.0%</td></tr>
+    <tr class="hl"><td>Phone numbers exact on the phone, 10</td><td class="num">60%</td><td class="num">30%</td></tr>
+  </table>
+  <aside class="notes"><p>Numbers from the solution run of Lab 2.2 (stand-in recognisers with assumed error rates, not products). The weakest slice was Egyptian on the phone for both. Ten phone numbers per channel is a very small count: the decision is to read numbers back and offer the keypad whatever the recogniser, not to crown one. Ask two tables to read their fallback.</p></aside>
+</section>
+
+<section class="slide" id="wrap-up" data-label="Wrap-up" data-minutes="2">
   <div class="kicker">Day 2 · wrap-up</div>
   <h2>Three things to keep</h2>
   <div class="cols cols-3">
-    <div class="card c-teal"><h4>Remember</h4><p class="small mb0">REPLACE: one idea participants keep</p></div>
-    <div class="card c-coral"><h4>Remember</h4><p class="small mb0">REPLACE: one idea participants keep</p></div>
-    <div class="card c-purple"><h4>Remember</h4><p class="small mb0">REPLACE: one idea participants keep</p></div>
+    <div class="card c-teal"><h4>Read the words before you answer</h4><p class="small mb0">Silence alone cannot tell a pause from an end; a hold after digits and fillers can.</p></div>
+    <div class="card c-cyan"><h4>Report by slice</h4><p class="small mb0">By dialect, channel and switching, with counts, and the details the line needs.</p></div>
+    <div class="card c-coral"><h4>Confirm, then act</h4><p class="small mb0">Read back, wait for a yes, hand over after two failures; disclose and ask before recording.</p></div>
   </div>
 </section>
 
-<section class="slide dark" id="next" data-label="Next">
+<section class="slide dark" id="next" data-label="Next" data-minutes="2">
   <div class="kicker">Next</div>
-  <h2>Capstone: Capstone project presentations</h2>
-  <p class="lead">REPLACE: what participants prepare before then; unfinished labs can be finished at home</p>
-  <aside class="notes">REPLACE: accounts, installs or reading participants need before the next unit</aside>
+  <h2>Capstone: the visit line on a live channel</h2>
+  <ul class="bullets">
+    <li>Tonight, about an hour: build the line on the starter in <code>labs/capstone/</code> and record the demo calls</li>
+    <li>Tomorrow starts with the supervised check: on paper, without AI assistance, a latency trace to read</li>
+    <li>Then the defences: ten minutes each, with a live call in which the assessor interrupts and changes a detail</li>
+  </ul>
+  <aside class="notes"><p>Point to the brief in labs/capstone/README.md and the rubric on the course page. The assessor also runs each line on calls kept off the repository, so tuning to the practice calls alone will not help.</p></aside>
 </section>

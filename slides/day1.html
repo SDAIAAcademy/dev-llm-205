@@ -259,7 +259,7 @@ uv run --with jupyterlab jupyter lab</code></pre>
     <div class="opts">
       <div class="opt" data-why="Picks the stage that is already fast: the recogniser streams, so a faster one saves a few tens of milliseconds">A faster recogniser</div>
       <div class="opt" data-why="Cuts the turn-taking margin before the larger wait: callers who pause get cut off, and most of the delay stays">A 300 ms silence wait</div>
-      <div class="opt" data-why="Moves the wait without removing it: the synthesiser would still wait for the model's whole reply">A streaming synthesiser on the whole reply</div>
+      <div class="opt" data-why="Moves the wait without removing it: the synthesiser would still wait for the model's whole reply">A streaming synthesiser that still gets the whole reply</div>
       <div class="opt" data-ok>Clauses from the model's stream to the synthesiser</div>
     </div>
     <div class="callout tip why"><b>Why.</b> Most of the time is the model writing the whole reply and the synthesiser waiting for it. Clauses let both start after the first few words, so the two stages overlap.</div>

@@ -16,8 +16,10 @@ The recogniser, the language model, the synthesiser and the speech-to-speech ses
 | `StandInSynthesiser` | a speech synthesiser, batch or streaming | the assumed timings in `profiles.json` |
 | `StandInSession` | a hosted speech-to-speech session with server-side turn detection | `data/s2s/replies.jsonl` and the session timings in `profiles.json` |
 | `Speaker` and the channel | the outbound audio and the browser or telephony channel | the channel delays in `profiles.json` |
+| the scripted calls of Lab 2.1 | a caller's channel after echo cancellation, and a streaming recogniser's words | `data/turns/calls.jsonl`: one energy value per 20 ms frame, the words with their times, when the agent speaks |
+| `R1`, `R2` (Lab 2.2) | a general multilingual recogniser and a dialect-tuned one | `data/asr/hyp_R1.jsonl`, `hyp_R2.jsonl`: transcripts made by the course from hand-written confusion lists, with assumed error rates |
 
-The timings are **assumed figures written for the course, not measurements of any product or service**, and every audio "chunk" is a line of text with a duration. The code you write (the asyncio wiring, the trace, the per-stage times, the percentiles, the clause cutting, the checks on what was said) runs for real on simulated time, so every run gives the same numbers, and the same code works with a real recogniser, model, synthesiser or session in their place. The course's tool examples (Pipecat, LiveKit Agents, Silero VAD, a Whisper-family model, jiwer) are named on the slides; the Day 1 labs do not install them.
+The timings and error rates are **assumed figures written for the course, not measurements of any product or service**; every audio "chunk" is a line of text with a duration, and every call is a list of frame energies. The code you write (the asyncio wiring, the trace, the per-stage times, the percentiles, the clause cutting, the checks on what was said) runs for real on simulated time, so every run gives the same numbers, and the same code works with a real recogniser, model, synthesiser or session in their place. The course's tool examples (Pipecat, LiveKit Agents, Silero VAD, a Whisper-family model, jiwer) are named on the slides; the labs do not install them, except jiwer, which Lab 2.2 uses to check your own error-rate code.
 
 ## Quick start
 
@@ -40,6 +42,8 @@ uv run --with jupyterlab jupyter lab
 |---|---|---|---|
 | 1 | The cascaded pipeline and its latency budget | [`D1_1_cascade.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/dev-llm-205/blob/main/labs/D1_1_cascade.ipynb) | `data/latency`: twelve caller turns, the slot calendar, the assumed timings |
 | 1 | Speech-to-speech sessions and full duplex | [`D1_2_session.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/dev-llm-205/blob/main/labs/D1_2_session.ipynb) | `data/s2s`: the session's scripted replies; `data/latency` again |
+| 2 | Turn-taking, interruptions and confirming details | [`D2_1_turns.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/dev-llm-205/blob/main/labs/D2_1_turns.ipynb) | `data/turns`: twenty scripted calls and the truth for every caller sound |
+| 2 | Channels and Arabic speech | [`D2_2_dialects.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/dev-llm-205/blob/main/labs/D2_2_dialects.ipynb) | `data/asr`: 100 utterances in five varieties, two channels, and two stand-in transcripts |
 
 Exercises are marked **✏️ Exercise** and raise `NotImplementedError` until you fill them in; a safety net lets the later cells run with a cruder stand-in until you do. Complete reference versions are in `solutions/`. Cells marked **✱ Stretch** are optional. Self-checks print `ok ·` or stop with the reason.
 
@@ -51,12 +55,14 @@ The four labs are graded (45% of the course together, 11.25% each). **They are n
 
 ## The data
 
-Every turn, transcript, reply, booking and timing is **synthetic**, written by the course with fixed seeds. Customers, bookings, technicians and districts appear as codes (`C-0412`, `R-58213`, `W1`, `D-07`) and staff by role only. Phone numbers, where the data has them, are format-invalid on purpose (one digit short).
+Every turn, transcript, reply, booking and timing is **synthetic**, written by the course with fixed seeds. Customers, bookings, technicians and districts appear as codes (`C-0412`, `R-58213`, `W1`, `D-07`) and staff by role only. Phone numbers start with 05 and have nine digits: one digit short of a real mobile number, on purpose.
 
 | Folder | Used in | Contents |
 |---|---|---|
 | `data/latency` | Labs 1.1 and 1.2 | `turns.jsonl` (twelve caller turns: the words, their language, the scripted reply and tool calls), `slots.json` (the calendar and bookings), `profiles.json` (assumed timings of every stand-in and channel, and the latency target), `streaming_trace.jsonl` (a reference streaming trace, used by Lab 1.2 if Lab 1.1 was not finished) |
 | `data/s2s` | Lab 1.2 | `replies.jsonl` (what the session says on each turn) |
+| `data/turns` | Lab 2.1 | `calls.jsonl` (twenty calls S-01 to S-20: frame energies in dB, the recogniser's words with times, the agent's lines and what each asks), `labels.jsonl` (every caller sound: a turn, a barge-in, a backchannel or noise, with its start and end) |
+| `data/asr` | Lab 2.2 | `test_set.jsonl` (100 utterances U-001 to U-100: Modern Standard Arabic, Najdi, Hijazi, Egyptian and Levantine, twenty each, half on each channel, thirty code-switched; the reference and the details it carries), `hyp_R1.jsonl` and `hyp_R2.jsonl` (each stand-in's transcript, with a confidence per word) |
 
 ## For maintainers
 

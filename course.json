@@ -187,7 +187,7 @@
       "deck": "slides/day2.html",
       "sessions": [
         {
-          "title": "Turn-taking, interruptions and confirming details",
+          "title": "Turn-taking and read-backs",
           "summary": "Voice activity in frames, silence endpointing and its trade, holding a turn that is plainly unfinished, barge-in against backchannel and noise, stopping speech by cancellation, and confirming numbers, references and dates by read-back",
           "outcomes": [
             "Tune voice activity and end-of-turn settings against cut-ins and slow replies",

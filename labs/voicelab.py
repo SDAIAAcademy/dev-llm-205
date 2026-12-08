@@ -563,3 +563,83 @@ async def fallback_speak(tts, text, speaker, tracer, tid):
             tracer.mark(tid, "synthesiser", "first_chunk")
         n += 1
         await speaker.play(chunk)
+
+
+# ------------------------------------------------------------------ Lab 2.1: scripted calls
+
+TURNS_DIR = DATA / "turns"
+FRAME_MS = 20
+PARTIAL_LAG_MS = 160  # a word reaches you this long after it ends (the recogniser's partial lag)
+LATE_MS = 1200  # the case's rule: an endpoint more than 1.2 s after the caller stopped is late
+
+# Words after which a caller has plainly not finished (a fixed, hand-written list): digits, because
+# numbers are read in groups, and fillers.
+HOLD_WORDS = set(DIGITS_AR) | set(DIGITS_EN) | {"يعني", "اممم", "uh", "um"}
+# Short listening sounds a caller makes while the agent talks (a fixed, hand-written list)
+BACKCHANNEL_WORDS = {"اها", "ايوه", "مم", "mm-hm", "okay", "yeah"}
+
+
+def load_calls():
+    return read_jsonl(TURNS_DIR / "calls.jsonl")
+
+
+def load_call_labels():
+    return read_jsonl(TURNS_DIR / "labels.jsonl")
+
+
+def noise_floor(energy_db):
+    """The call's noise floor: the 10th percentile of its frame energies."""
+    return sorted(energy_db)[len(energy_db) // 10]
+
+
+def agent_speaking(call, t_ms):
+    """The agent line playing at t_ms, or None."""
+    for a in call["agent"]:
+        if a["start_ms"] <= t_ms < a["end_ms"]:
+            return a
+    return None
+
+
+def show_call(call, t0_ms=0, t1_ms=None, step_ms=200):
+    """A text view of a call: one row per step, the loudest frame as a bar, who is speaking, the words."""
+    e = call["energy_db"]
+    floor = noise_floor(e)
+    t1_ms = t1_ms or len(e) * FRAME_MS
+    for t in range(int(t0_ms), int(t1_ms), step_ms):
+        frames = e[t // FRAME_MS:(t + step_ms) // FRAME_MS] or [floor]
+        top = max(frames)
+        bar = "#" * min(24, max(0, int((top - floor) / 2)))
+        words = " ".join(w["w"] for w in call["words"] if t <= w["start_ms"] < t + step_ms)
+        agent = "agent" if agent_speaking(call, t) else ""
+        print(f"{t:>7} ms {top:>6.1f} dB |{bar:<24}| {agent:<5} {words}")
+
+
+def fallback_vad(energy_db, start_db=12, stop_db=6, hang_ms=200):
+    """The course's voice activity detector, for when step 2 is not done yet."""
+    floor = noise_floor(energy_db)
+    segs, on, below, start, end = [], False, 0, 0, 0
+    for i, x in enumerate(energy_db):
+        if not on:
+            if x >= floor + start_db:
+                on, start, below = True, i * FRAME_MS, 0
+        elif x < floor + stop_db:
+            if below == 0:
+                end = i * FRAME_MS
+            below += 1
+            if below * FRAME_MS >= hang_ms:
+                on = False
+                segs.append((start, end))
+        else:
+            below = 0
+    if on:
+        segs.append((start, end if below else len(energy_db) * FRAME_MS))
+    return segs
+
+
+def fallback_endpoints(segments, silence_ms):
+    out = []
+    for k, (s, e) in enumerate(segments):
+        nxt = segments[k + 1][0] if k + 1 < len(segments) else float("inf")
+        if nxt > e + silence_ms:
+            out.append(e + silence_ms)
+    return out
