@@ -5,7 +5,7 @@
 # %% [markdown]
 # # Lab 2.1 · Tune turn-taking on scripted calls
 #
-# Day 2 · Session 1 (Turn-taking, interruptions and confirming details) · 105 min. Graded lab.
+# Day 2 · Session 1 (Turn-taking and read-backs) · 105 min. Graded lab.
 # AI-tutor: an assistant may explain code and errors; the settings, the log and the note are yours.
 #
 # The visit line answers too early when callers pause in the middle of a phone number, and stops

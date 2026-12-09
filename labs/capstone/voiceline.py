@@ -147,6 +147,7 @@ PROFILE = {
     "recognition_final_ms": 140, "model_first_words_ms": 350, "synthesis_first_audio_ms": 160,
     "tools_ms": {"check_slots": 650, "book_visit": 850},
     "target": {"p50_ms": 1500, "p90_ms": 2000},
+    "late_ms": 1200,  # the case's rule, as in Lab 2.1: a wait of more than 1.2 s after the caller's last word is late
     "digit_error": {"R1": {"phone": 0.05, "browser": 0.02}, "R2": {"phone": 0.08, "browser": 0.03}},
     "day_error": {"R1": {"msa": 0.02, "najdi": 0.12, "hijazi": 0.10, "egyptian": 0.18, "levantine": 0.15, "en": 0.02},
                   "R2": {"msa": 0.04, "najdi": 0.04, "hijazi": 0.05, "egyptian": 0.06, "levantine": 0.05, "en": 0.04}},
@@ -232,10 +233,16 @@ class Caller:
             if slot == "service":
                 return [(p["open"][it["service"]], 0)]
             if slot in ("day", "window"):
-                text = p["day"].format(day=day_word(self.c, it["day"]), win=WIN_WORD[self.lang][it["window"]])
+                day, win = day_word(self.c, it["day"]), WIN_WORD[self.lang][it["window"]]
+                if b.get("day_pause_ms"):
+                    # a pause after the day name, a content word: no hold rule covers it
+                    head, tail = p["day"].split(" {win}")
+                    parts = [(head.format(day=day), 0), ((win + tail).strip(), b["day_pause_ms"])]
+                else:
+                    parts = [(p["day"].format(day=day, win=win), 0)]
                 if b.get("filler_pause_ms"):
-                    return [(p["filler"], 0), (text, b["filler_pause_ms"])]
-                return [(text, 0)]
+                    return [(p["filler"], 0), (parts[0][0], b["filler_pause_ms"])] + parts[1:]
+                return parts
             if slot == "phone":
                 names = DIGITS_AR if self.lang == "ar" else DIGITS_EN
                 d = it["phone"]

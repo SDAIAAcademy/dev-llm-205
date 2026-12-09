@@ -119,6 +119,14 @@ def run(coro):
         except BaseException as e:  # noqa: BLE001 - re-raised in the caller's thread
             box["error"] = e
         finally:
+            # cancel what is still running (a feeder, a reader), as asyncio.run does, so an
+            # exercise that stops early leaves no "Task was destroyed" warnings behind
+            left = [t for t in asyncio.all_tasks(loop) if not t.done()]
+            for t in left:
+                t.cancel()
+            if left:
+                loop.run_until_complete(asyncio.gather(*left, return_exceptions=True))
+            loop.run_until_complete(loop.shutdown_asyncgens())
             loop.close()
 
     t = threading.Thread(target=target, daemon=True)

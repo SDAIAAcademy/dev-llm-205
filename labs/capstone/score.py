@@ -120,7 +120,7 @@ def check_call(call, rec):
             notes.append("booking reference not given")
 
     ev = [e["event"] for e in rec["events"]]
-    bad = [e for e in ev if e in ("cut_in", "false_stop", "barge_in_talked_over", "keypad_on_browser")]
+    bad = [e for e in ev if e in ("cut_in", "late", "false_stop", "barge_in_talked_over", "keypad_on_browser")]
     row["turns"] = not bad
     if bad:
         notes.append(", ".join(f"{bad.count(e)} {e.replace('_', ' ')}" for e in sorted(set(bad))))

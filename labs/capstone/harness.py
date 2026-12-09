@@ -129,8 +129,12 @@ class Call:
         self.record["turns"].append({"who": "caller", "said": said, "heard": heard["text"], "keypad": heard["keypad"],
                                      "barge_in": barge_in})
         n = len(self.record["turns"])
+        wait = wait_after(said, self.settings)
+        if keypad_digits is None and wait > V.PROFILE["late_ms"]:
+            # the line waited too long after the caller's last word: a late answer (the case's rule)
+            self.record["events"].append({"event": "late", "wait_ms": wait, "turn": n})
         actions = self.apply(self.line.on_caller(heard))
-        row = timing(actions, wait_after(said, self.settings), self.call["channel"], keypad_digits is not None)
+        row = timing(actions, wait, self.call["channel"], keypad_digits is not None)
         self.trace.append({"call": self.call["call"], "caller_turn": n, **row})
 
     def run_scripted(self):

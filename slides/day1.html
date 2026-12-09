@@ -286,7 +286,7 @@ uv run --with jupyterlab jupyter lab</code></pre>
     <tr class="hl"><td>Same, 600 ms silence</td><td class="num">1,470</td><td class="num">1,633</td></tr>
   </table>
   <div class="callout warn mt-s"><b>The tool turns.</b> With fillers and 800 ms of silence, the caller heard something within 1.7 seconds, but on the six tool turns the useful answer came 3.6 to 4.4 seconds after the turn ended.</div>
-  <aside class="notes"><p>Numbers from the solution run of Lab 1.1 (stand-ins, assumed timings): compare with what tables got. The tool-turn range is the solution's useful_audio_ms on turns T-01, T-04, T-05, T-06, T-08 and T-10 at 800 ms: 3,574 to 4,360 ms. The first agent's largest stage was recognition of the whole turn; after streaming the two ends, the model and tools stage was largest, until clauses. Ask two tables to read their three lines. The 600 ms setting is a note, not a decision: Lab 2.1 tests it.</p></aside>
+  <aside class="notes"><p>Numbers from the solution run of Lab 1.1 (stand-ins, assumed timings): compare with what tables got. The tool-turn range is the solution's useful_audio_ms on turns T-01, T-04, T-05, T-06, T-08 and T-10 at 800 ms: 3,574 to 4,360 ms. The first agent's largest stage was recognition of the whole turn; after streaming the two ends, the model and tools stage was largest, and stayed so after clauses on the tool turns; only the fillers left the silence wait as the largest stage. Ask two tables to read their three lines. The 600 ms setting is a note, not a decision: Lab 2.1 tests it.</p></aside>
 </section>
 
 <section class="slide" id="one-session" data-label="One session" data-lo="LO1" data-minutes="4">

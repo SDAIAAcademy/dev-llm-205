@@ -5,7 +5,7 @@
 # %% [markdown]
 # # Lab 1.1 · Trace latency in a cascaded agent
 #
-# Day 1 · Session 1 (The cascaded pipeline and its latency budget) · 105 min. Graded lab. AI-tutor:
+# Day 1 · Session 1 (The cascade and its latency budget) · 105 min. Graded lab. AI-tutor:
 # an assistant may explain code and errors; the trace, the numbers and the written part are yours.
 #
 # The home maintenance company's visit line answers callers with a cascaded agent: a voice activity

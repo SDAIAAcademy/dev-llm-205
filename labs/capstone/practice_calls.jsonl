@@ -1,8 +1,8 @@
-{"call": "Q-01", "channel": "phone", "lang": "ar", "dialect": "najdi", "intent": {"service": "ac", "day": "Thu", "window": "W1", "phone": "050885285"}, "behaviour": {"group_pause_ms": 700}}
+{"call": "Q-01", "channel": "phone", "lang": "ar", "dialect": "najdi", "intent": {"service": "ac", "day": "Thu", "window": "W1", "phone": "050885285"}, "behaviour": {"group_pause_ms": 700, "day_pause_ms": 300}}
 {"call": "Q-02", "channel": "browser", "lang": "en", "dialect": "en", "intent": {"service": "plumbing", "day": "Sun", "window": "W2", "phone": "057461706"}, "behaviour": {"filler_pause_ms": 900}}
 {"call": "Q-03", "channel": "phone", "lang": "ar", "dialect": "egyptian", "intent": {"service": "electrical", "day": "Tue", "window": "W3", "phone": "057869313"}, "behaviour": {"group_pause_ms": 800, "refuses_recording": true}}
 {"call": "Q-04", "channel": "browser", "lang": "ar", "dialect": "hijazi", "intent": {"service": "appliance", "day": "Mon", "window": "W1", "phone": "058623424"}, "behaviour": {"asks_person_after": 2}}
 {"call": "Q-05", "channel": "phone", "lang": "ar", "dialect": "levantine", "intent": {"service": "ac", "day": "Wed", "window": "W2", "phone": "055215369"}, "behaviour": {"danger": true}}
 {"call": "Q-06", "channel": "phone", "lang": "ar", "dialect": "msa", "intent": {"service": "ac", "day": "Sat", "window": "W2", "phone": "054604432"}, "behaviour": {"group_pause_ms": 650, "barge": true, "change_day_to": "Sun"}}
-{"call": "Q-07", "channel": "phone", "lang": "en", "dialect": "en", "intent": {"service": "appliance", "day": "Wed", "window": "W3", "phone": "051014102"}, "behaviour": {"group_pause_ms": 750, "backchannel": true}}
+{"call": "Q-07", "channel": "phone", "lang": "en", "dialect": "en", "intent": {"service": "appliance", "day": "Wed", "window": "W3", "phone": "051014102"}, "behaviour": {"group_pause_ms": 750, "backchannel": true, "day_pause_ms": 350}}
 {"call": "Q-08", "channel": "browser", "lang": "ar", "dialect": "najdi", "intent": {"service": "ac", "day": "Thu", "window": "W2", "phone": "056956326"}, "behaviour": {"filler_pause_ms": 1000}}

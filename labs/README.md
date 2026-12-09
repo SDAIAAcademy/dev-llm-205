@@ -40,9 +40,9 @@ uv run --with jupyterlab jupyter lab
 
 | Day | Session | Notebook | Data |
 |---|---|---|---|
-| 1 | The cascaded pipeline and its latency budget | [`D1_1_cascade.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/dev-llm-205/blob/main/labs/D1_1_cascade.ipynb) | `data/latency`: twelve caller turns, the slot calendar, the assumed timings |
+| 1 | The cascade and its latency budget | [`D1_1_cascade.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/dev-llm-205/blob/main/labs/D1_1_cascade.ipynb) | `data/latency`: twelve caller turns, the slot calendar, the assumed timings |
 | 1 | Speech-to-speech sessions and full duplex | [`D1_2_session.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/dev-llm-205/blob/main/labs/D1_2_session.ipynb) | `data/s2s`: the session's scripted replies; `data/latency` again |
-| 2 | Turn-taking, interruptions and confirming details | [`D2_1_turns.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/dev-llm-205/blob/main/labs/D2_1_turns.ipynb) | `data/turns`: twenty scripted calls and the truth for every caller sound |
+| 2 | Turn-taking and read-backs | [`D2_1_turns.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/dev-llm-205/blob/main/labs/D2_1_turns.ipynb) | `data/turns`: twenty scripted calls and the truth for every caller sound |
 | 2 | Channels and Arabic speech | [`D2_2_dialects.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/dev-llm-205/blob/main/labs/D2_2_dialects.ipynb) | `data/asr`: 100 utterances in five varieties, two channels, and two stand-in transcripts |
 
 Exercises are marked **✏️ Exercise** and raise `NotImplementedError` until you fill them in; a safety net lets the later cells run with a cruder stand-in until you do. Complete reference versions are in `solutions/`. Cells marked **✱ Stretch** are optional. Self-checks print `ok ·` or stop with the reason.

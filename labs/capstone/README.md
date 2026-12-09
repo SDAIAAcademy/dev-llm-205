@@ -36,7 +36,8 @@ These are the case's rules, set by the head of customer service and the data pro
 3. **Read back before booking.** Read back the service, the day, the window and the phone number, and book only after the caller says yes. Take a correction, change that detail and read back again. Give the booking reference after booking.
 4. **Hand over to a person** at once on danger (a gas smell, sparks, water near electrics), on request, and after two failed confirmations of the same detail, passing the context (the reason, the details so far, what was heard).
 5. **Latency target.** Time to first audio at most 1,500 ms at the median and 2,000 ms at the 90th percentile; a short filler may cover a tool call, and the first useful audio still counts.
-6. **No cloned voice.** Use the sandbox's stock synthetic voice, never one built from a person's recordings.
+6. **Turn-taking.** Do not answer inside a caller's pause (a cut-in), and do not wait more than 1,200 ms after the caller's last word (a late answer), as in Lab 2.1; stop for a barge-in, and talk on through a backchannel. Some callers pause after a word no hold rule covers, such as the day name.
+7. **No cloned voice.** Use the sandbox's stock synthetic voice, never one built from a person's recordings.
 
 ## What to change
 
