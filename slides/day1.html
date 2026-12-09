@@ -1,0 +1,520 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-ax="deck" data-track="ai-engineering">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 1 · Fast enough to talk to · Voice and Conversational Applications</title>
+<meta name="generator" content="SDAIA Academy engine 1.0.0">
+<link rel="icon" href="../_engine/icon.svg">
+<link rel="alternate" type="text/markdown" href="day1.md">
+<link rel="describedby" href="../llms.txt">
+<link rel="stylesheet" href="../_engine/academy.css">
+</head>
+<body>
+<div class="deck" data-course="Voice and Conversational Applications" data-track="ai-engineering" data-day="Day 1">
+<section class="slide title" id="title" data-auto="title" data-minutes="2" data-label="Welcome" data-n="1">
+  <div class="kicker">SDAIA Academy · Voice and Conversational Applications</div>
+  <h1>Fast enough to talk to</h1>
+  <p class="lead mt">Day 1</p>
+  <div class="meta"><span class="track">AI Engineering Track</span><span>2 teaching days + capstone day</span><span>2 sessions · 2 labs</span><span>DEV-LLM-205</span></div>
+  <aside class="notes"><p>Welcome the room and introduce yourself. One calibrating question: who has talked to a voice agent this month and noticed the pause before it answered? Two answers are enough. The rhythm: two sessions a day, each an hour of ideas and checkpoints, then a lab of an hour and three quarters. Everything runs on a laptop processor: no key, no model download, no microphone.</p></aside>
+</section>
+
+<section class="slide" id="visit-line" data-label="Case study" data-minutes="4" data-n="2">
+  <div class="kicker">The case study</div>
+  <h2>You are the voice platform engineer of a home maintenance company's visit line</h2>
+  <div class="cols cols-2">
+    <ul class="bullets">
+      <li>A fictional company: technicians for <b>air conditioning, plumbing, electrical work and appliances</b></li>
+      <li>Residents call to book, move or cancel a visit: morning, afternoon or evening</li>
+      <li>Callers speak several Arabic dialects or English, and switch mid-sentence</li>
+    </ul>
+    <div class="stack">
+      <div class="card c-teal flat"><h4>Who decides</h4><p class="small mb0">The head of customer service sets the latency target and hand-over rules; the data protection officer decides what is recorded.</p></div>
+      <div class="card c-coral flat"><h4>Who checks</h4><p class="small mb0">A second engineer reviews every setting change; the contact-centre supervisor takes handed-over calls.</p></div>
+    </div>
+  </div>
+  <div class="callout note mt-s small"><b>Synthetic.</b> Calls are word timings and frame energies written by the course; customers and bookings by code (<code>C-0412</code>, <code>R-58213</code>); no voice is recorded.</div>
+  <aside class="notes"><p>Callers speak Najdi, Hijazi, Egyptian or Levantine Arabic, Modern Standard Arabic or English. Keep this short: the case returns in every lab. Stress the split of roles: the participant measures and recommends; owners decide; a second engineer reviews. The same split is graded in the settings notes on Day 2 and in the capstone. Phone numbers in the data start with 05 and have nine digits on purpose: one digit short of a real mobile number.</p></aside>
+</section>
+
+<section class="slide" id="setup-check" data-label="Setup" data-minutes="3" data-n="3">
+  <div class="kicker">Lab environment</div>
+  <h2>No key, no microphone, no download: run the first cell now</h2>
+  <div class="cols cols-2">
+    <ol class="bullets">
+      <li>Open <code>D1_1_cascade.ipynb</code> from the course page in Colab, or locally with uv.</li>
+      <li>Run the first two cells: they load the helper module and print the twelve test turns.</li>
+      <li>The recogniser, model, synthesiser and session are <b>stand-ins on simulated time</b>. Your async code runs for real; the clock is simulated, so every run gives the same trace.</li>
+    </ol>
+    <pre class="code s" data-file="PowerShell 5.1 (local option)"><code class="language-powershell">git clone https://github.com/SDAIAAcademy/dev-llm-205.git
+cd dev-llm-205\labs
+uv sync
+uv run --with jupyterlab jupyter lab</code></pre>
+  </div>
+  <aside class="notes"><p>Everyone runs the first cells now, before Session 1 reaches its lab. Common failures: a proxy that blocks github.com (use Colab); "The filename or extension is too long" on Windows (set UV_PROJECT_ENVIRONMENT to a short folder before uv sync, as the labs README says). Say plainly that the stand-ins' timings are assumed figures written for the course, not measurements of any product. At delivery the course also provides hosted real-time speech access and a telephony sandbox for the capstone; the labs do not need them.</p></aside>
+</section>
+
+<section class="slide" id="agenda" data-auto="agenda" data-minutes="1" data-label="Agenda" data-n="4">
+  <div class="kicker">Today</div>
+  <h2>Fast enough to talk to</h2>
+  <div class="agenda"><div class="item"><div><b>Session 1 · The cascade and its latency budget</b><small>Three voice architectures at a glance, the stages of a cascaded agent, spans and a per-stage trace, time to first audio, streaming at every stage, and tool calls during speech</small></div></div><div class="item"><div><b>Session 2 · Speech-to-speech sessions and full duplex</b><small>One session that hears and speaks, events instead of stages, server-side turn detection, tool calls inside a session, what text you get and when, full duplex with a separate back end, and choosing an architecture</small></div></div></div>
+</section>
+
+<!-- Session 1 -->
+
+<section class="slide section" id="s1" data-auto="section" data-session="1" data-minutes="1" data-n="5">
+  <div class="kicker">Session 1</div>
+  <h1>The cascade and its latency budget</h1>
+  <ul class="bullets outcomes"><li>Name the stages of a cascaded voice agent and what each waits for</li><li>Read a per-stage trace and find where the time to first audio goes</li><li>Cut the latency by streaming every stage and speaking while a tool works</li></ul>
+  <div class="sess-no">01</div>
+</section>
+
+<section class="slide" id="three-architectures" data-label="Three architectures" data-lo="LO1" data-minutes="4" data-n="6" data-session="1">
+  <div class="kicker">Three ways to build a voice agent</div>
+  <h2>Cascaded, speech-to-speech and full duplex differ in what you can see and when</h2>
+  <div class="cols cols-3">
+    <div class="card c-teal"><h4>Cascaded</h4><p class="small mb0">Recogniser, then a text model with tools, then a synthesiser. Text exists between every stage, so you can check, log and redact it. Every hand-over costs time.</p></div>
+    <div class="card c-cyan"><h4>Speech-to-speech</h4><p class="small mb0">One session hears audio and answers in audio. Fewer hand-overs; the text of what it said arrives with the audio or after it.</p></div>
+    <div class="card c-coral"><h4>Full duplex, separate back end</h4><p class="small mb0">The conversation layer listens while it speaks and keeps the caller engaged; slow work runs in a separate back end and reports back.</p></div>
+  </div>
+  <div class="callout tip mt"><b>Today.</b> Session 1 builds and traces the cascade; Session 2 rebuilds it on a session and compares.</div>
+  <aside class="notes"><p>Do not rank them yet. Ask the room which one their last voice interaction used and how they could tell: usually by how it handled being interrupted. Latency, control and inspectable text are the three axes of the comparison all day.</p></aside>
+</section>
+
+<section class="slide" id="gaps-matter" data-label="Why latency" data-lo="LO2" data-minutes="3" data-n="7" data-session="1">
+  <div class="kicker">Why a voice agent must be fast</div>
+  <h2>People avoid both overlap and silence between turns</h2>
+  <div class="cols cols-2">
+    <ul class="bullets">
+      <li>A study of conversation in ten languages found the same pattern everywhere: speakers <b>avoid talking over each other and keep the silence between turns short</b></li>
+      <li>The average gap differed between languages, but only within <b>250 ms</b> of the cross-language mean</li>
+      <li>An agent that answers after several seconds breaks a rhythm callers feel without measuring it</li>
+    </ul>
+    <div class="stat center"><div class="big">250 ms</div><div class="lbl">the range of the average gap around the cross-language mean, ten languages</div></div>
+  </div>
+  <aside class="notes"><p>Only the abstract's claims are on the slide: avoidance of overlap, minimisation of silence, and average gaps within 250 ms of the mean across ten languages. Do not quote a single "human gap" figure from memory. The point for engineering: a target in hundreds of milliseconds is a conversational need, not a vanity metric.</p><p>Sources: Stivers et al., Universals and cultural variation in turn-taking in conversation, PNAS 2009.</p></aside>
+</section>
+
+<section class="slide" id="cascade-stages" data-label="The stages" data-lo="LO2" data-minutes="4" data-n="8" data-session="1">
+  <div class="kicker">The cascaded pipeline</div>
+  <h2>Six stages stand between the caller's last word and the agent's first sound</h2>
+  <div class="flow">
+    <div class="step c-teal"><b>1 · Detect</b>voice activity, then the end of the turn</div>
+    <div class="arrow">→</div>
+    <div class="step c-cyan"><b>2 · Recognise</b>audio to text</div>
+    <div class="arrow">→</div>
+    <div class="step c-purple"><b>3 · Model</b>reply, tool calls</div>
+    <div class="arrow">→</div>
+    <div class="step c-amber"><b>4 · Tools</b>the scheduling system</div>
+    <div class="arrow">→</div>
+    <div class="step c-coral"><b>5 · Synthesise</b>text to audio</div>
+    <div class="arrow">→</div>
+    <div class="step c-navy"><b>6 · Transport</b>the channel, both ways</div>
+  </div>
+  <div class="callout warn mt"><b>What goes wrong.</b> Each stage waits for the whole output of the one before it, and the waits add up.</div>
+  <aside class="notes"><p>Walk the flow with the spare-parts order line: a caller asks for a filter for a split unit. Ask the room what each stage needs before it can start. The detector needs silence; a file-based recogniser needs the whole turn; the synthesiser needs text. Transport is counted twice: the caller's audio comes in, the agent's goes out.</p></aside>
+</section>
+
+<section class="slide" id="what-each-waits-for" data-label="Batch or stream" data-lo="LO2" data-minutes="4" data-n="9" data-session="1">
+  <div class="kicker">Batch or stream</div>
+  <h2>Each stage can wait for everything or pass on what it has</h2>
+  <table class="t small">
+    <tr><th>Stage</th><th>Waits for everything</th><th>Streams</th></tr>
+    <tr><td>Recognise</td><td>the whole turn, then transcribes it; a file-based model reads the audio in windows</td><td>partial text while the caller speaks, the final text just after the end</td></tr>
+    <tr><td>Model</td><td>the whole reply before anything moves on</td><td>tokens as they are written</td></tr>
+    <tr><td>Synthesise</td><td>the whole reply text, then all the audio</td><td>first audio from the first clause</td></tr>
+    <tr><td>Play</td><td>all the audio</td><td>chunk by chunk, as it arrives</td></tr>
+  </table>
+  <div class="callout tip mt-s"><b>Stream at every stage.</b> A stage that streams lets the next one start before it finishes.</div>
+  <aside class="notes"><p>Whisper's own transcribe function reads the whole file and processes it with a 30-second sliding window: excellent for files, not built for a live turn. Streaming recognisers and frameworks add the partial results. Name tools as examples of a capability: an open-weight Whisper-family model or any commercial speech API.</p><p>Sources: Whisper repository.</p></aside>
+</section>
+
+<section class="slide" id="frameworks" data-label="Frameworks" data-lo="LO2" data-minutes="4" data-n="10" data-session="1">
+  <div class="kicker">Frameworks</div>
+  <h2>A voice agent framework wires the stages and the transport for you</h2>
+  <div class="cols cols-2">
+    <ul class="bullets small">
+      <li><b>Pipecat:</b> an open-source Python framework for real-time voice and multimodal agents; stages pass frames along a pipeline; WebRTC and WebSocket transports</li>
+      <li><b>LiveKit Agents:</b> a framework for realtime voice agents that run on servers, with a turn detector and a telephony stack</li>
+      <li>Both are async Python: what you write in the labs is the same shape of code</li>
+    </ul>
+    <div class="card c-purple flat"><h4>What the labs do instead</h4><p class="small mb0">The labs wire the stages by hand with asyncio queues and tasks, so every wait is visible in the trace. The frameworks hide the same waits behind their pipelines.</p></div>
+  </div>
+  <aside class="notes"><p>Frameworks change fast (Fast refresh): check the repositories before you teach. Pipecat is BSD-2-Clause and lists Silero VAD among its audio processors; LiveKit Agents is Apache-2.0 and its turn-detection models have their own model licence. Names are examples of the capability slot, not endorsements.</p><p>Sources: Pipecat repository; LiveKit Agents repository.</p></aside>
+</section>
+
+<section class="slide" id="one-trace" data-label="A trace" data-lo="LO2" data-minutes="4" data-n="11" data-session="1">
+  <div class="kicker">A per-stage trace</div>
+  <h2>A trace marks each stage's milestones on one clock</h2>
+  <div class="cols cols-2">
+    <div class="trace s">
+      <div class="ev user"><b>0 ms</b>caller's last word ends</div>
+      <div class="ev model"><b>841 ms</b>end of turn detected</div>
+      <div class="ev model"><b>2,295 ms</b>final transcript</div>
+      <div class="ev call"><b>2,645 ms</b>tool call: check stock</div>
+      <div class="ev result"><b>3,545 ms</b>tool result</div>
+      <div class="ev model"><b>4,345 ms</b>whole reply sent to the synthesiser</div>
+      <div class="ev model"><b>5,363 ms</b>synthesiser's first chunk</div>
+      <div class="ev final"><b>5,413 ms</b>first audio at the caller</div>
+    </div>
+    <ul class="bullets small">
+      <li>One turn of the spare-parts line, first version, browser channel</li>
+      <li>Every stage marks <b>when it starts</b> and <b>when its first output appears</b></li>
+      <li>Times are measured from the end of the caller's speech, at the caller</li>
+    </ul>
+  </div>
+  <aside class="notes"><p>From labs/_tools/slide_examples.py, section 1 (turn P-01, stand-ins on simulated time, assumed timings). Ask the room to find the largest gap: the recogniser, 1,454 ms, then the model with its tool. In Lab 1.1 participants write the code that turns such events into a per-stage table.</p></aside>
+</section>
+
+<section class="slide" id="time-to-first-audio" data-label="TTFA" data-lo="LO2" data-minutes="3" data-n="12" data-session="1">
+  <div class="kicker">The measure</div>
+  <h2>Time to first audio runs from the caller's last word to the first sound they hear</h2>
+  <div class="cols cols-3">
+    <div class="card c-teal"><h4>From</h4><p class="small mb0">The end of the caller's last word, at the caller, not when your server noticed it.</p></div>
+    <div class="card c-cyan"><h4>To</h4><p class="small mb0">The first audio of the agent, at the caller, after the outbound channel.</p></div>
+    <div class="card c-coral"><h4>Reported as</h4><p class="small mb0">The median and the 90th percentile over many turns: the slow turns are the ones callers remember.</p></div>
+  </div>
+  <div class="callout warn mt"><b>A filler counts as first audio.</b> Report the time to the first useful audio too, or a filler hides a slow tool.</div>
+  <aside class="notes"><p>The visit line's target, set by the head of customer service: 1,500 ms at the median and 2,000 ms at the 90th percentile. The lab uses the nearest-rank percentile. Stress "at the caller": a server-side measure misses both directions of transport.</p></aside>
+</section>
+
+<section class="slide" id="check-percentile" data-lo="LO2" data-minutes="4" data-n="13" data-session="1">
+  <div class="kicker">Checkpoint</div>
+  <h2>Which report shows the problem?</h2>
+  <div class="quiz" data-type="single" data-lo="LO2" data-id="check-percentile-q1">
+    <p class="lead">Over ten turns of the spare-parts line, eight answer in about 1.2 seconds and two tool turns take about 4 seconds. Which figure shows the head of customer service what callers will complain about?</p>
+    <div class="opts">
+      <div class="opt" data-why="Lets the fast majority speak for every turn: the median does not move when the slowest fifth gets slower" data-k="A">The median time to first audio</div>
+      <div class="opt" data-ok data-k="B">The 90th percentile time to first audio</div>
+      <div class="opt" data-why="Blends the two groups into a figure no caller experiences: 1.2 and 4 average to about 1.8" data-k="C">The mean time to first audio</div>
+      <div class="opt" data-why="Measures one stage, not what the caller hears: a fast recogniser does not shorten a slow tool turn" data-k="D">The recogniser's mean time per turn</div>
+    </div>
+    <div class="callout tip why"><b>Why.</b> The slow tool turns sit in the top fifth of the distribution, so the 90th percentile lands on them; the median sits among the fast turns.</div>
+  </div>
+  <aside class="notes"><p>Answer: the 90th percentile. With ten values, the nearest-rank 90th percentile is the ninth smallest, one of the 4-second turns. If many pick the mean, compute it on the board: 1.2 times 8 plus 4 times 2, over 10, is 1.76 seconds, a turn nobody had.</p></aside>
+</section>
+
+<section class="slide" id="stage-budget" data-label="Where it goes" data-lo="LO2" data-minutes="4" data-n="14" data-session="1">
+  <div class="kicker">Streaming every stage</div>
+  <h2>Streaming cut the mean time to first audio from 4.4 to 1.6 seconds</h2>
+  <div class="cols cols-2">
+    <div>
+      <p class="small"><b>First version</b>, mean ms per stage</p>
+      <div class="bars">
+        <div class="row"><span>Endpoint</span><div class="bar c-teal" style="--w:56%"></div><span class="val">850</span></div>
+        <div class="row"><span>Recognise</span><div class="bar c-cyan" style="--w:75%"></div><span class="val">1,143</span></div>
+        <div class="row"><span>Model and tools</span><div class="bar c-purple" style="--w:100%"></div><span class="val">1,516</span></div>
+        <div class="row"><span>Synthesise</span><div class="bar c-coral" style="--w:53%"></div><span class="val">809</span></div>
+      </div>
+    </div>
+    <div>
+      <p class="small"><b>Streaming, clauses and fillers</b></p>
+      <div class="bars">
+        <div class="row"><span>Endpoint</span><div class="bar c-teal" style="--w:56%"></div><span class="val">850</span></div>
+        <div class="row"><span>Recognise</span><div class="bar c-cyan" style="--w:9%"></div><span class="val">140</span></div>
+        <div class="row"><span>Model and tools</span><div class="bar c-purple" style="--w:28%"></div><span class="val">425</span></div>
+        <div class="row"><span>Synthesise</span><div class="bar c-coral" style="--w:11%"></div><span class="val">160</span></div>
+      </div>
+    </div>
+  </div>
+  <p class="caption">The spare-parts line, six turns, browser channel (50 ms outbound not drawn). Stand-ins with assumed timings.</p>
+  <aside class="notes"><p>From labs/_tools/slide_examples.py, section 1: mean time to first audio 4,368 ms for the first version, 1,625 ms with streaming recognition and synthesis, clause cutting and fillers; medians 4,127 and 1,556 ms. Notice what did not move: the endpoint wait. Ask: which stage is now the largest? The silence the detector waits for.</p></aside>
+</section>
+
+<section class="slide" id="clauses" data-label="Clauses" data-lo="LO2" data-minutes="4" data-n="15" data-session="1">
+  <div class="kicker">Overlap the model and the synthesiser</div>
+  <h2>Send the synthesiser the first clause, not the whole reply</h2>
+  <div class="cols cols-2">
+    <pre class="code s" data-file="the idea"><code class="language-python"><span class="hljs-keyword">async</span> <span class="hljs-keyword">def</span> <span class="hljs-title function_">pieces</span>(<span class="hljs-params">words</span>):
+    buf = []
+    <span class="hljs-keyword">async</span> <span class="hljs-keyword">for</span> w <span class="hljs-keyword">in</span> words:          <span class="hljs-comment"># the model&#x27;s stream</span>
+        buf.append(w)
+        <span class="hljs-keyword">if</span> ends_a_clause(w, buf):
+            <span class="hljs-keyword">yield</span> <span class="hljs-string">&quot; &quot;</span>.join(buf)    <span class="hljs-comment"># to the synthesiser now</span>
+            buf = []
+    <span class="hljs-keyword">if</span> buf:
+        <span class="hljs-keyword">yield</span> <span class="hljs-string">&quot; &quot;</span>.join(buf)</code></pre>
+    <ul class="bullets small">
+      <li>A clause ends at punctuation once it has a few words, or at a length cap</li>
+      <li>Too short a piece sounds choppy: the synthesiser needs context for its intonation</li>
+      <li>Arabic punctuation counts too: the comma <span class="ar">،</span> and the question mark <span class="ar">؟</span></li>
+    </ul>
+  </div>
+  <aside class="notes"><p>Show the shape, not the lab's function: participants write their own clauses generator in Lab 1.1 with the rule stated there. Ask why one word is not enough: "Yes." alone gives the synthesiser no sentence to shape, and splitting every word adds a first-audio delay per piece.</p></aside>
+</section>
+
+<section class="slide" id="tools-during-speech" data-label="Tools" data-lo="LO2" data-minutes="4" data-n="16" data-session="1">
+  <div class="kicker">Tool calls during speech</div>
+  <h2>Speak while the tool works, and report when the answer arrives</h2>
+  <div class="cols cols-2">
+    <div class="trace s">
+      <div class="ev model"><b>model</b>asks for <code>check_stock</code></div>
+      <div class="ev final"><b>agent says</b>"One moment, checking that."</div>
+      <div class="ev call"><b>tool</b>900 ms in the stock system</div>
+      <div class="ev final"><b>agent says</b>"We have that filter in stock..."</div>
+    </div>
+    <ul class="bullets small">
+      <li>The filler starts when the model asks for the tool: <code>asyncio.create_task</code>, not <code>await</code></li>
+      <li>It brings the first audio forward; it does <b>not</b> bring the answer forward</li>
+      <li>Keep fillers short and honest: they say the line is working, not what it found</li>
+    </ul>
+  </div>
+  <div class="callout warn mt-s"><b>Confirm before side effects.</b> A tool that books or cancels waits for the caller's yes (DEV-LLM-201); a filler never replaces that.</div>
+  <aside class="notes"><p>The spare-parts example: the stock check takes 900 ms in the assumed profile. Ask what the caller would hear without the filler: about a second of silence after the end of their turn, on top of everything else. Tie back to the useful-audio measure of the previous slides.</p></aside>
+</section>
+
+<section class="slide" id="endpoint-left" data-label="The endpoint" data-lo="LO2" data-minutes="3" data-n="17" data-session="1">
+  <div class="kicker">What is left</div>
+  <h2>Once everything streams, the silence wait is the largest stage</h2>
+  <div class="cols cols-2">
+    <div class="stat center"><div class="big">1,556 → 1,256 ms</div><div class="lbl">median time to first audio of the spare-parts line, waiting 800 then 500 ms of silence</div></div>
+    <ul class="bullets small">
+      <li>The detector waits for silence before it ends the turn: every millisecond of that wait reaches the caller</li>
+      <li>A shorter wait cuts in on callers who pause, for example in the middle of a phone number</li>
+      <li>Tomorrow's first lab measures that trade on scripted calls</li>
+    </ul>
+  </div>
+  <aside class="notes"><p>From labs/_tools/slide_examples.py, section 1. Do not settle the threshold today: Lab 1.1 ends by noting the shortest wait that meets the target, and Lab 2.1 tests what that wait does to real turn ends.</p></aside>
+</section>
+
+<section class="slide" id="check-which-stage" data-lo="LO2" data-minutes="4" data-n="18" data-session="1">
+  <div class="kicker">Checkpoint</div>
+  <h2>Which change comes first?</h2>
+  <div class="quiz" data-type="single" data-lo="LO2" data-id="check-which-stage-q1">
+    <p class="lead">An agent's trace shows, per turn: endpoint 600 ms, recognition 150 ms, model until the whole reply is written 1,400 ms, synthesis of the whole reply 700 ms. Which single change cuts the time to first audio most?</p>
+    <div class="opts">
+      <div class="opt" data-why="Picks the stage that is already fast: the recogniser streams, so a faster one saves a few tens of milliseconds" data-k="A">A faster recogniser</div>
+      <div class="opt" data-why="Cuts the turn-taking margin before the larger wait: callers who pause get cut off, and most of the delay stays" data-k="B">A 300 ms silence wait</div>
+      <div class="opt" data-why="Moves the wait without removing it: the synthesiser would still wait for the model's whole reply" data-k="C">A streaming synthesiser that still gets the whole reply</div>
+      <div class="opt" data-ok data-k="D">Clauses from the model's stream to the synthesiser</div>
+    </div>
+    <div class="callout tip why"><b>Why.</b> Most of the time is the model writing the whole reply and the synthesiser waiting for it. Clauses let both start after the first few words, so the two stages overlap.</div>
+  </div>
+  <aside class="notes"><p>Answer: clauses. The two waits of 1,400 and 700 ms become roughly the first clause plus the synthesiser's first audio. If many pick the silence wait, ask what it costs in cut-ins and how much of the 2,850 ms it would remove.</p></aside>
+</section>
+
+<section class="slide lab top" id="lab-1-1" data-auto="lab" data-lab="1.1" data-minutes="105" data-label="Lab 1.1" data-n="19" data-session="1">
+  <div class="cols cols-2 mid"><div><div class="lab-tag">Lab 1.1 · 105 min</div><h2>Trace latency in a cascaded agent</h2><p class="lead small">Trace twelve caller turns through a cascaded agent on simulated time, then stream, cut clauses and speak during tools until the trace meets the target.</p><a class="nb" href="../labs/D1_1_cascade.ipynb">D1_1_cascade.ipynb</a></div><ul class="checklist"><li>Run the first agent and read one trace <span class="min">10 min</span></li><li>Per-stage time from the events <span class="min">15 min</span></li><li>Time to first audio, median and 90th percentile <span class="min">10 min</span></li><li>Stream the recogniser and the synthesiser <span class="min">20 min</span></li><li>Cut the model's stream at clause boundaries <span class="min">20 min</span></li><li>Speak while the tool works <span class="min">15 min</span></li><li>The trace against the target <span class="min">15 min</span></li><li class="stretch">✱ Stretch: Start the slot lookup from the partial transcript, and count the wasted lookups</li></ul></div>
+  <aside class="notes"><p>Walk the room after 15 minutes. Step 2 trips people who take the last synthesiser request instead of the first. At step 4 some await the recogniser after the detector instead of starting it as a task first: the partials then arrive late and the check on the median still passes, but the trace shows no partials during speech. At step 6 ask each table for both numbers, first audio and first useful audio. The three lines at the end are graded: look for evidence from the table. Fallback: every step has a safety net, so a stuck participant can still reach step 7. AI-tutor in this lab, as in every lab: an assistant may explain code and errors; the numbers and the written part are the participant's own.</p></aside>
+</section>
+
+<!-- Session 2 -->
+
+<section class="slide section" id="s2" data-auto="section" data-session="2" data-minutes="1" data-n="20">
+  <div class="kicker">Session 2</div>
+  <h1>Speech-to-speech sessions and full duplex</h1>
+  <ul class="bullets outcomes"><li>Drive a speech-to-speech session from its events, tool calls included</li><li>Compare it with the cascaded agent on latency, control and inspectable text</li><li>Choose and justify an architecture for a product scenario</li></ul>
+  <div class="sess-no">02</div>
+</section>
+
+<section class="slide" id="debrief-cascade" data-label="Lab 1.1 debrief" data-lo="LO2" data-minutes="10" data-n="21" data-session="2">
+  <div class="kicker">Lab 1.1 debrief</div>
+  <h2>The visit line met its median target only once the silence wait came down</h2>
+  <table class="t small">
+    <tr><th>Version (twelve turns)</th><th class="num">Median, ms</th><th class="num">90th pct., ms</th></tr>
+    <tr><td>First agent</td><td class="num">4,379</td><td class="num">5,067</td></tr>
+    <tr><td>Streaming recognition and synthesis</td><td class="num">2,314</td><td class="num">2,952</td></tr>
+    <tr><td>Plus clauses and fillers, 800 ms silence</td><td class="num">1,670</td><td class="num">1,833</td></tr>
+    <tr class="hl"><td>Same, 600 ms silence</td><td class="num">1,470</td><td class="num">1,633</td></tr>
+  </table>
+  <div class="callout warn mt-s"><b>The tool turns.</b> With fillers and 800 ms of silence, the caller heard something within 1.7 seconds, but on the six tool turns the useful answer came 3.6 to 4.4 seconds after the turn ended.</div>
+  <aside class="notes"><p>Numbers from the solution run of Lab 1.1 (stand-ins, assumed timings): compare with what tables got. The tool-turn range is the solution's useful_audio_ms on turns T-01, T-04, T-05, T-06, T-08 and T-10 at 800 ms: 3,574 to 4,360 ms. The first agent's largest stage was recognition of the whole turn; after streaming the two ends, the model and tools stage was largest, and stayed so after clauses on the tool turns; only the fillers left the silence wait as the largest stage. Ask two tables to read their three lines. The 600 ms setting is a note, not a decision: Lab 2.1 tests it.</p></aside>
+</section>
+
+<section class="slide" id="one-session" data-label="One session" data-lo="LO1" data-minutes="4" data-n="22" data-session="2">
+  <div class="kicker">Speech-to-speech</div>
+  <h2>A speech-to-speech session hears audio and answers in audio</h2>
+  <div class="cols cols-2">
+    <ul class="bullets">
+      <li>You open one session and stream the caller's audio into it</li>
+      <li>It decides when the turn has ended, on the server</li>
+      <li>It streams back the agent's voice, and asks you to run tools</li>
+      <li>No recogniser output, model text and synthesiser input to pass between stages</li>
+    </ul>
+    <div class="card c-cyan flat"><h4>In the tool slots</h4><p class="small mb0">Any hosted real-time speech model; the course provides access at delivery. The labs use a stand-in session with the same shape.</p></div>
+  </div>
+  <aside class="notes"><p>Keep vendor names off: the slot says "any hosted real-time speech model". Ask the room what they lose by giving up the stages: the place to check text before it is spoken. That loss is the subject of the next slides.</p></aside>
+</section>
+
+<section class="slide" id="events-not-stages" data-label="Events" data-lo="LO1" data-minutes="4" data-n="23" data-session="2">
+  <div class="kicker">Events, not stages</div>
+  <h2>You program a session by handling its events</h2>
+  <table class="t small">
+    <tr><th>Event</th><th>What you do</th></tr>
+    <tr><td>speech started, speech stopped</td><td>Mark the trace; stop your own playback if the caller starts again</td></tr>
+    <tr><td>audio</td><td>Play it to the caller</td></tr>
+    <tr><td>agent transcript</td><td>Log it, check it: it trails the audio</td></tr>
+    <tr><td>tool call</td><td>Run the tool as a task, send the result back</td></tr>
+    <tr><td>caller transcript</td><td>Log it: it may arrive after the agent has started to answer</td></tr>
+    <tr><td>response done</td><td>Close the turn in the trace</td></tr>
+  </table>
+  <aside class="notes"><p>These are the course's generic names. Real sessions name them differently; read the provider's event reference before you teach and map them onto this table. The important part is the order: audio first, transcripts after.</p></aside>
+</section>
+
+<section class="slide" id="server-turn-detection" data-label="Server VAD" data-lo="LO1" data-minutes="4" data-n="24" data-session="2">
+  <div class="kicker">Who ends the turn</div>
+  <h2>The session ends the turn on the server, with its own setting</h2>
+  <ul class="bullets">
+    <li>The silence the session waits for is a setting like the cascade's, but on someone else's server</li>
+    <li>Part of the session's speed is a shorter default wait, not a faster model</li>
+    <li>You can usually configure it, or turn it off and send your own end-of-turn signal</li>
+  </ul>
+  <div class="callout tip mt"><b>Compare like with like.</b> Before calling one architecture faster, put both on the same silence wait.</div>
+  <aside class="notes"><p>The stand-in session in the labs waits 500 ms; the cascade in Lab 1.1 started at 800. Ask the room to keep that in mind when they compare medians in Lab 1.2.</p></aside>
+</section>
+
+<section class="slide" id="tools-in-session" data-label="Tools in a session" data-lo="LO1" data-minutes="4" data-n="25" data-session="2">
+  <div class="kicker">Tools inside a session</div>
+  <h2>A tool call pauses the answer until you send the result</h2>
+  <div class="cols cols-2">
+    <pre class="code s" data-file="the shape"><code class="language-python"><span class="hljs-keyword">async</span> <span class="hljs-keyword">for</span> ev <span class="hljs-keyword">in</span> session.events():
+    <span class="hljs-keyword">if</span> ev[<span class="hljs-string">&quot;type&quot;</span>] == <span class="hljs-string">&quot;tool_call&quot;</span>:
+        <span class="hljs-comment"># a task: audio keeps flowing meanwhile</span>
+        asyncio.create_task(answer(ev))
+    <span class="hljs-keyword">elif</span> ev[<span class="hljs-string">&quot;type&quot;</span>] == <span class="hljs-string">&quot;audio&quot;</span>:
+        <span class="hljs-keyword">await</span> speaker.play(ev)</code></pre>
+    <ul class="bullets small">
+      <li>Await the tool inline and every event behind it, audio included, is handled late</li>
+      <li>The session may speak a filler of its own before it asks</li>
+      <li>Confirmation before a booking is still your rule: the session asks, you decide whether to run the tool</li>
+    </ul>
+  </div>
+  <aside class="notes"><p>The common bug is the inline await: the trace then shows transcripts arriving in a burst after the tool returns. Lab 1.2 starts handle_tool as a task for this reason and asks participants to explain why in a checkpoint.</p></aside>
+</section>
+
+<section class="slide" id="text-trails-audio" data-label="Text trails audio" data-lo="LO1" data-minutes="4" data-n="26" data-session="2">
+  <div class="kicker">Inspectable text</div>
+  <h2>In a session, the text of what was said arrives after the audio</h2>
+  <div class="trace s">
+    <div class="ev user"><b>0 ms</b>the caller stops speaking</div>
+    <div class="ev model"><b>549 ms</b>speech stopped</div>
+    <div class="ev final"><b>849 ms</b>first audio chunk sent by the session</div>
+    <div class="ev final"><b>899 ms</b>first audio at the caller</div>
+    <div class="ev model"><b>1,099 ms</b>its transcript</div>
+    <div class="ev model dim"><b>1,249 ms</b>what the caller said, as text</div>
+    <div class="ev final"><b>1,939 ms</b>response done</div>
+  </div>
+  <p class="caption">The spare-parts line, turn P-04 on the stand-in session: a price question in Arabic.</p>
+  <aside class="notes"><p>From labs/_tools/slide_examples.py, section 2. The caller's own words arrive as text after the agent began to answer: you cannot check the request against a rule before the reply starts. Ask what that means for a request that should have been handed to a person.</p></aside>
+</section>
+
+<section class="slide" id="audio-runs-ahead" data-label="Buffered audio" data-lo="LO1" data-minutes="3" data-n="27" data-session="2">
+  <div class="kicker">A margin you do not control</div>
+  <h2>A session makes audio faster than the caller hears it</h2>
+  <div class="cols cols-2">
+    <div class="stat center"><div class="big">3,960 ms</div><div class="lbl">median audio still waiting to be heard when the response was done, spare-parts line</div></div>
+    <ul class="bullets small">
+      <li>A check on a late transcript can still stop audio that has not been played</li>
+      <li>Whether it is in time depends on <b>where</b> in the reply the wrong detail sits</li>
+      <li>Early words are heard almost at once: no check catches them</li>
+    </ul>
+  </div>
+  <aside class="notes"><p>From labs/_tools/slide_examples.py, section 2. Lab 1.2 measures this per turn: for each wrong detail the session speaks, was it heard before the check could fire? Do not promise that a flush always works.</p></aside>
+</section>
+
+<section class="slide" id="same-turns-two-ways" data-label="Measured" data-lo="LO1" data-minutes="4" data-n="28" data-session="2">
+  <div class="kicker">Measured on the same turns</div>
+  <h2>The session answered sooner; part of that is its shorter silence wait</h2>
+  <table class="t small">
+    <tr><th>The spare-parts line, six turns</th><th class="num">Median, ms</th><th class="num">90th pct., ms</th></tr>
+    <tr><td>Cascade, streaming, 800 ms silence</td><td class="num">1,556</td><td class="num">1,838</td></tr>
+    <tr><td>Cascade, streaming, 500 ms silence</td><td class="num">1,256</td><td class="num">1,538</td></tr>
+    <tr class="hl"><td>Session, 500 ms silence on the server</td><td class="num">899</td><td class="num">908</td></tr>
+  </table>
+  <div class="callout note mt-s"><b>Assumed timings.</b> The stand-ins' figures are the course's, written for teaching; measure your own providers before choosing.</div>
+  <aside class="notes"><p>From labs/_tools/slide_examples.py, sections 1 and 2. On the same silence wait the session is still about 350 ms faster here, because no text is handed between three services. In the labs, on the visit line, the numbers differ; participants compute their own.</p></aside>
+</section>
+
+<section class="slide" id="check-session" data-lo="LO1" data-minutes="4" data-n="29" data-session="2">
+  <div class="kicker">Checkpoint</div>
+  <h2>What can you still do?</h2>
+  <div class="quiz" data-type="single" data-lo="LO1" data-id="check-session-q1">
+    <p class="lead">A spare-parts order is read back by a session. Its transcript shows a wrong part code in the last sentence of the reply, while that sentence is still queued to play. What is the right move?</p>
+    <div class="opts">
+      <div class="opt" data-ok data-k="A">Stop the queued audio and say the correct code</div>
+      <div class="opt" data-why="Trusts the transcript to be late harmlessly: the caller is about to hear the wrong code" data-k="B">Log the mismatch and let the reply finish</div>
+      <div class="opt" data-why="Treats a timing margin as a guarantee: an error in the first words is heard before any check" data-k="C">Rely on the buffer to catch every mismatch</div>
+      <div class="opt" data-why="Assumes a silent fix: the caller may already have written the code down from an earlier mention" data-k="D">Change the order in the system and say nothing</div>
+    </div>
+    <div class="callout tip why"><b>Why.</b> The wrong sentence has not been heard yet, so cutting the queued audio and correcting it prevents the error. That only works because of where the error sits.</div>
+  </div>
+  <aside class="notes"><p>Answer: stop the queued audio and correct. Then ask the contrast question: what if the wrong code had been in the first chunk? It would have been heard before the transcript arrived; the cascade would have checked the text before speaking.</p></aside>
+</section>
+
+<section class="slide" id="control-and-text" data-label="Compare" data-lo="LO1" data-minutes="4" data-n="30" data-session="2">
+  <div class="kicker">Latency, control and inspectable text</div>
+  <h2>Each architecture buys speed or control with something else</h2>
+  <table class="t small">
+    <tr><th></th><th>Cascaded</th><th>Speech-to-speech</th><th>Full duplex, separate back end</th></tr>
+    <tr><td>Latency</td><td>a sum of stages; streaming overlaps them</td><td>fewest hand-overs</td><td>talks at once; slow work in the back end</td></tr>
+    <tr><td>Control</td><td>check and redact text before it is spoken</td><td>instructions, then checks after the fact</td><td>the back end decides; the front end talks</td></tr>
+    <tr><td>Inspectable text</td><td>at every stage, before speech</td><td>trails the audio</td><td>the back end's requests and results</td></tr>
+    <tr><td>Interruptions</td><td>you build them</td><td>the session detects speech</td><td>designed in: it listens while it speaks</td></tr>
+  </table>
+  <aside class="notes"><p>This table is the frame for the written choices in Lab 1.2. Ask the room for one product where control beats speed (bookings, payments, anything with a record) and one where speed and natural feel win (an information line with one approved source).</p></aside>
+</section>
+
+<section class="slide" id="full-duplex" data-label="Full duplex" data-lo="LO1" data-minutes="4" data-n="31" data-session="2">
+  <div class="kicker">Full duplex with a separate back end</div>
+  <h2>A full-duplex front end keeps talking while a back end does the slow work</h2>
+  <div class="flow">
+    <div class="step c-cyan"><b>Front end</b>listens and speaks at once, backchannels, takes interruptions</div>
+    <div class="arrow">→</div>
+    <div class="step c-purple"><b>Request</b>"look up this home's repair history"</div>
+    <div class="arrow">→</div>
+    <div class="step c-amber"><b>Back end</b>a text model with tools, several seconds</div>
+    <div class="arrow">→</div>
+    <div class="step c-teal"><b>Result</b>spoken when it is ready</div>
+  </div>
+  <div class="callout warn mt"><b>What goes wrong.</b> The front end promises what the back end has not confirmed. Keep facts and actions in the back end, and the talk in the front.</div>
+  <aside class="notes"><p>In code this is a background task: the conversation keeps its own loop, and the back-end task speaks its result when it finishes. The stretch item of Lab 1.2 builds exactly that. Full duplex fits long lookups and hands-free use, where silence would feel broken.</p></aside>
+</section>
+
+<section class="slide" id="check-choose" data-lo="LO1" data-minutes="4" data-n="32" data-session="2">
+  <div class="kicker">Checkpoint</div>
+  <h2>Which architecture fits?</h2>
+  <div class="quiz" data-type="single" data-lo="LO1" data-id="check-choose-q1">
+    <p class="lead">The spare-parts line adds a returns service: the caller gives an order code and a reason, and a refund is issued to the original payment. Every refund must be traceable to what the caller agreed. Which architecture do you choose?</p>
+    <div class="opts">
+      <div class="opt" data-why="Chooses on speed alone: the refund needs the agreed details as text before anything is said or done" data-k="A">Speech-to-speech, for the fastest answers</div>
+      <div class="opt" data-why="Optimises for talk while slow work runs: a returns call has short lookups and needs control more than overlap" data-k="B">Full duplex with a separate back end</div>
+      <div class="opt" data-ok data-k="C">Cascaded, checking the text before it is spoken</div>
+      <div class="opt" data-why="Treats the architecture as a detail: where text exists decides what can be checked and recorded" data-k="D">Any of them, with good instructions</div>
+    </div>
+    <div class="callout tip why"><b>Why.</b> A refund is a side effect with money attached: the order code and the amount must be checked as text before they are read back, and the record must show what the caller confirmed.</div>
+  </div>
+  <aside class="notes"><p>Answer: cascaded. A strong answer adds that a session could serve the small talk around it, with the refund step run through checked text; mixed designs are allowed in the lab's written choices if justified.</p></aside>
+</section>
+
+<section class="slide lab top" id="lab-1-2" data-auto="lab" data-lab="1.2" data-minutes="105" data-label="Lab 1.2" data-n="33" data-session="2">
+  <div class="cols cols-2 mid"><div><div class="lab-tag">Lab 1.2 · 105 min</div><h2>Rebuild it on a speech-to-speech session</h2><p class="lead small">Rebuild the visit line on a stand-in speech-to-speech session, measure the same turns, check what it said, and choose an architecture for three scenarios.</p><a class="nb" href="../labs/D1_2_session.ipynb">D1_2_session.ipynb</a></div><ul class="checklist"><li>Open a session and read its events <span class="min">8 min</span></li><li>Time to first audio from the events <span class="min">15 min</span></li><li>Answer the tool call inside the session <span class="min">15 min</span></li><li>Twelve turns, two architectures <span class="min">12 min</span></li><li>What was said, checked after it was said <span class="min">20 min</span></li><li>How much was spoken before any check <span class="min">10 min</span></li><li>Three scenarios, three choices <span class="min">25 min</span></li><li class="stretch">✱ Stretch: Keep the session talking while a separate back end works on a long change</li></ul></div>
+  <aside class="notes"><p>At step 3, check that handle_tool sends the result back: a session that never gets it stops the turn, and the notebook says so. At step 4, ask whether the comparison is fair: the two architectures use different silence waits. At step 5, the checks must find three problems on the twelve turns; at step 6 ask which of them the caller heard before the check could fire, and why. The three written choices are graded: look for latency, control and inspectable text in each, with a number where one applies. Fallback: if Lab 1.1 was not finished, the comparison loads the supplied streaming trace. AI-tutor in this lab, as in every lab: an assistant may explain code and errors; the numbers and the written part are the participant's own.</p></aside>
+</section>
+
+<section class="slide" id="wrap-up" data-label="Wrap-up" data-minutes="4" data-n="34" data-session="2">
+  <div class="kicker">Day 1 · wrap-up</div>
+  <h2>Three things to keep</h2>
+  <div class="cols cols-3">
+    <div class="card c-teal"><h4>Trace from the caller's side</h4><p class="small mb0">Time to first audio from the last word to the first sound, by stage, at the median and the 90th percentile.</p></div>
+    <div class="card c-cyan"><h4>Stream every stage</h4><p class="small mb0">Partials, clauses and streaming audio overlap the stages; fillers hide a tool but not its answer.</p></div>
+    <div class="card c-coral"><h4>Know where the text is</h4><p class="small mb0">A cascade can check before it speaks; a session speaks first. Choose by latency, control and inspectable text.</p></div>
+  </div>
+  <aside class="notes"><p>Ask one table for the number from Lab 1.1 they would show the head of customer service, and one for the scenario they found hardest to decide in Lab 1.2.</p></aside>
+</section>
+
+<section class="slide dark" id="next" data-label="Next" data-minutes="2" data-n="35" data-session="2">
+  <div class="kicker">Next</div>
+  <h2>Day 2: turns, channels and dialects</h2>
+  <ul class="bullets">
+    <li>Fifteen minutes tonight: read the capstone brief in <code>labs/capstone/README.md</code></li>
+    <li>Unfinished labs can be finished at home: the run log keeps your numbers</li>
+    <li>Tomorrow: the silence wait you noted in Lab 1.1, tested on scripted calls</li>
+  </ul>
+  <aside class="notes"><p>The capstone opens on the last day with the supervised check, on paper and without AI assistance: it asks participants to find a bottleneck in a latency trace. Say so now, so nobody is surprised.</p></aside>
+</section>
+</div>
+<script type="application/json" id="academy-data">{"v":1,"engine":"1.0.0","build":{"at":"2026-12-09T00:17:42Z","version":"2027.1.0","commit":"06665a2"},"course":{"id":"dev-llm-205","code":"DEV-LLM-205","title":"Voice and Conversational Applications","track":"ai-engineering","lang":"en","dir":"ltr","url":"https://sdaiaacademy.github.io/dev-llm-205/","repo":"SDAIAAcademy/dev-llm-205","home":"../index.html"},"deck":{"id":"day1","kind":"day","day":1,"label":"Day 1","title":"Fast enough to talk to","prev":null,"next":"day2.html","md":"day1.md","alt":{}},"sessions":[{"n":1,"label":"Session 1","title":"The cascade and its latency budget","slide":"s1","outcomes":["Name the stages of a cascaded voice agent and what each waits for","Read a per-stage trace and find where the time to first audio goes","Cut the latency by streaming every stage and speaking while a tool works"],"minutes":165,"lab":{"id":"1.1","title":"Trace latency in a cascaded agent","minutes":105,"href":"../labs/D1_1_cascade.ipynb"}},{"n":2,"label":"Session 2","title":"Speech-to-speech sessions and full duplex","slide":"s2","outcomes":["Drive a speech-to-speech session from its events, tool calls included","Compare it with the cascaded agent on latency, control and inspectable text","Choose and justify an architecture for a product scenario"],"minutes":165,"lab":{"id":"1.2","title":"Rebuild it on a speech-to-speech session","minutes":105,"href":"../labs/D1_2_session.ipynb"}}],"slides":[{"id":"title","n":1,"title":"Fast enough to talk to","kind":"title","session":0,"hash":"61cd8282","md":"#### [day1#title] Fast enough to talk to\n\n*SDAIA Academy · Voice and Conversational Applications*\n\nDay 1\n\nAI Engineering Track · 2 teaching days + capstone day · 2 sessions · 2 labs · DEV-LLM-205","notes":"Welcome the room and introduce yourself. One calibrating question: who has talked to a voice agent this month and noticed the pause before it answered? Two answers are enough. The rhythm: two sessions a day, each an hour of ideas and checkpoints, then a lab of an hour and three quarters. Everything runs on a laptop processor: no key, no model download, no microphone.","minutes":2,"lo":[]},{"id":"visit-line","n":2,"title":"You are the voice platform engineer of a home maintenance company's visit line","kind":"content","session":0,"hash":"7790a542","md":"#### [day1#visit-line] You are the voice platform engineer of a home maintenance company's visit line\n\n*The case study*\n\n- A fictional company: technicians for **air conditioning, plumbing, electrical work and appliances**\n- Residents call to book, move or cancel a visit: morning, afternoon or evening\n- Callers speak several Arabic dialects or English, and switch mid-sentence\n\n- **Who decides.** The head of customer service sets the latency target and hand-over rules; the data protection officer decides what is recorded.\n- **Who checks.** A second engineer reviews every setting change; the contact-centre supervisor takes handed-over calls.\n\n> **Synthetic.** Calls are word timings and frame energies written by the course; customers and bookings by code (`C-0412`, `R-58213`); no voice is recorded.","notes":"Callers speak Najdi, Hijazi, Egyptian or Levantine Arabic, Modern Standard Arabic or English. Keep this short: the case returns in every lab. Stress the split of roles: the participant measures and recommends; owners decide; a second engineer reviews. The same split is graded in the settings notes on Day 2 and in the capstone. Phone numbers in the data start with 05 and have nine digits on purpose: one digit short of a real mobile number.","minutes":4,"lo":[]},{"id":"setup-check","n":3,"title":"No key, no microphone, no download: run the first cell now","kind":"content","session":0,"hash":"e5e5d0ee","md":"#### [day1#setup-check] No key, no microphone, no download: run the first cell now\n\n*Lab environment*\n\n1. Open `D1_1_cascade.ipynb` from the course page in Colab, or locally with uv.\n2. Run the first two cells: they load the helper module and print the twelve test turns.\n3. The recogniser, model, synthesiser and session are **stand-ins on simulated time**. Your async code runs for real; the clock is simulated, so every run gives the same trace.\n\n```powershell\n# file: PowerShell 5.1 (local option)\ngit clone https://github.com/SDAIAAcademy/dev-llm-205.git\ncd dev-llm-205\\labs\nuv sync\nuv run --with jupyterlab jupyter lab\n```","notes":"Everyone runs the first cells now, before Session 1 reaches its lab. Common failures: a proxy that blocks github.com (use Colab); \"The filename or extension is too long\" on Windows (set UV_PROJECT_ENVIRONMENT to a short folder before uv sync, as the labs README says). Say plainly that the stand-ins' timings are assumed figures written for the course, not measurements of any product. At delivery the course also provides hosted real-time speech access and a telephony sandbox for the capstone; the labs do not need them.","minutes":3,"lo":[]},{"id":"agenda","n":4,"title":"Fast enough to talk to","kind":"content","session":0,"hash":"a4c99e87","md":"#### [day1#agenda] Fast enough to talk to\n\n*Today*\n\n- **Session 1 · The cascade and its latency budget**: Three voice architectures at a glance, the stages of a cascaded agent, spans and a per-stage trace, time to first audio, streaming at every stage, and tool calls during speech\n- **Session 2 · Speech-to-speech sessions and full duplex**: One session that hears and speaks, events instead of stages, server-side turn detection, tool calls inside a session, what text you get and when, full duplex with a separate back end, and choosing an architecture","notes":"","minutes":1,"lo":[]},{"id":"s1","n":5,"title":"The cascade and its latency budget","kind":"section","session":1,"hash":"a67b4505","md":"#### [day1#s1] The cascade and its latency budget\n\n*Session 1*\n\n- Name the stages of a cascaded voice agent and what each waits for\n- Read a per-stage trace and find where the time to first audio goes\n- Cut the latency by streaming every stage and speaking while a tool works","notes":"","minutes":1,"lo":["LO1","LO2"]},{"id":"three-architectures","n":6,"title":"Cascaded, speech-to-speech and full duplex differ in what you can see and when","kind":"content","session":1,"hash":"f45a4553","md":"#### [day1#three-architectures] Cascaded, speech-to-speech and full duplex differ in what you can see and when\n\n*Three ways to build a voice agent*\n\n- **Cascaded.** Recogniser, then a text model with tools, then a synthesiser. Text exists between every stage, so you can check, log and redact it. Every hand-over costs time.\n- **Speech-to-speech.** One session hears audio and answers in audio. Fewer hand-overs; the text of what it said arrives with the audio or after it.\n- **Full duplex, separate back end.** The conversation layer listens while it speaks and keeps the caller engaged; slow work runs in a separate back end and reports back.\n\n> **Today.** Session 1 builds and traces the cascade; Session 2 rebuilds it on a session and compares.","notes":"Do not rank them yet. Ask the room which one their last voice interaction used and how they could tell: usually by how it handled being interrupted. Latency, control and inspectable text are the three axes of the comparison all day.","minutes":4,"lo":["LO1"]},{"id":"gaps-matter","n":7,"title":"People avoid both overlap and silence between turns","kind":"content","session":1,"hash":"6ee107c4","md":"#### [day1#gaps-matter] People avoid both overlap and silence between turns\n\n*Why a voice agent must be fast*\n\n- A study of conversation in ten languages found the same pattern everywhere: speakers **avoid talking over each other and keep the silence between turns short**\n- The average gap differed between languages, but only within **250 ms** of the cross-language mean\n- An agent that answers after several seconds breaks a rhythm callers feel without measuring it\n\n**250 ms** the range of the average gap around the cross-language mean, ten languages","notes":"Only the abstract's claims are on the slide: avoidance of overlap, minimisation of silence, and average gaps within 250 ms of the mean across ten languages. Do not quote a single \"human gap\" figure from memory. The point for engineering: a target in hundreds of milliseconds is a conversational need, not a vanity metric.\n\nSources: Stivers et al., Universals and cultural variation in turn-taking in conversation, PNAS 2009.","minutes":3,"lo":["LO2"]},{"id":"cascade-stages","n":8,"title":"Six stages stand between the caller's last word and the agent's first sound","kind":"content","session":1,"hash":"203c0127","md":"#### [day1#cascade-stages] Six stages stand between the caller's last word and the agent's first sound\n\n*The cascaded pipeline*\n\n1. **1 · Detect** voice activity, then the end of the turn\n2. **2 · Recognise** audio to text\n3. **3 · Model** reply, tool calls\n4. **4 · Tools** the scheduling system\n5. **5 · Synthesise** text to audio\n6. **6 · Transport** the channel, both ways\n\n> **What goes wrong.** Each stage waits for the whole output of the one before it, and the waits add up.","notes":"Walk the flow with the spare-parts order line: a caller asks for a filter for a split unit. Ask the room what each stage needs before it can start. The detector needs silence; a file-based recogniser needs the whole turn; the synthesiser needs text. Transport is counted twice: the caller's audio comes in, the agent's goes out.","minutes":4,"lo":["LO2"]},{"id":"what-each-waits-for","n":9,"title":"Each stage can wait for everything or pass on what it has","kind":"content","session":1,"hash":"0e088579","md":"#### [day1#what-each-waits-for] Each stage can wait for everything or pass on what it has\n\n*Batch or stream*\n\n| Stage | Waits for everything | Streams |\n| --- | --- | --- |\n| Recognise | the whole turn, then transcribes it; a file-based model reads the audio in windows | partial text while the caller speaks, the final text just after the end |\n| Model | the whole reply before anything moves on | tokens as they are written |\n| Synthesise | the whole reply text, then all the audio | first audio from the first clause |\n| Play | all the audio | chunk by chunk, as it arrives |\n\n> **Stream at every stage.** A stage that streams lets the next one start before it finishes.","notes":"Whisper's own transcribe function reads the whole file and processes it with a 30-second sliding window: excellent for files, not built for a live turn. Streaming recognisers and frameworks add the partial results. Name tools as examples of a capability: an open-weight Whisper-family model or any commercial speech API.\n\nSources: Whisper repository.","minutes":4,"lo":["LO2"]},{"id":"frameworks","n":10,"title":"A voice agent framework wires the stages and the transport for you","kind":"content","session":1,"hash":"c379d500","md":"#### [day1#frameworks] A voice agent framework wires the stages and the transport for you\n\n*Frameworks*\n\n- **Pipecat:** an open-source Python framework for real-time voice and multimodal agents; stages pass frames along a pipeline; WebRTC and WebSocket transports\n- **LiveKit Agents:** a framework for realtime voice agents that run on servers, with a turn detector and a telephony stack\n- Both are async Python: what you write in the labs is the same shape of code\n\n- **What the labs do instead.** The labs wire the stages by hand with asyncio queues and tasks, so every wait is visible in the trace. The frameworks hide the same waits behind their pipelines.","notes":"Frameworks change fast (Fast refresh): check the repositories before you teach. Pipecat is BSD-2-Clause and lists Silero VAD among its audio processors; LiveKit Agents is Apache-2.0 and its turn-detection models have their own model licence. Names are examples of the capability slot, not endorsements.\n\nSources: Pipecat repository; LiveKit Agents repository.","minutes":4,"lo":["LO2"]},{"id":"one-trace","n":11,"title":"A trace marks each stage's milestones on one clock","kind":"content","session":1,"hash":"4090aa92","md":"#### [day1#one-trace] A trace marks each stage's milestones on one clock\n\n*A per-stage trace*\n\n- 0 ms: caller's last word ends\n- 841 ms: end of turn detected\n- 2,295 ms: final transcript\n- 2,645 ms: tool call: check stock\n- 3,545 ms: tool result\n- 4,345 ms: whole reply sent to the synthesiser\n- 5,363 ms: synthesiser's first chunk\n- 5,413 ms: first audio at the caller\n\n- One turn of the spare-parts line, first version, browser channel\n- Every stage marks **when it starts** and **when its first output appears**\n- Times are measured from the end of the caller's speech, at the caller","notes":"From labs/_tools/slide_examples.py, section 1 (turn P-01, stand-ins on simulated time, assumed timings). Ask the room to find the largest gap: the recogniser, 1,454 ms, then the model with its tool. In Lab 1.1 participants write the code that turns such events into a per-stage table.","minutes":4,"lo":["LO2"]},{"id":"time-to-first-audio","n":12,"title":"Time to first audio runs from the caller's last word to the first sound they hear","kind":"content","session":1,"hash":"54baa2bd","md":"#### [day1#time-to-first-audio] Time to first audio runs from the caller's last word to the first sound they hear\n\n*The measure*\n\n- **From.** The end of the caller's last word, at the caller, not when your server noticed it.\n- **To.** The first audio of the agent, at the caller, after the outbound channel.\n- **Reported as.** The median and the 90th percentile over many turns: the slow turns are the ones callers remember.\n\n> **A filler counts as first audio.** Report the time to the first useful audio too, or a filler hides a slow tool.","notes":"The visit line's target, set by the head of customer service: 1,500 ms at the median and 2,000 ms at the 90th percentile. The lab uses the nearest-rank percentile. Stress \"at the caller\": a server-side measure misses both directions of transport.","minutes":3,"lo":["LO2"]},{"id":"check-percentile","n":13,"title":"Which report shows the problem?","kind":"quiz","session":1,"hash":"6f47e8da","md":"#### [day1#check-percentile] Which report shows the problem?\n\n*Checkpoint*\n\n**Question:** Over ten turns of the spare-parts line, eight answer in about 1.2 seconds and two tool turns take about 4 seconds. Which figure shows the head of customer service what callers will complain about?\n\n- A. The median time to first audio\n- B. The 90th percentile time to first audio\n- C. The mean time to first audio\n- D. The recogniser's mean time per turn","notes":"Answer: the 90th percentile. With ten values, the nearest-rank 90th percentile is the ninth smallest, one of the 4-second turns. If many pick the mean, compute it on the board: 1.2 times 8 plus 4 times 2, over 10, is 1.76 seconds, a turn nobody had.","minutes":4,"lo":["LO2"]},{"id":"stage-budget","n":14,"title":"Streaming cut the mean time to first audio from 4.4 to 1.6 seconds","kind":"content","session":1,"hash":"634807e4","md":"#### [day1#stage-budget] Streaming cut the mean time to first audio from 4.4 to 1.6 seconds\n\n*Streaming every stage*\n\n**First version**, mean ms per stage\n\n| Item | Value |\n| --- | --- |\n| Endpoint | 850 |\n| Recognise | 1,143 |\n| Model and tools | 1,516 |\n| Synthesise | 809 |\n\n**Streaming, clauses and fillers**\n\n| Item | Value |\n| --- | --- |\n| Endpoint | 850 |\n| Recognise | 140 |\n| Model and tools | 425 |\n| Synthesise | 160 |\n\nThe spare-parts line, six turns, browser channel (50 ms outbound not drawn). Stand-ins with assumed timings.","notes":"From labs/_tools/slide_examples.py, section 1: mean time to first audio 4,368 ms for the first version, 1,625 ms with streaming recognition and synthesis, clause cutting and fillers; medians 4,127 and 1,556 ms. Notice what did not move: the endpoint wait. Ask: which stage is now the largest? The silence the detector waits for.","minutes":4,"lo":["LO2"]},{"id":"clauses","n":15,"title":"Send the synthesiser the first clause, not the whole reply","kind":"content","session":1,"hash":"ac17e542","md":"#### [day1#clauses] Send the synthesiser the first clause, not the whole reply\n\n*Overlap the model and the synthesiser*\n\n```python\n# file: the idea\nasync def pieces(words):\n    buf = []\n    async for w in words:          # the model's stream\n        buf.append(w)\n        if ends_a_clause(w, buf):\n            yield \" \".join(buf)    # to the synthesiser now\n            buf = []\n    if buf:\n        yield \" \".join(buf)\n```\n\n- A clause ends at punctuation once it has a few words, or at a length cap\n- Too short a piece sounds choppy: the synthesiser needs context for its intonation\n- Arabic punctuation counts too: the comma ، and the question mark ؟","notes":"Show the shape, not the lab's function: participants write their own clauses generator in Lab 1.1 with the rule stated there. Ask why one word is not enough: \"Yes.\" alone gives the synthesiser no sentence to shape, and splitting every word adds a first-audio delay per piece.","minutes":4,"lo":["LO2"]},{"id":"tools-during-speech","n":16,"title":"Speak while the tool works, and report when the answer arrives","kind":"content","session":1,"hash":"a4e25bbb","md":"#### [day1#tools-during-speech] Speak while the tool works, and report when the answer arrives\n\n*Tool calls during speech*\n\n- model: asks for `check_stock`\n- agent says: \"One moment, checking that.\"\n- tool: 900 ms in the stock system\n- agent says: \"We have that filter in stock...\"\n\n- The filler starts when the model asks for the tool: `asyncio.create_task`, not `await`\n- It brings the first audio forward; it does **not** bring the answer forward\n- Keep fillers short and honest: they say the line is working, not what it found\n\n> **Confirm before side effects.** A tool that books or cancels waits for the caller's yes (DEV-LLM-201); a filler never replaces that.","notes":"The spare-parts example: the stock check takes 900 ms in the assumed profile. Ask what the caller would hear without the filler: about a second of silence after the end of their turn, on top of everything else. Tie back to the useful-audio measure of the previous slides.","minutes":4,"lo":["LO2"]},{"id":"endpoint-left","n":17,"title":"Once everything streams, the silence wait is the largest stage","kind":"content","session":1,"hash":"e0805827","md":"#### [day1#endpoint-left] Once everything streams, the silence wait is the largest stage\n\n*What is left*\n\n**1,556 → 1,256 ms** median time to first audio of the spare-parts line, waiting 800 then 500 ms of silence\n\n- The detector waits for silence before it ends the turn: every millisecond of that wait reaches the caller\n- A shorter wait cuts in on callers who pause, for example in the middle of a phone number\n- Tomorrow's first lab measures that trade on scripted calls","notes":"From labs/_tools/slide_examples.py, section 1. Do not settle the threshold today: Lab 1.1 ends by noting the shortest wait that meets the target, and Lab 2.1 tests what that wait does to real turn ends.","minutes":3,"lo":["LO2"]},{"id":"check-which-stage","n":18,"title":"Which change comes first?","kind":"quiz","session":1,"hash":"f61a90ca","md":"#### [day1#check-which-stage] Which change comes first?\n\n*Checkpoint*\n\n**Question:** An agent's trace shows, per turn: endpoint 600 ms, recognition 150 ms, model until the whole reply is written 1,400 ms, synthesis of the whole reply 700 ms. Which single change cuts the time to first audio most?\n\n- A. A faster recogniser\n- B. A 300 ms silence wait\n- C. A streaming synthesiser that still gets the whole reply\n- D. Clauses from the model's stream to the synthesiser","notes":"Answer: clauses. The two waits of 1,400 and 700 ms become roughly the first clause plus the synthesiser's first audio. If many pick the silence wait, ask what it costs in cut-ins and how much of the 2,850 ms it would remove.","minutes":4,"lo":["LO2"]},{"id":"lab-1-1","n":19,"title":"Trace latency in a cascaded agent","kind":"lab","session":1,"hash":"6ddb5abb","md":"#### [day1#lab-1-1] Trace latency in a cascaded agent\n\nLab 1.1 · 105 min\n\nTrace twelve caller turns through a cascaded agent on simulated time, then stream, cut clauses and speak during tools until the trace meets the target.\n\n[D1_1_cascade.ipynb](https://sdaiaacademy.github.io/dev-llm-205/labs/D1_1_cascade.ipynb)\n\n- [ ] Run the first agent and read one trace (10 min)\n- [ ] Per-stage time from the events (15 min)\n- [ ] Time to first audio, median and 90th percentile (10 min)\n- [ ] Stream the recogniser and the synthesiser (20 min)\n- [ ] Cut the model's stream at clause boundaries (20 min)\n- [ ] Speak while the tool works (15 min)\n- [ ] The trace against the target (15 min)\n- [ ] ✱ Stretch: Start the slot lookup from the partial transcript, and count the wasted lookups","notes":"Walk the room after 15 minutes. Step 2 trips people who take the last synthesiser request instead of the first. At step 4 some await the recogniser after the detector instead of starting it as a task first: the partials then arrive late and the check on the median still passes, but the trace shows no partials during speech. At step 6 ask each table for both numbers, first audio and first useful audio. The three lines at the end are graded: look for evidence from the table. Fallback: every step has a safety net, so a stuck participant can still reach step 7. AI-tutor in this lab, as in every lab: an assistant may explain code and errors; the numbers and the written part are the participant's own.","minutes":105,"lo":[]},{"id":"s2","n":20,"title":"Speech-to-speech sessions and full duplex","kind":"section","session":2,"hash":"477c87f2","md":"#### [day1#s2] Speech-to-speech sessions and full duplex\n\n*Session 2*\n\n- Drive a speech-to-speech session from its events, tool calls included\n- Compare it with the cascaded agent on latency, control and inspectable text\n- Choose and justify an architecture for a product scenario","notes":"","minutes":1,"lo":["LO1"]},{"id":"debrief-cascade","n":21,"title":"The visit line met its median target only once the silence wait came down","kind":"content","session":2,"hash":"94bfe396","md":"#### [day1#debrief-cascade] The visit line met its median target only once the silence wait came down\n\n*Lab 1.1 debrief*\n\n| Version (twelve turns) | Median, ms | 90th pct., ms |\n| --- | --- | --- |\n| First agent | 4,379 | 5,067 |\n| Streaming recognition and synthesis | 2,314 | 2,952 |\n| Plus clauses and fillers, 800 ms silence | 1,670 | 1,833 |\n| Same, 600 ms silence | 1,470 | 1,633 |\n\n> **The tool turns.** With fillers and 800 ms of silence, the caller heard something within 1.7 seconds, but on the six tool turns the useful answer came 3.6 to 4.4 seconds after the turn ended.","notes":"Numbers from the solution run of Lab 1.1 (stand-ins, assumed timings): compare with what tables got. The tool-turn range is the solution's useful_audio_ms on turns T-01, T-04, T-05, T-06, T-08 and T-10 at 800 ms: 3,574 to 4,360 ms. The first agent's largest stage was recognition of the whole turn; after streaming the two ends, the model and tools stage was largest, and stayed so after clauses on the tool turns; only the fillers left the silence wait as the largest stage. Ask two tables to read their three lines. The 600 ms setting is a note, not a decision: Lab 2.1 tests it.","minutes":10,"lo":["LO2"]},{"id":"one-session","n":22,"title":"A speech-to-speech session hears audio and answers in audio","kind":"content","session":2,"hash":"6634167a","md":"#### [day1#one-session] A speech-to-speech session hears audio and answers in audio\n\n*Speech-to-speech*\n\n- You open one session and stream the caller's audio into it\n- It decides when the turn has ended, on the server\n- It streams back the agent's voice, and asks you to run tools\n- No recogniser output, model text and synthesiser input to pass between stages\n\n- **In the tool slots.** Any hosted real-time speech model; the course provides access at delivery. The labs use a stand-in session with the same shape.","notes":"Keep vendor names off: the slot says \"any hosted real-time speech model\". Ask the room what they lose by giving up the stages: the place to check text before it is spoken. That loss is the subject of the next slides.","minutes":4,"lo":["LO1"]},{"id":"events-not-stages","n":23,"title":"You program a session by handling its events","kind":"content","session":2,"hash":"ec5e1ef9","md":"#### [day1#events-not-stages] You program a session by handling its events\n\n*Events, not stages*\n\n| Event | What you do |\n| --- | --- |\n| speech started, speech stopped | Mark the trace; stop your own playback if the caller starts again |\n| audio | Play it to the caller |\n| agent transcript | Log it, check it: it trails the audio |\n| tool call | Run the tool as a task, send the result back |\n| caller transcript | Log it: it may arrive after the agent has started to answer |\n| response done | Close the turn in the trace |","notes":"These are the course's generic names. Real sessions name them differently; read the provider's event reference before you teach and map them onto this table. The important part is the order: audio first, transcripts after.","minutes":4,"lo":["LO1"]},{"id":"server-turn-detection","n":24,"title":"The session ends the turn on the server, with its own setting","kind":"content","session":2,"hash":"68bb5310","md":"#### [day1#server-turn-detection] The session ends the turn on the server, with its own setting\n\n*Who ends the turn*\n\n- The silence the session waits for is a setting like the cascade's, but on someone else's server\n- Part of the session's speed is a shorter default wait, not a faster model\n- You can usually configure it, or turn it off and send your own end-of-turn signal\n\n> **Compare like with like.** Before calling one architecture faster, put both on the same silence wait.","notes":"The stand-in session in the labs waits 500 ms; the cascade in Lab 1.1 started at 800. Ask the room to keep that in mind when they compare medians in Lab 1.2.","minutes":4,"lo":["LO1"]},{"id":"tools-in-session","n":25,"title":"A tool call pauses the answer until you send the result","kind":"content","session":2,"hash":"084ad7c5","md":"#### [day1#tools-in-session] A tool call pauses the answer until you send the result\n\n*Tools inside a session*\n\n```python\n# file: the shape\nasync for ev in session.events():\n    if ev[\"type\"] == \"tool_call\":\n        # a task: audio keeps flowing meanwhile\n        asyncio.create_task(answer(ev))\n    elif ev[\"type\"] == \"audio\":\n        await speaker.play(ev)\n```\n\n- Await the tool inline and every event behind it, audio included, is handled late\n- The session may speak a filler of its own before it asks\n- Confirmation before a booking is still your rule: the session asks, you decide whether to run the tool","notes":"The common bug is the inline await: the trace then shows transcripts arriving in a burst after the tool returns. Lab 1.2 starts handle_tool as a task for this reason and asks participants to explain why in a checkpoint.","minutes":4,"lo":["LO1"]},{"id":"text-trails-audio","n":26,"title":"In a session, the text of what was said arrives after the audio","kind":"content","session":2,"hash":"233d10fb","md":"#### [day1#text-trails-audio] In a session, the text of what was said arrives after the audio\n\n*Inspectable text*\n\n- 0 ms: the caller stops speaking\n- 549 ms: speech stopped\n- 849 ms: first audio chunk sent by the session\n- 899 ms: first audio at the caller\n- 1,099 ms: its transcript\n- 1,249 ms: what the caller said, as text\n- 1,939 ms: response done\n\nThe spare-parts line, turn P-04 on the stand-in session: a price question in Arabic.","notes":"From labs/_tools/slide_examples.py, section 2. The caller's own words arrive as text after the agent began to answer: you cannot check the request against a rule before the reply starts. Ask what that means for a request that should have been handed to a person.","minutes":4,"lo":["LO1"]},{"id":"audio-runs-ahead","n":27,"title":"A session makes audio faster than the caller hears it","kind":"content","session":2,"hash":"e51dbba3","md":"#### [day1#audio-runs-ahead] A session makes audio faster than the caller hears it\n\n*A margin you do not control*\n\n**3,960 ms** median audio still waiting to be heard when the response was done, spare-parts line\n\n- A check on a late transcript can still stop audio that has not been played\n- Whether it is in time depends on **where** in the reply the wrong detail sits\n- Early words are heard almost at once: no check catches them","notes":"From labs/_tools/slide_examples.py, section 2. Lab 1.2 measures this per turn: for each wrong detail the session speaks, was it heard before the check could fire? Do not promise that a flush always works.","minutes":3,"lo":["LO1"]},{"id":"same-turns-two-ways","n":28,"title":"The session answered sooner; part of that is its shorter silence wait","kind":"content","session":2,"hash":"4ae9f05f","md":"#### [day1#same-turns-two-ways] The session answered sooner; part of that is its shorter silence wait\n\n*Measured on the same turns*\n\n| The spare-parts line, six turns | Median, ms | 90th pct., ms |\n| --- | --- | --- |\n| Cascade, streaming, 800 ms silence | 1,556 | 1,838 |\n| Cascade, streaming, 500 ms silence | 1,256 | 1,538 |\n| Session, 500 ms silence on the server | 899 | 908 |\n\n> **Assumed timings.** The stand-ins' figures are the course's, written for teaching; measure your own providers before choosing.","notes":"From labs/_tools/slide_examples.py, sections 1 and 2. On the same silence wait the session is still about 350 ms faster here, because no text is handed between three services. In the labs, on the visit line, the numbers differ; participants compute their own.","minutes":4,"lo":["LO1"]},{"id":"check-session","n":29,"title":"What can you still do?","kind":"quiz","session":2,"hash":"07678899","md":"#### [day1#check-session] What can you still do?\n\n*Checkpoint*\n\n**Question:** A spare-parts order is read back by a session. Its transcript shows a wrong part code in the last sentence of the reply, while that sentence is still queued to play. What is the right move?\n\n- A. Stop the queued audio and say the correct code\n- B. Log the mismatch and let the reply finish\n- C. Rely on the buffer to catch every mismatch\n- D. Change the order in the system and say nothing","notes":"Answer: stop the queued audio and correct. Then ask the contrast question: what if the wrong code had been in the first chunk? It would have been heard before the transcript arrived; the cascade would have checked the text before speaking.","minutes":4,"lo":["LO1"]},{"id":"control-and-text","n":30,"title":"Each architecture buys speed or control with something else","kind":"content","session":2,"hash":"f7d95579","md":"#### [day1#control-and-text] Each architecture buys speed or control with something else\n\n*Latency, control and inspectable text*\n\n|  | Cascaded | Speech-to-speech | Full duplex, separate back end |\n| --- | --- | --- | --- |\n| Latency | a sum of stages; streaming overlaps them | fewest hand-overs | talks at once; slow work in the back end |\n| Control | check and redact text before it is spoken | instructions, then checks after the fact | the back end decides; the front end talks |\n| Inspectable text | at every stage, before speech | trails the audio | the back end's requests and results |\n| Interruptions | you build them | the session detects speech | designed in: it listens while it speaks |","notes":"This table is the frame for the written choices in Lab 1.2. Ask the room for one product where control beats speed (bookings, payments, anything with a record) and one where speed and natural feel win (an information line with one approved source).","minutes":4,"lo":["LO1"]},{"id":"full-duplex","n":31,"title":"A full-duplex front end keeps talking while a back end does the slow work","kind":"content","session":2,"hash":"d49cb123","md":"#### [day1#full-duplex] A full-duplex front end keeps talking while a back end does the slow work\n\n*Full duplex with a separate back end*\n\n1. **Front end** listens and speaks at once, backchannels, takes interruptions\n2. **Request** \"look up this home's repair history\"\n3. **Back end** a text model with tools, several seconds\n4. **Result** spoken when it is ready\n\n> **What goes wrong.** The front end promises what the back end has not confirmed. Keep facts and actions in the back end, and the talk in the front.","notes":"In code this is a background task: the conversation keeps its own loop, and the back-end task speaks its result when it finishes. The stretch item of Lab 1.2 builds exactly that. Full duplex fits long lookups and hands-free use, where silence would feel broken.","minutes":4,"lo":["LO1"]},{"id":"check-choose","n":32,"title":"Which architecture fits?","kind":"quiz","session":2,"hash":"e3e00057","md":"#### [day1#check-choose] Which architecture fits?\n\n*Checkpoint*\n\n**Question:** The spare-parts line adds a returns service: the caller gives an order code and a reason, and a refund is issued to the original payment. Every refund must be traceable to what the caller agreed. Which architecture do you choose?\n\n- A. Speech-to-speech, for the fastest answers\n- B. Full duplex with a separate back end\n- C. Cascaded, checking the text before it is spoken\n- D. Any of them, with good instructions","notes":"Answer: cascaded. A strong answer adds that a session could serve the small talk around it, with the refund step run through checked text; mixed designs are allowed in the lab's written choices if justified.","minutes":4,"lo":["LO1"]},{"id":"lab-1-2","n":33,"title":"Rebuild it on a speech-to-speech session","kind":"lab","session":2,"hash":"5e6d4ee9","md":"#### [day1#lab-1-2] Rebuild it on a speech-to-speech session\n\nLab 1.2 · 105 min\n\nRebuild the visit line on a stand-in speech-to-speech session, measure the same turns, check what it said, and choose an architecture for three scenarios.\n\n[D1_2_session.ipynb](https://sdaiaacademy.github.io/dev-llm-205/labs/D1_2_session.ipynb)\n\n- [ ] Open a session and read its events (8 min)\n- [ ] Time to first audio from the events (15 min)\n- [ ] Answer the tool call inside the session (15 min)\n- [ ] Twelve turns, two architectures (12 min)\n- [ ] What was said, checked after it was said (20 min)\n- [ ] How much was spoken before any check (10 min)\n- [ ] Three scenarios, three choices (25 min)\n- [ ] ✱ Stretch: Keep the session talking while a separate back end works on a long change","notes":"At step 3, check that handle_tool sends the result back: a session that never gets it stops the turn, and the notebook says so. At step 4, ask whether the comparison is fair: the two architectures use different silence waits. At step 5, the checks must find three problems on the twelve turns; at step 6 ask which of them the caller heard before the check could fire, and why. The three written choices are graded: look for latency, control and inspectable text in each, with a number where one applies. Fallback: if Lab 1.1 was not finished, the comparison loads the supplied streaming trace. AI-tutor in this lab, as in every lab: an assistant may explain code and errors; the numbers and the written part are the participant's own.","minutes":105,"lo":[]},{"id":"wrap-up","n":34,"title":"Three things to keep","kind":"content","session":2,"hash":"ca1540c5","md":"#### [day1#wrap-up] Three things to keep\n\n*Day 1 · wrap-up*\n\n- **Trace from the caller's side.** Time to first audio from the last word to the first sound, by stage, at the median and the 90th percentile.\n- **Stream every stage.** Partials, clauses and streaming audio overlap the stages; fillers hide a tool but not its answer.\n- **Know where the text is.** A cascade can check before it speaks; a session speaks first. Choose by latency, control and inspectable text.","notes":"Ask one table for the number from Lab 1.1 they would show the head of customer service, and one for the scenario they found hardest to decide in Lab 1.2.","minutes":4,"lo":[]},{"id":"next","n":35,"title":"Day 2: turns, channels and dialects","kind":"content","session":2,"hash":"ed22cd8f","md":"#### [day1#next] Day 2: turns, channels and dialects\n\n*Next*\n\n- Fifteen minutes tonight: read the capstone brief in `labs/capstone/README.md`\n- Unfinished labs can be finished at home: the run log keeps your numbers\n- Tomorrow: the silence wait you noted in Lab 1.1, tested on scripted calls","notes":"The capstone opens on the last day with the supervised check, on paper and without AI assistance: it asks participants to find a bottleneck in a latency trace. Say so now, so nobody is surprised.","minutes":2,"lo":[]}],"activities":[{"id":"check-percentile-q1","slide":"check-percentile","type":"single","prompt":"Over ten turns of the spare-parts line, eight answer in about 1.2 seconds and two tool turns take about 4 seconds. Which figure shows the head of customer service what callers will complain about?","options":[{"key":"A","text":"The median time to first audio"},{"key":"B","text":"The 90th percentile time to first audio"},{"key":"C","text":"The mean time to first audio"},{"key":"D","text":"The recogniser's mean time per turn"}],"correct":[1],"explanation":"The slow tool turns sit in the top fifth of the distribution, so the 90th percentile lands on them; the median sits among the fast turns.","misconceptions":["Lets the fast majority speak for every turn: the median does not move when the slowest fifth gets slower","","Blends the two groups into a figure no caller experiences: 1.2 and 4 average to about 1.8","Measures one stage, not what the caller hears: a fast recogniser does not shorten a slow tool turn"],"lo":["LO2"]},{"id":"check-which-stage-q1","slide":"check-which-stage","type":"single","prompt":"An agent's trace shows, per turn: endpoint 600 ms, recognition 150 ms, model until the whole reply is written 1,400 ms, synthesis of the whole reply 700 ms. Which single change cuts the time to first audio most?","options":[{"key":"A","text":"A faster recogniser"},{"key":"B","text":"A 300 ms silence wait"},{"key":"C","text":"A streaming synthesiser that still gets the whole reply"},{"key":"D","text":"Clauses from the model's stream to the synthesiser"}],"correct":[3],"explanation":"Most of the time is the model writing the whole reply and the synthesiser waiting for it. Clauses let both start after the first few words, so the two stages overlap.","misconceptions":["Picks the stage that is already fast: the recogniser streams, so a faster one saves a few tens of milliseconds","Cuts the turn-taking margin before the larger wait: callers who pause get cut off, and most of the delay stays","Moves the wait without removing it: the synthesiser would still wait for the model's whole reply",""],"lo":["LO2"]},{"id":"check-session-q1","slide":"check-session","type":"single","prompt":"A spare-parts order is read back by a session. Its transcript shows a wrong part code in the last sentence of the reply, while that sentence is still queued to play. What is the right move?","options":[{"key":"A","text":"Stop the queued audio and say the correct code"},{"key":"B","text":"Log the mismatch and let the reply finish"},{"key":"C","text":"Rely on the buffer to catch every mismatch"},{"key":"D","text":"Change the order in the system and say nothing"}],"correct":[0],"explanation":"The wrong sentence has not been heard yet, so cutting the queued audio and correcting it prevents the error. That only works because of where the error sits.","misconceptions":["","Trusts the transcript to be late harmlessly: the caller is about to hear the wrong code","Treats a timing margin as a guarantee: an error in the first words is heard before any check","Assumes a silent fix: the caller may already have written the code down from an earlier mention"],"lo":["LO1"]},{"id":"check-choose-q1","slide":"check-choose","type":"single","prompt":"The spare-parts line adds a returns service: the caller gives an order code and a reason, and a refund is issued to the original payment. Every refund must be traceable to what the caller agreed. Which architecture do you choose?","options":[{"key":"A","text":"Speech-to-speech, for the fastest answers"},{"key":"B","text":"Full duplex with a separate back end"},{"key":"C","text":"Cascaded, checking the text before it is spoken"},{"key":"D","text":"Any of them, with good instructions"}],"correct":[2],"explanation":"A refund is a side effect with money attached: the order code and the amount must be checked as text before they are read back, and the record must show what the caller confirmed.","misconceptions":["Chooses on speed alone: the refund needs the agreed details as text before anything is said or done","Optimises for talk while slow work runs: a returns call has short lookups and needs control more than overlap","","Treats the architecture as a detail: where text exists decides what can be checked and recorded"],"lo":["LO1"]}],"ai":{"context":{"course":"../context/course.md","courseJs":"../context/course.js","day":"day1.md","llms":"../llms.txt"},"tasks":[],"tools":[]},"bridge":{"allowedOrigins":[]},"features":{},"strings":{}}</script>
+<script src="../_engine/academy.js"></script>
+</body>
+</html>

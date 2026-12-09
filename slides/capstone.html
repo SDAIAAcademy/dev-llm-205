@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-ax="deck" data-track="ai-engineering">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Capstone · Capstone: the visit line on a live channel · Voice and Conversational Applications</title>
+<meta name="generator" content="SDAIA Academy engine 1.0.0">
+<link rel="icon" href="../_engine/icon.svg">
+<link rel="alternate" type="text/markdown" href="capstone.md">
+<link rel="describedby" href="../llms.txt">
+<link rel="stylesheet" href="../_engine/academy.css">
+</head>
+<body>
+<div class="deck" data-course="Voice and Conversational Applications" data-track="ai-engineering" data-day="Capstone">
+<section class="slide title" id="title" data-auto="title" data-minutes="1" data-label="Welcome" data-n="1">
+  <div class="kicker">SDAIA Academy · Voice and Conversational Applications</div>
+  <h1>Capstone: the visit line on a live channel</h1>
+  <p class="lead mt">Capstone</p>
+  <div class="meta"><span class="track">AI Engineering Track</span><span>2 teaching days + capstone day</span><span>7 min talk and demo · 3 min Q&amp;A</span><span>DEV-LLM-205</span></div>
+  <aside class="notes"><p>Today is theirs: keep your own talking to the opening and the closing. Before anyone arrives: print the supervised-check papers from the trainer pack, set up the two defence rooms, and put the assessor's calls and scoring script on the assessor's machine only.</p></aside>
+</section>
+
+<section class="slide dark" id="supervised-check" data-label="Supervised check" data-minutes="60" data-n="2">
+  <div class="kicker">Assessment</div>
+  <h1>The supervised check · 60 minutes</h1>
+  <div class="timer" data-minutes="60"></div>
+  <ul class="bullets">
+    <li>No AI assistance, no phones, no notebooks open: paper and a pen</li>
+    <li>Read a latency trace, find the bottleneck, and say what to change first</li>
+    <li>Worth 15% of the course, and it must be passed on its own</li>
+  </ul>
+  <aside class="notes"><p>Hand out the paper from the trainer pack and press T. The pass mark of the check, 60%, is the course's own rule, stated in the README; the paper and its key never go into the repository. Collect every paper before the capstone opens. A basic calculator without memory is allowed.</p></aside>
+</section>
+
+<section class="slide" id="agenda" data-label="Agenda" data-minutes="1" data-n="3">
+  <div class="kicker">Capstone</div>
+  <h2>How the defences run</h2>
+  <div class="agenda">
+    <div class="item now"><div><b>Expectations and a short sprint</b><small>the rubric, the format, a last measured run</small></div></div>
+    <div class="item"><div><b>Defences</b><small>ten minutes each, in two rooms, with a live call</small></div></div>
+    <div class="item"><div><b>Review and closing</b><small>what the defences showed, and what comes next</small></div></div>
+  </div>
+</section>
+
+<section class="slide" id="rubric" data-label="The rubric" data-minutes="2" data-n="4">
+  <div class="kicker">How the capstone is scored</div>
+  <h2>The rubric</h2>
+  <div class="bars">
+    <div class="row"><span>Measured latency</span><div class="bar c-teal" style="--w:100%"></div><span class="val">20%</span></div>
+    <div class="row"><span>Confirmation and correction</span><div class="bar c-cyan" style="--w:100%"></div><span class="val">20%</span></div>
+    <div class="row"><span>Turn-taking</span><div class="bar c-coral" style="--w:75%"></div><span class="val">15%</span></div>
+    <div class="row"><span>Responsible voice behaviour</span><div class="bar c-purple" style="--w:100%"></div><span class="val">20%</span></div>
+    <div class="row"><span>Dialect fallback</span><div class="bar c-amber" style="--w:50%"></div><span class="val">10%</span></div>
+    <div class="row"><span>The live call</span><div class="bar c-teal" style="--w:75%"></div><span class="val">15%</span></div>
+  </div>
+  <div class="callout tip mt"><b>Numbers from your own trace.</b> The assessor has also run your line on ten calls you have not seen.</div>
+  <aside class="notes"><p>The weights are the course's own choice; the build project is 40% of the course. Full marks, criterion by criterion: a per-stage table from the trace with the bottleneck named and the evidence for it; read-back of all four details, a correction taken and the reference given on the assessor's calls; settings with the lab log behind them and no cut-ins or missed barge-ins on the assessor's calls; disclosure first, no recording before a yes or after a refusal, hand-over with the context on danger, request and two failures; a fallback for the day and the phone number that follows from the Lab 2.2 slices; a live call explained from its own record. Each criterion scores one thing: a slow line is marked under latency only, not again under turn-taking.</p></aside>
+</section>
+
+<section class="slide" id="format" data-label="Format" data-minutes="1" data-n="5">
+  <div class="kicker">Format</div>
+  <h2>Ten minutes each: seven to show, three for questions</h2>
+  <div class="cols cols-3">
+    <div class="card c-teal"><h4>1 · The line</h4><p class="small mb0">The rules it keeps, the settings and the fallback you chose, and why.</p></div>
+    <div class="card c-cyan"><h4>2 · The numbers</h4><p class="small mb0">Time to first audio by stage, against the target, and the bottleneck.</p></div>
+    <div class="card c-coral"><h4>3 · The live call</h4><p class="small mb0">The assessor calls, interrupts and changes a detail; you explain the record.</p></div>
+  </div>
+  <div class="callout note mt"><b>Authenticity.</b> Your latency traces and the live call are the evidence that the work is yours.</div>
+  <aside class="notes"><p>The seven minutes include the live call. The assessor plays the caller with the harness's live mode (or on the sandbox at delivery), interrupts the read-back with a "!" line and changes the day or the window, then asks the participant to open the call's record and trace and explain what the line did. Before the defences, run the pack's scoring script on each repository with the assessor's calls; read the participant the result at the start of the questions.</p></aside>
+</section>
+
+<section class="slide order" id="running-order" data-label="Running order" data-minutes="1" data-n="6">
+  <div class="kicker">Running order</div>
+  <h2>Who defends when, in this room</h2>
+  <table class="t small">
+    <tr><th>#</th><th>Participant</th><th>Channel</th></tr>
+    <tr><td>1</td><td><input placeholder="participant"></td><td><input placeholder="channel"></td></tr>
+    <tr><td>2</td><td><input placeholder="participant"></td><td><input placeholder="channel"></td></tr>
+    <tr><td>3</td><td><input placeholder="participant"></td><td><input placeholder="channel"></td></tr>
+    <tr><td>4</td><td><input placeholder="participant"></td><td><input placeholder="channel"></td></tr>
+    <tr><td>5</td><td><input placeholder="participant"></td><td><input placeholder="channel"></td></tr>
+    <tr><td>6</td><td><input placeholder="participant"></td><td><input placeholder="channel"></td></tr>
+    <tr><td>7</td><td><input placeholder="participant"></td><td><input placeholder="channel"></td></tr>
+    <tr><td>8</td><td><input placeholder="participant"></td><td><input placeholder="channel"></td></tr>
+  </table>
+  <aside class="notes"><p>A cohort of 16 runs in two rooms of eight, each with an assessor. The fields can be edited live and are not saved: keep the list in your notes too. Note the channel each participant built on, browser or phone, so the live call uses it.</p></aside>
+</section>
+
+<section class="slide dark" id="final-prep" data-label="Sprint" data-minutes="22" data-n="7">
+  <div class="kicker">Before the first defence</div>
+  <h1>Last measured run · 22 minutes</h1>
+  <div class="timer" data-minutes="22"></div>
+  <p class="lead">Run the harness and the scorer on the practice calls, copy the output into demo/, and push the repository.</p>
+  <aside class="notes"><p>Press T to start the timer. Check that every repository link works before the first defence. Breaks are not slides: press B when the room needs one.</p></aside>
+</section>
+
+<section class="slide dark presenting" id="now-presenting" data-label="Now presenting" data-minutes="88" data-n="8">
+  <div class="kicker center">Now defending</div>
+  <div class="center"><input placeholder="Participant"></div>
+  <div class="timers mt">
+    <div><h3>The line, the numbers and the live call</h3><div class="timer" data-minutes="7"></div></div>
+    <div><h3>Questions</h3><div class="timer" data-minutes="3"></div></div>
+  </div>
+  <aside class="notes"><p>Eight defences of ten minutes per room, with about a minute to change over between them. Type the participant and press T. During the questions ask at least one about the assessor's calls: which call did the line get wrong, and which part of the line decided that? Score against the rubric as you go; the rubric guide in the trainer pack has the anchors.</p></aside>
+</section>
+
+<section class="slide" id="review" data-label="Trainer review" data-minutes="2" data-n="9">
+  <div class="kicker">Trainer review</div>
+  <h2>What the defences showed</h2>
+  <div class="cols cols-3">
+    <div class="card c-teal"><h4>Strongest patterns</h4><p class="small mb0">What several lines got right.</p></div>
+    <div class="card c-coral"><h4>Common gaps</h4><p class="small mb0">What most lines would fix next.</p></div>
+    <div class="card c-purple"><h4>One surprise</h4><p class="small mb0">Something an assessor's call or a live call showed.</p></div>
+  </div>
+  <aside class="notes"><p>Fill these in from your scoring notes during the last changeover. Name participants for strengths; keep gaps anonymous.</p></aside>
+</section>
+
+<section class="slide" id="what-next" data-label="After the course" data-minutes="1" data-n="10">
+  <div class="kicker">After the course</div>
+  <h2>Keep going</h2>
+  <ul class="bullets">
+    <li><b>Your line stays yours:</b> keep the traces, and take on the bottleneck you named today next</li>
+    <li><b>Next Academy course:</b> DEV-MLE-302 Speech and Audio Systems Engineering, for recognition and synthesis in depth</li>
+  </ul>
+</section>
+
+<section class="slide dark" id="thanks" data-label="Thank you" data-minutes="1" data-n="11">
+  <div class="kicker">SDAIA Academy</div>
+  <h1>Thank you</h1>
+  <p class="lead">Voice and Conversational Applications</p>
+</section>
+</div>
+<script type="application/json" id="academy-data">{"v":1,"engine":"1.0.0","build":{"at":"2026-12-09T00:17:42Z","version":"2027.1.0","commit":"06665a2"},"course":{"id":"dev-llm-205","code":"DEV-LLM-205","title":"Voice and Conversational Applications","track":"ai-engineering","lang":"en","dir":"ltr","url":"https://sdaiaacademy.github.io/dev-llm-205/","repo":"SDAIAAcademy/dev-llm-205","home":"../index.html"},"deck":{"id":"capstone","kind":"capstone","day":3,"label":"Capstone","title":"Capstone: the visit line on a live channel","prev":"day2.html","next":null,"md":"capstone.md","alt":{}},"sessions":[],"slides":[{"id":"title","n":1,"title":"Capstone: the visit line on a live channel","kind":"title","session":0,"hash":"4d9fa64b","md":"#### [capstone#title] Capstone: the visit line on a live channel\n\n*SDAIA Academy · Voice and Conversational Applications*\n\nCapstone\n\nAI Engineering Track · 2 teaching days + capstone day · 7 min talk and demo · 3 min Q&A · DEV-LLM-205","notes":"Today is theirs: keep your own talking to the opening and the closing. Before anyone arrives: print the supervised-check papers from the trainer pack, set up the two defence rooms, and put the assessor's calls and scoring script on the assessor's machine only.","minutes":1,"lo":[]},{"id":"supervised-check","n":2,"title":"The supervised check · 60 minutes","kind":"content","session":0,"hash":"d61bea9e","md":"#### [capstone#supervised-check] The supervised check · 60 minutes\n\n*Assessment*\n\n- No AI assistance, no phones, no notebooks open: paper and a pen\n- Read a latency trace, find the bottleneck, and say what to change first\n- Worth 15% of the course, and it must be passed on its own","notes":"Hand out the paper from the trainer pack and press T. The pass mark of the check, 60%, is the course's own rule, stated in the README; the paper and its key never go into the repository. Collect every paper before the capstone opens. A basic calculator without memory is allowed.","minutes":60,"lo":[]},{"id":"agenda","n":3,"title":"How the defences run","kind":"content","session":0,"hash":"c217c52f","md":"#### [capstone#agenda] How the defences run\n\n*Capstone*\n\n- **Expectations and a short sprint**: the rubric, the format, a last measured run\n- **Defences**: ten minutes each, in two rooms, with a live call\n- **Review and closing**: what the defences showed, and what comes next","notes":"","minutes":1,"lo":[]},{"id":"rubric","n":4,"title":"The rubric","kind":"content","session":0,"hash":"9285de05","md":"#### [capstone#rubric] The rubric\n\n*How the capstone is scored*\n\n| Item | Value |\n| --- | --- |\n| Measured latency | 20% |\n| Confirmation and correction | 20% |\n| Turn-taking | 15% |\n| Responsible voice behaviour | 20% |\n| Dialect fallback | 10% |\n| The live call | 15% |\n\n> **Numbers from your own trace.** The assessor has also run your line on ten calls you have not seen.","notes":"The weights are the course's own choice; the build project is 40% of the course. Full marks, criterion by criterion: a per-stage table from the trace with the bottleneck named and the evidence for it; read-back of all four details, a correction taken and the reference given on the assessor's calls; settings with the lab log behind them and no cut-ins or missed barge-ins on the assessor's calls; disclosure first, no recording before a yes or after a refusal, hand-over with the context on danger, request and two failures; a fallback for the day and the phone number that follows from the Lab 2.2 slices; a live call explained from its own record. Each criterion scores one thing: a slow line is marked under latency only, not again under turn-taking.","minutes":2,"lo":[]},{"id":"format","n":5,"title":"Ten minutes each: seven to show, three for questions","kind":"content","session":0,"hash":"36e53195","md":"#### [capstone#format] Ten minutes each: seven to show, three for questions\n\n*Format*\n\n- **1 · The line.** The rules it keeps, the settings and the fallback you chose, and why.\n- **2 · The numbers.** Time to first audio by stage, against the target, and the bottleneck.\n- **3 · The live call.** The assessor calls, interrupts and changes a detail; you explain the record.\n\n> **Authenticity.** Your latency traces and the live call are the evidence that the work is yours.","notes":"The seven minutes include the live call. The assessor plays the caller with the harness's live mode (or on the sandbox at delivery), interrupts the read-back with a \"!\" line and changes the day or the window, then asks the participant to open the call's record and trace and explain what the line did. Before the defences, run the pack's scoring script on each repository with the assessor's calls; read the participant the result at the start of the questions.","minutes":1,"lo":[]},{"id":"running-order","n":6,"title":"Who defends when, in this room","kind":"order","session":0,"hash":"3a3ef290","md":"#### [capstone#running-order] Who defends when, in this room\n\n*Running order*\n\n| # | Participant | Channel |\n| --- | --- | --- |\n| 1 |  |  |\n| 2 |  |  |\n| 3 |  |  |\n| 4 |  |  |\n| 5 |  |  |\n| 6 |  |  |\n| 7 |  |  |\n| 8 |  |  |","notes":"A cohort of 16 runs in two rooms of eight, each with an assessor. The fields can be edited live and are not saved: keep the list in your notes too. Note the channel each participant built on, browser or phone, so the live call uses it.","minutes":1,"lo":[]},{"id":"final-prep","n":7,"title":"Last measured run · 22 minutes","kind":"content","session":0,"hash":"83ebb4e7","md":"#### [capstone#final-prep] Last measured run · 22 minutes\n\n*Before the first defence*\n\nRun the harness and the scorer on the practice calls, copy the output into demo/, and push the repository.","notes":"Press T to start the timer. Check that every repository link works before the first defence. Breaks are not slides: press B when the room needs one.","minutes":22,"lo":[]},{"id":"now-presenting","n":8,"title":"The line, the numbers and the live call","kind":"presenting","session":0,"hash":"73b9dd02","md":"#### [capstone#now-presenting] The line, the numbers and the live call\n\n*Now defending*\n\n##### Questions","notes":"Eight defences of ten minutes per room, with about a minute to change over between them. Type the participant and press T. During the questions ask at least one about the assessor's calls: which call did the line get wrong, and which part of the line decided that? Score against the rubric as you go; the rubric guide in the trainer pack has the anchors.","minutes":88,"lo":[]},{"id":"review","n":9,"title":"What the defences showed","kind":"content","session":0,"hash":"66ea1c1f","md":"#### [capstone#review] What the defences showed\n\n*Trainer review*\n\n- **Strongest patterns.** What several lines got right.\n- **Common gaps.** What most lines would fix next.\n- **One surprise.** Something an assessor's call or a live call showed.","notes":"Fill these in from your scoring notes during the last changeover. Name participants for strengths; keep gaps anonymous.","minutes":2,"lo":[]},{"id":"what-next","n":10,"title":"Keep going","kind":"content","session":0,"hash":"9d573ff3","md":"#### [capstone#what-next] Keep going\n\n*After the course*\n\n- **Your line stays yours:** keep the traces, and take on the bottleneck you named today next\n- **Next Academy course:** DEV-MLE-302 Speech and Audio Systems Engineering, for recognition and synthesis in depth","notes":"","minutes":1,"lo":[]},{"id":"thanks","n":11,"title":"Thank you","kind":"content","session":0,"hash":"2db67c34","md":"#### [capstone#thanks] Thank you\n\n*SDAIA Academy*\n\nVoice and Conversational Applications","notes":"","minutes":1,"lo":[]}],"activities":[],"ai":{"context":{"course":"../context/course.md","courseJs":"../context/course.js","day":"capstone.md","llms":"../llms.txt"},"tasks":[],"tools":[]},"bridge":{"allowedOrigins":[]},"features":{},"strings":{}}</script>
+<script src="../_engine/academy.js"></script>
+</body>
+</html>

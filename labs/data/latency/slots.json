@@ -1,0 +1,53 @@
+{
+  "about": "The scheduling system's free visits per day and window, as the stand-in back end sees them.",
+  "Sun": {
+    "W1": 0,
+    "W2": 2,
+    "W3": 1
+  },
+  "Mon": {
+    "W1": 1,
+    "W2": 0,
+    "W3": 2
+  },
+  "Tue": {
+    "W1": 2,
+    "W2": 0,
+    "W3": 1
+  },
+  "Wed": {
+    "W1": 0,
+    "W2": 1,
+    "W3": 0
+  },
+  "Thu": {
+    "W1": 0,
+    "W2": 1,
+    "W3": 0
+  },
+  "Sat": {
+    "W1": 3,
+    "W2": 2,
+    "W3": 2
+  },
+  "bookings": [
+    {
+      "reference": "R-58213",
+      "service": "air conditioning",
+      "day": "Wed",
+      "window": "W1"
+    },
+    {
+      "reference": "R-61407",
+      "service": "appliance",
+      "day": "Sun",
+      "window": "W1"
+    },
+    {
+      "reference": "R-60352",
+      "service": "plumbing",
+      "day": "tomorrow",
+      "window": "W2"
+    }
+  ]
+}

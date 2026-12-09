@@ -1,0 +1,525 @@
+{
+  "v": 1,
+  "engine": "1.0.0",
+  "build": {
+    "at": "2026-12-09T00:17:42Z",
+    "version": "2027.1.0",
+    "commit": "06665a2"
+  },
+  "lang": "en",
+  "dir": "ltr",
+  "totals": {
+    "decks": 3,
+    "slides": 80,
+    "words": 5957,
+    "notes": 70,
+    "notes_ratio": 0.88,
+    "activities": 10,
+    "styles": 14,
+    "slide_minutes": 840,
+    "components": {
+      "cards": 35,
+      "pills": 0,
+      "callouts": 33,
+      "tables": 13,
+      "code": 3,
+      "tokens": 0,
+      "flows": 3,
+      "stats": 6,
+      "bars": 3,
+      "meters": 0,
+      "agendas": 3,
+      "quizzes": 10,
+      "checklists": 4,
+      "prompts": 0,
+      "chats": 0,
+      "tools": 0,
+      "traces": 5,
+      "ladders": 0,
+      "figures": 0,
+      "matrices": 0,
+      "timers": 4,
+      "columns": 31,
+      "images": 0,
+      "drawings": 0,
+      "fragments": 0
+    },
+    "minutes": 660
+  },
+  "decks": [
+    {
+      "deck": "day1",
+      "kind": "day",
+      "label": "Day 1",
+      "title": "Fast enough to talk to",
+      "slides": 35,
+      "words": 2937,
+      "notes": 32,
+      "notes_ratio": 0.91,
+      "activities": 4,
+      "styles": 8,
+      "slide_minutes": 330,
+      "components": {
+        "cards": 13,
+        "pills": 0,
+        "callouts": 14,
+        "tables": 5,
+        "code": 3,
+        "tokens": 0,
+        "flows": 2,
+        "stats": 3,
+        "bars": 2,
+        "meters": 0,
+        "agendas": 1,
+        "quizzes": 4,
+        "checklists": 2,
+        "prompts": 0,
+        "chats": 0,
+        "tools": 0,
+        "traces": 3,
+        "ladders": 0,
+        "figures": 0,
+        "matrices": 0,
+        "timers": 0,
+        "columns": 17,
+        "images": 0,
+        "drawings": 0,
+        "fragments": 0
+      },
+      "minutes": 330,
+      "sessions": [
+        {
+          "n": 1,
+          "label": "Session 1",
+          "title": "The cascade and its latency budget",
+          "slides": 15,
+          "words": 1358,
+          "notes": 14,
+          "notes_ratio": 0.93,
+          "activities": 2,
+          "styles": 8,
+          "slide_minutes": 155,
+          "components": {
+            "cards": 7,
+            "pills": 0,
+            "callouts": 7,
+            "tables": 1,
+            "code": 1,
+            "tokens": 0,
+            "flows": 1,
+            "stats": 2,
+            "bars": 2,
+            "meters": 0,
+            "agendas": 0,
+            "quizzes": 2,
+            "checklists": 1,
+            "prompts": 0,
+            "chats": 0,
+            "tools": 0,
+            "traces": 2,
+            "ladders": 0,
+            "figures": 0,
+            "matrices": 0,
+            "timers": 0,
+            "columns": 10,
+            "images": 0,
+            "drawings": 0,
+            "fragments": 0
+          },
+          "minutes": 165,
+          "lab_minutes": 105
+        },
+        {
+          "n": 2,
+          "label": "Session 2",
+          "title": "Speech-to-speech sessions and full duplex",
+          "slides": 16,
+          "words": 1272,
+          "notes": 15,
+          "notes_ratio": 0.94,
+          "activities": 2,
+          "styles": 0,
+          "slide_minutes": 165,
+          "components": {
+            "cards": 4,
+            "pills": 0,
+            "callouts": 6,
+            "tables": 4,
+            "code": 1,
+            "tokens": 0,
+            "flows": 1,
+            "stats": 1,
+            "bars": 0,
+            "meters": 0,
+            "agendas": 0,
+            "quizzes": 2,
+            "checklists": 1,
+            "prompts": 0,
+            "chats": 0,
+            "tools": 0,
+            "traces": 1,
+            "ladders": 0,
+            "figures": 0,
+            "matrices": 0,
+            "timers": 0,
+            "columns": 5,
+            "images": 0,
+            "drawings": 0,
+            "fragments": 0
+          },
+          "minutes": 165,
+          "lab_minutes": 105
+        }
+      ]
+    },
+    {
+      "deck": "day2",
+      "kind": "day",
+      "label": "Day 2",
+      "title": "Turns, channels and dialects",
+      "slides": 34,
+      "words": 2646,
+      "notes": 30,
+      "notes_ratio": 0.88,
+      "activities": 6,
+      "styles": 0,
+      "slide_minutes": 330,
+      "components": {
+        "cards": 16,
+        "pills": 0,
+        "callouts": 17,
+        "tables": 7,
+        "code": 0,
+        "tokens": 0,
+        "flows": 1,
+        "stats": 3,
+        "bars": 0,
+        "meters": 0,
+        "agendas": 1,
+        "quizzes": 6,
+        "checklists": 2,
+        "prompts": 0,
+        "chats": 0,
+        "tools": 0,
+        "traces": 2,
+        "ladders": 0,
+        "figures": 0,
+        "matrices": 0,
+        "timers": 0,
+        "columns": 12,
+        "images": 0,
+        "drawings": 0,
+        "fragments": 0
+      },
+      "minutes": 330,
+      "sessions": [
+        {
+          "n": 1,
+          "label": "Session 1",
+          "title": "Turn-taking and read-backs",
+          "slides": 14,
+          "words": 1131,
+          "notes": 13,
+          "notes_ratio": 0.93,
+          "activities": 2,
+          "styles": 0,
+          "slide_minutes": 158,
+          "components": {
+            "cards": 9,
+            "pills": 0,
+            "callouts": 10,
+            "tables": 3,
+            "code": 0,
+            "tokens": 0,
+            "flows": 1,
+            "stats": 2,
+            "bars": 0,
+            "meters": 0,
+            "agendas": 0,
+            "quizzes": 2,
+            "checklists": 1,
+            "prompts": 0,
+            "chats": 0,
+            "tools": 0,
+            "traces": 1,
+            "ladders": 0,
+            "figures": 0,
+            "matrices": 0,
+            "timers": 0,
+            "columns": 6,
+            "images": 0,
+            "drawings": 0,
+            "fragments": 0
+          },
+          "minutes": 165,
+          "lab_minutes": 105
+        },
+        {
+          "n": 2,
+          "label": "Session 2",
+          "title": "Channels and Arabic speech",
+          "slides": 17,
+          "words": 1316,
+          "notes": 15,
+          "notes_ratio": 0.88,
+          "activities": 3,
+          "styles": 0,
+          "slide_minutes": 165,
+          "components": {
+            "cards": 7,
+            "pills": 0,
+            "callouts": 6,
+            "tables": 4,
+            "code": 0,
+            "tokens": 0,
+            "flows": 0,
+            "stats": 1,
+            "bars": 0,
+            "meters": 0,
+            "agendas": 0,
+            "quizzes": 3,
+            "checklists": 1,
+            "prompts": 0,
+            "chats": 0,
+            "tools": 0,
+            "traces": 1,
+            "ladders": 0,
+            "figures": 0,
+            "matrices": 0,
+            "timers": 0,
+            "columns": 6,
+            "images": 0,
+            "drawings": 0,
+            "fragments": 0
+          },
+          "minutes": 165,
+          "lab_minutes": 105
+        }
+      ]
+    },
+    {
+      "deck": "capstone",
+      "kind": "capstone",
+      "label": "Capstone",
+      "title": "Capstone: the visit line on a live channel",
+      "slides": 11,
+      "words": 374,
+      "notes": 8,
+      "notes_ratio": 0.73,
+      "activities": 0,
+      "styles": 6,
+      "slide_minutes": 180,
+      "components": {
+        "cards": 6,
+        "pills": 0,
+        "callouts": 2,
+        "tables": 1,
+        "code": 0,
+        "tokens": 0,
+        "flows": 0,
+        "stats": 0,
+        "bars": 1,
+        "meters": 0,
+        "agendas": 1,
+        "quizzes": 0,
+        "checklists": 0,
+        "prompts": 0,
+        "chats": 0,
+        "tools": 0,
+        "traces": 0,
+        "ladders": 0,
+        "figures": 0,
+        "matrices": 0,
+        "timers": 4,
+        "columns": 2,
+        "images": 0,
+        "drawings": 0,
+        "fragments": 0
+      },
+      "minutes": null,
+      "sessions": []
+    }
+  ],
+  "coverage": [
+    {
+      "id": "LO1",
+      "text": "Distinguish cascaded, speech-to-speech and full-duplex voice architectures by latency, control and inspectable text, given three product scenarios",
+      "level": "Awareness",
+      "slides": [
+        "day1#three-architectures",
+        "day1#one-session",
+        "day1#events-not-stages",
+        "day1#server-turn-detection",
+        "day1#tools-in-session",
+        "day1#text-trails-audio",
+        "day1#audio-runs-ahead",
+        "day1#same-turns-two-ways",
+        "day1#check-session",
+        "day1#control-and-text",
+        "day1#full-duplex",
+        "day1#check-choose"
+      ],
+      "activities": [
+        "day1#check-session-q1",
+        "day1#check-choose-q1"
+      ],
+      "sessions": [
+        "day1/1",
+        "day1/2"
+      ],
+      "labs": [
+        "1.1",
+        "1.2"
+      ],
+      "questions": [
+        "q-lo1-refill-choice",
+        "q-lo1-long-search",
+        "q-lo1-fair-compare",
+        "q-lo1-transcript-tf"
+      ],
+      "covered": true
+    },
+    {
+      "id": "LO2",
+      "text": "Implement a cascaded agent with voice activity detection, streaming recognition, tools and streaming synthesis, given a stated latency target",
+      "level": "Applied",
+      "slides": [
+        "day1#gaps-matter",
+        "day1#cascade-stages",
+        "day1#what-each-waits-for",
+        "day1#frameworks",
+        "day1#one-trace",
+        "day1#time-to-first-audio",
+        "day1#check-percentile",
+        "day1#stage-budget",
+        "day1#clauses",
+        "day1#tools-during-speech",
+        "day1#endpoint-left",
+        "day1#check-which-stage",
+        "day1#debrief-cascade",
+        "day2#review-day1"
+      ],
+      "activities": [
+        "day1#check-percentile-q1",
+        "day1#check-which-stage-q1",
+        "day2#review-day1-q1"
+      ],
+      "sessions": [
+        "day1/1"
+      ],
+      "labs": [
+        "1.1"
+      ],
+      "questions": [
+        "q-lo2-ttfa-start",
+        "q-lo2-p90",
+        "q-lo2-useful-audio",
+        "q-lo2-overlap",
+        "q-lo2-filler-tf"
+      ],
+      "covered": true
+    },
+    {
+      "id": "LO3",
+      "text": "Configure end-of-turn detection and interruption handling, given 20 scripted calls",
+      "level": "Applied",
+      "slides": [
+        "day2#turn-end-signals",
+        "day2#vad-hysteresis",
+        "day2#silence-trade",
+        "day2#hold-rule",
+        "day2#check-hold",
+        "day2#interruptions",
+        "day2#stop-rule",
+        "day2#turn-log",
+        "day2#debrief-turns"
+      ],
+      "activities": [
+        "day2#check-hold-q1"
+      ],
+      "sessions": [
+        "day2/1"
+      ],
+      "labs": [
+        "2.1"
+      ],
+      "questions": [
+        "q-lo3-digit-pause",
+        "q-lo3-hysteresis",
+        "q-lo3-backchannel",
+        "q-lo3-held-out",
+        "q-lo3-wait-tf"
+      ],
+      "covered": true
+    },
+    {
+      "id": "LO4",
+      "text": "Measure word and character error rates on dialect and code-switched speech, given a small test set",
+      "level": "Applied",
+      "slides": [
+        "day2#check-channel",
+        "day2#arabic-varieties",
+        "day2#normalisation",
+        "day2#wer-cer",
+        "day2#details-not-words",
+        "day2#check-wer",
+        "day2#debrief-dialects"
+      ],
+      "activities": [
+        "day2#check-channel-q1",
+        "day2#check-wer-q1"
+      ],
+      "sessions": [
+        "day2/2"
+      ],
+      "labs": [
+        "2.2"
+      ],
+      "questions": [
+        "q-lo4-wer",
+        "q-lo4-by-dialect",
+        "q-lo4-cer",
+        "q-lo4-digits",
+        "q-lo4-normalise-tf"
+      ],
+      "covered": true
+    },
+    {
+      "id": "LO5",
+      "text": "Build a voice channel that confirms key details and hands over to a person, given a browser or telephony sandbox",
+      "level": "Performance",
+      "slides": [
+        "day2#confirming-details",
+        "day2#correction-flow",
+        "day2#hand-over",
+        "day2#check-confirm",
+        "day2#browser-channel",
+        "day2#telephony-channel",
+        "day2#synthesis-quality",
+        "day2#responsible-voice",
+        "day2#check-responsible"
+      ],
+      "activities": [
+        "day2#check-confirm-q1",
+        "day2#check-responsible-q1"
+      ],
+      "sessions": [
+        "day2/1",
+        "day2/2"
+      ],
+      "labs": [
+        "2.1",
+        "2.2"
+      ],
+      "questions": [
+        "q-lo5-readback",
+        "q-lo5-handover",
+        "q-lo5-personal-data",
+        "q-lo5-opening",
+        "q-lo5-consent-tf",
+        "q-lo5-cloned-voice-tf"
+      ],
+      "covered": true
+    }
+  ]
+}
